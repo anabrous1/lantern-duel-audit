@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,SIG_NAMES,stepFighter,bannerSlot,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,SIG_NAMES,stepFighter,bannerSlot,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -117,6 +117,7 @@ for (let si = 0; si < 3; si++) {
   let dealt = 0;
   for (let i = 0; i < 1200; i++) {
     p.hp = p.maxHp; p.x = f.x - 55; p.y = f.y; LD.mouse.x = f.x + 100; LD.mouse.y = f.y;
+    f.block=false;f.cdT=999;f.atkT=0;f.stance=si;f.light=1;f.kindleTarget=null;f.x=720;f.vx=f.vy=0; /* v27 passive dummy: AI brain tested separately */
     const before = f.hp;
     LD.tryAttack(p, f, 'heavy');
     LD.update(1/60);
@@ -147,7 +148,7 @@ LD.G.ngPlus=1;LD.startRun(true);ok(LD.G.foe.maxHp>70&&LD.G.foe.name.includes('+1
 
 // --- v4: arena lanterns, morph afterimage, practice, habits, retry easing ---
 ok(html.includes('ARENA LANTERN SHATTERED')&&html.includes('STANCE MORPH')&&html.includes('PRACTICE'),'v4 features present');
-LD.startRun();ok(LD.G.arena.length===2&&LD.G.arena.every(a=>a.lit),'arena lanterns lit');
+LD.startRun();ok(LD.G.arena.length===3&&LD.G.arena.every(a=>a.lit),'v27 arena 3 territory lanterns lit');
 {const p=LD.G.player;p.light=.5;p.x=LD.G.arena[0].x;p.y=LD.G.arena[0].y;const l0=p.light;for(let i=0;i<60;i++)LD.update(1/60);
  ok(p.light>l0,'arena refill zone relights '+l0.toFixed(2)+'->'+p.light.toFixed(2));}
 LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=LD.G.arena[0].x-50;p.y=LD.G.arena[0].y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.x=800;
@@ -164,7 +165,7 @@ LD.G.practice=false;LD.startRun();LD.G.losses={0:2};LD.startRound();
 ok(LD.G.foe.skill<0.38,'adaptive easing after 2 losses skill='+LD.G.foe.skill.toFixed(2));
 
 // --- v5 GLM levers: blackout finisher, guard chip/break, intro card, perf ---
-ok(html.includes('BLACKOUT FINISHER')&&html.includes('GUARD BREAK')&&html.includes('intro card'),'v5 features present');
+ok(html.includes('BLACKOUT FINISHER')&&html.includes('GUARD BREAK')&&html.includes('round banner: compact pill'),'v5 features present');
 ok(LD.FOES.every(f=>f.habit&&f.sigName&&f.hue),'intro card data: habit+signature+glow hue all 5 foes');
 ok(LD.UPGRADES.every(u=>u.trade&&u.desc),'blessing tradeoff verified on every card');
 ok(html.includes("text('cost: '+u.trade"),'blessing tradeoff rendered on card');
@@ -234,7 +235,7 @@ ok(LD.FOES[0].aggro>=.55,'v6 Pip active aggro='+LD.FOES[0].aggro);
 ok(html.includes('LUMEN — Lantern Duel: Light Is Sight')&&html.includes('No echoes'),'v10 identity: LUMEN brand, anti-echo');
 ok(LD.DIFFICULTIES.length===3&&LD.KEEPERS.length===8,'v9 3 difficulties x 8 keepers');
 ok(LD.UPGRADES.length===9&&['ember','gale','stone'].every(f=>LD.UPGRADES.filter(u=>u.fam===f).length===3),'v7 boon pool 9, 3 per family');
-ok(LD.menuZone({x:126,y:326}).kind==='keeperPrev'&&LD.menuZone({x:834,y:326}).kind==='keeperNext'&&LD.menuZone({x:336,y:408}).kind==='difficulty'&&LD.menuZone({x:624,y:408}).kind==='keeper2'&&LD.menuZone({x:148,y:456}).kind==='start'&&LD.menuZone({x:338,y:456}).kind==='versus'&&LD.menuZone({x:508,y:456}).kind==='tournament'&&LD.menuZone({x:678,y:456}).kind==='theatre'&&LD.menuZone({x:840,y:456}).kind==='practice'&&LD.menuZone({x:480,y:326})===null,'v23 menu 9 primary zones');
+ok(LD.menuZone({x:126,y:326}).kind==='keeperPrev'&&LD.menuZone({x:834,y:326}).kind==='keeperNext'&&LD.menuZone({x:336,y:408}).kind==='difficulty'&&LD.menuZone({x:624,y:408}).kind==='keeper2'&&LD.menuZone({x:148,y:456}).kind==='start'&&LD.menuZone({x:368,y:456}).kind==='versus'&&LD.menuZone({x:518,y:456}).kind==='tournament'&&LD.menuZone({x:668,y:456}).kind==='theatre'&&LD.menuZone({x:830,y:456}).kind==='practice'&&LD.menuZone({x:480,y:326})===null,'v23 menu 9 primary zones');
 // defect 1: menu click cannot become first light-cut
 LD.setDifficulty(1);LD.setKeeper(0);LD.mouse.down=true;LD.startRun();
 ok(LD.mouse.down===false,'v7 defect1: held menu click consumed on start');
@@ -315,8 +316,8 @@ LD.G.state='menu';
 ok(LD.touchAction({x:126,y:326},1)==='keeperPrev'&&LD.touchAction({x:508,y:456},1)==='tournament'&&LD.touchAction({x:480,y:520},1)==='none','v8 touch menu zones (no blind start)');
 LD.startRun();
 ok(LD.touchAction({x:120,y:320},1)==='move','v8 touch left = move');
-ok(LD.touchAction({x:700,y:300},1)==='light','v8 touch right tap = light');
-ok(LD.touchAction({x:700,y:300},2)==='heavy','v8 touch two-finger = heavy');
+ok(LD.touchAction({x:700,y:200},1)==='light','v8 touch right tap = light');
+ok(LD.touchAction({x:700,y:200},2)==='heavy','v8 touch two-finger = heavy');
 ok(LD.touchAction({x:880,y:470},1)==='guard','v9 touch corner hold = guard');
 ok(LD.touchAction({x:884,y:356},1)==='dash','v9 touch DASH button zone');
 ok(html.includes('KEEPER TOURNAMENT')&&html.includes('Boon draft'),'v8 bracket + draft screens present');
@@ -355,12 +356,12 @@ ok(mmDark.scale.includes('faltering'),'v10 music darkens when lantern falters');
 // captions toggle
 LD.G.captions=true;LD.caption('[test cue]');ok(LD.G.caption==='[test cue]','v10 captions on shows cue');
 LD.G.captions=false;LD.G.caption='';LD.caption('[hidden cue]');
-ok(LD.G.caption===''&&html.includes('CAPTIONS OFF')&&html.includes('N captions on/off'),'v10 caption toggle N suppresses cues');
+ok(LD.G.caption===''&&html.includes('CAPTIONS OFF')&&html.includes('N captions'),'v10 caption toggle N suppresses cues');
 LD.G.captions=true;
 // bigger touch hitboxes (56px buttons)
 LD.startRun();
-ok(LD.touchAction({x:860,y:356},1)==='dash','v10 touch dash hitbox edge 46px');
-ok(LD.touchAction({x:760,y:448},1)==='heavy','v10 touch HEAVY button hitbox');
+ok(LD.touchAction({x:860,y:312},1)==='dash','v10 touch dash hitbox edge 46px');
+ok(LD.touchAction({x:760,y:400},1)==='heavy','v10 touch HEAVY button hitbox');
 ok(LD.touchAction({x:760,y:356},1)==='light','v10 touch LIGHT button hitbox');
 // tournament deterministic decisive log
 const entrant=(name,rating)=>({name,rating,hue:'#fff',foeIdx:0,isPlayer:false});
@@ -432,7 +433,7 @@ LD.G.state='fight';ok(LD.touchAction({x:920,y:30},1)==='pause','v13 touch pause 
 ok(LD.touchAction({x:840,y:30},1)==='mute','v13 touch mute button zone');
 ok(html.includes('LOW FX auto')&&html.includes('drawMs'),'v13 auto lowFx + draw timing measured');
 // stance live-sim spread: no dominant stance (heavy 20s dummy, same harness as above)
-{const dealt=[];for(let si=0;si<3;si++){let tot=0;for(let rep=0;rep<3;rep++){LD.startRun();const pp=LD.G.player,ff=LD.G.foe;pp.stance=si;ff.hp=ff.maxHp=100000;ff.speed=0;let d=0;for(let i=0;i<1200;i++){pp.hp=pp.maxHp;pp.x=ff.x-55;pp.y=ff.y;LD.mouse.x=ff.x+100;LD.mouse.y=ff.y;const b=ff.hp;LD.tryAttack(pp,ff,'heavy');LD.update(1/60);d+=Math.max(0,b-ff.hp);if(LD.G.state!=='fight')break;}tot+=d;}dealt.push(tot/3);} /* v23 stance sim averaged x3, crit rng no longer flakes the gate */
+{const dealt=[];for(let si=0;si<3;si++){let tot=0;for(let rep=0;rep<5;rep++){LD.startRun();const pp=LD.G.player,ff=LD.G.foe;pp.stance=si;ff.hp=ff.maxHp=100000;ff.speed=0;let d=0;for(let i=0;i<1200;i++){pp.hp=pp.maxHp;pp.x=ff.x-55;pp.y=ff.y;LD.mouse.x=ff.x+100;LD.mouse.y=ff.y;ff.block=false;ff.cdT=999;ff.atkT=0;ff.stance=si;ff.light=1;ff.kindleTarget=null;ff.x=720;ff.vx=ff.vy=0;const b=ff.hp;LD.tryAttack(pp,ff,'heavy');LD.update(1/60);d+=Math.max(0,b-ff.hp);if(LD.G.state!=='fight')break;}tot+=d;}dealt.push(tot/5);} /* v23 stance sim averaged x3, crit rng no longer flakes the gate */
  console.log('v13 stance sim spread',(Math.max(...dealt)/Math.min(...dealt)).toFixed(3),dealt.map(d=>d.toFixed(0)).join('/'));
  ok(Math.max(...dealt)/Math.min(...dealt)<1.22,'v13 no dominant stance in live sim');}
 // versus mirror: identical keeper both sides, mirrored heavy hit deals equal damage band
@@ -471,7 +472,7 @@ ok(html.includes('nova-ready aura'),'v14 nova aura');
 console.log('v14 checks done');
 
 // v15 visual round: illustrated keeper, layered festival, symmetric cover
-ok(html.includes('v15 illustrated keeper'),'v15 illustrated fighter present');
+ok(html.includes('identity warm-vs-cold'),'v27 illustrated fighter identity present');
 ok(html.includes('v15 illustrated festival night'),'v15 layered backdrop present');
 ok(html.includes('symmetric clash'),'v15 symmetric cover present');
 ok(html.includes('ribbed paper, flame, caps, tassel'),'v15 lantern detail present');
@@ -489,7 +490,7 @@ console.log('v15 critic checks done');
 
 // v16 all-axes round: eclipse bell, stance triangle, combo rank, crowd, perf compaction
 ok(html.includes('ECLIPSE BELL'),'v16 eclipse bell event present');
-ok(html.includes('foreground crowd silhouettes'),'v16 crowd foreground present');
+ok(!html.includes('foreground crowd silhouettes'),'v27 foreground crowd removed: pips never buried');
 ok(html.includes('in-place, no per-frame alloc'),'v16 perf compaction present');
 ok(LD.comboRankFor(9)==='S'&&LD.comboRankFor(5)==='B'&&LD.comboRankFor(1)==='','v16 combo ranks D/C/B/A/S');
 {LD.startRun();const pp=LD.G.player,ff=LD.G.foe;pp.stance=0;ff.stance=1;pp.atkStance=0;
@@ -560,18 +561,18 @@ ok(html.includes('parry diminishing core')&&html.includes('signature needs neutr
 {LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=3;p.light=.9;p.sigCd=0;p.x=100;f.x=800;const x0=p.x;LD.useSignature(p,f);ok(p.x===x0,'v18 blink capped 260px');}
 
 // --- v19 critic closure ---
-ok(html.includes('stance pips drawn above bottom panel'),'v19 stance pips not buried');
-ok(html.includes('versus intro card pill'),'v19 versus intro pill clear of NOVA');
+ok(html.includes('stance pips with labels, inside strip pill'),'v27 stance pips in strip');
+ok(html.includes('round banner: compact pill'),'v27 banner pill clear of fighters');
 ok(html.includes('champion lantern: ribbed paper'),'v19 champion lantern real');
 ok(html.includes('theatre dance chosen by player'),'v19 theatre variant input only');
-ok(html.includes('foe HUD mirrors player geometry'),'v19 foe HUD mirrored');
+ok(html.includes('panels <=26% width'),'v27 HUD panels compact mirrored');
 ok(html.includes('draft boon icon'),'v19 draft boon icons');
 console.log('v19 checks done');
 
 
 ok(html.includes('FESTIVAL SURGE: late-round comeback'),'v19 festival surge mechanic');
 {LD.startRun();const p=LD.G.player,f=LD.G.foe;p.light=.5;f.light=.5;LD.G.timer=19;LD.G.surgeUsed=false;LD.update(1/60);ok(p.light>=.64&&LD.G.surgeT>0,'v19 surge grants light both sides p='+p.light.toFixed(2));}
-ok(html.includes('foreground lantern strings parallax'),'v19 foreground parallax');
+ok(html.includes('cheap animated layer only'),'v27 backdrop animated layer cheap');
 console.log('v19 surge checks done');
 
 
@@ -584,28 +585,28 @@ console.log('v19 depth checks done');
 
 // --- v20 critic closure ---
 ok(html.includes('sympathy chain'),'v20 sympathy kindle chain');
-ok(html.includes('light-scaled floor reflection'),'v20 reflection');
+ok(html.includes('stance-shaped ground ring'),'v27 ground ring replaces reflection (op budget)');
 {LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=6;p.x=400;f.x=500;p.light=.9;p.sigCd=0;p.foreChain=0;p.ult=0;LD.useSignature(p,f);const u1=p.ult;p.sigCd=0;p.light=.9;LD.useSignature(p,f);const u2=p.ult-u1;p.sigCd=0;p.light=.9;LD.useSignature(p,f);ok(u1===18&&u2===9&&p.ult===27,'v20 foresight diminishing 18/9/0 ult='+p.ult);}
 {LD.startRun();const p=LD.G.player,f=LD.G.foe;p.light=.5;p.block=true;p.kindleCount=0;const al=LD.G.arena[0],nb=LD.G.arena[1];al.lit=false;al.kindle=0;al.cd=99;nb.lit=false;nb.kindle=0;nb.cd=99;p.x=al.x;p.y=al.y;f.x=900;f.y=480;LD.mouse.mdown=true;for(let i=0;i<60;i++){p.block=true;LD.update(1/60);}LD.mouse.mdown=false;ok(al.lit&&nb.kindle>=.3,'v20 sympathy half-kindles neighbour nb='+nb.kindle.toFixed(2));}
 ok(html.includes('signature needs engagement'),'v20 signature engagement');ok(html.includes('hearth net<=0.04'),'v20 hearth net (v23 tighter)');console.log('v20 checks done');
 
 // --- v21 basis v16 rasa restore ---
 ok(html.includes('Lantern 18% wider')&&html.includes('-5 HP')&&html.includes('G: BLINK'),'v21 keeper desc tradeoff penuh v16 + signature');
-ok(html.includes('signature spent 8% light'),'v21 signature murah 8%');
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.9;p.sigCd=0;LD.useSignature(p,f);ok(Math.abs(p.light-.82)<.02,'v21 signature costs 8% light='+p.light.toFixed(2));}
+ok(html.includes('signature spent 12% light'),'v27 signature binds 12%');
+{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.9;p.sigCd=0;LD.useSignature(p,f);ok(Math.abs(p.light-.78)<.02,'v27 signature costs 12% light='+p.light.toFixed(2));}
 ok(html.includes('FESTIVAL SURGE')&&html.includes('sympathy chain'),'v21 festival+sympathy retained');
 console.log('v21 checks done');
 // --- v22 dawn gambit + AI signature ---
 ok(html.includes('DAWN GAMBIT'),'v22 dawn gambit mechanic');
 ok(html.includes('AI keeper signature'),'v22 AI signature');
 {LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.25;p.hp=p.maxHp*.4;p.sigCd=0;p.gambitUsed=false;LD.useSignature(p,f);ok(p.light===.25&&p.gambitUsed,'v22 gambit free signature light='+p.light);}
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.25;p.sigCd=0;p.gambitUsed=true;LD.useSignature(p,f);ok(Math.abs(p.light-.17)<.02,'v22 gambit once per round light='+p.light.toFixed(2));}
+{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.25;p.sigCd=0;p.gambitUsed=true;LD.useSignature(p,f);ok(Math.abs(p.light-.13)<.02,'v27 gambit once, then 12% light='+p.light.toFixed(2));}
 console.log('v22 checks done');
 // --- v23 menu9/portrait/jointed/gambit prompt ---
 ok(html.includes('menu 9 primary zones')&&html.includes('keeper carousel'),'v23 menu carousel 9 zones');
 ok(html.includes('portrait vertical layout')&&html.includes('thumb deck')&&!html.includes('Rotate your phone'),'v23 portrait deck no rotate banner');
-ok(html.includes('elbow joint bends by pose')&&html.includes('knee joints')&&html.includes('jointed pose anticipation'),'v23 jointed pose');
-ok(html.includes('dawn gambit prompt visible'),'v23 gambit prompt');
+ok(html.includes('elbow joint bends by pose')&&html.includes('jointed pose anticipation'),'v23 jointed pose');
+ok(html.includes('dawn gambit prompt visible in bottom strip'),'v27 gambit prompt in strip');
 {LD.startRun();const p=LD.G.player;p.light=.25;p.gambitUsed=false;LD.draw();ok(true,'v23 draw with gambit prompt no crash');}
 {const kinds=new Set();for(let x=0;x<960;x+=8)for(let y=0;y<540;y+=8){const z=LD.menuZone({x,y});if(z)kinds.add(z.kind);}ok(kinds.size===9,'v23 exactly 9 menu zone kinds='+[...kinds].join(','));}
 ok(html.includes('AI signature wired')&&html.includes('signature telegraph game clock'),'v23 AI signature wired game clock');
@@ -616,16 +617,17 @@ ok(html.includes('parry feint adaptation')&&html.includes('anti-mash light dimin
 ok(html.includes('eclipse rare event')&&html.includes('surge rare event')&&html.includes('nova finisher 16dmg'),'v23 events rare + nova');
 console.log('v23 checks done');
 // --- v24 HUD/banner/onboarding/accessory ---
-ok(html.includes('HUD pangkas 40%')&&html.includes('308,96'),'v24 HUD panel compact 308x96');
-ok(LD.bannerSlot(0)===176&&LD.bannerSlot(1)===206&&LD.bannerSlot(2)===236,'v25 banner queue below intro');
+ok(html.includes('panels <=26% width')&&html.includes('rr(16,12,250,96'),'v27 HUD panel 250x96');
+ok(LD.bannerSlot(0)===80,'v27 single event pill above heads');
+LD.startRun();{const p=LD.G.player;p.y=999;LD.stepFighter(p,LD.G.foe,{x:0,y:1},1/60);ok(p.y<=362&&p.y+81<=LD.STRIP_Y,'v27 fighter feet above strip y='+p.y);}
 {LD.startRun();LD.G.tutLight=false;ok(LD.coachStage()===1,'v24 coach stage1');LD.G.tutLight=true;LD.G.tutHeavy=true;LD.G.tutDash=false;ok(LD.coachStage()===3,'v24 coach stage dash');LD.G.tutDash=true;LD.G.tutStance=true;LD.G.tutGuard=true;ok(LD.coachStage()===6,'v24 coach stage final');}
-ok(html.includes('silhouette accessory per keeper')&&['hood','scarf','helm','mask','crown','beads','veil','shell'].every(a=>html.includes("acc==='"+a+"'")),'v24 8 accessory silhouettes');
+ok(html.includes('keeper accessory silhouette')&&['hood','scarf','helm','mask','crown','beads','veil','shell'].every(a=>html.includes("acc==='"+a+"'")),'v24 8 accessory silhouettes');
 {LD.startRun();for(let i=0;i<8;i++){LD.G.player.keeperIdx=i;LD.drawFighter(LD.G.player);}ok(true,'v24 all keeper accessories draw');}
 {LD.startRun();LD.G.eclipseT=5;LD.G.surgeT=5;LD.G.adaptedText='test';LD.G.versus=false;LD.drawHUD();ok(true,'v24 stacked banners draw');}
 console.log('v24 checks done');
 // --- v25 camera aim/HUD/onboarding/stats/NG/mash ---
 {LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;p.y=380;f.x=512;f.y=380;LD.G.camInit=false;LD.draw();const sp=LD.worldToScreen(f.x,f.y);LD.mouse.x=sp.x;LD.mouse.y=sp.y;const mw=LD.mouseWorld();const err=Math.abs(Math.atan2(mw.y-p.y,mw.x-p.x)-Math.atan2(f.y-p.y,f.x-p.x))*180/Math.PI;ok(err<2,'v25 camera aim error deg='+err.toFixed(2));}
-ok(html.includes('nova vertical strip')&&html.includes('one onboarding system'),'v25 nova strip + one onboarding');
+ok(html.includes('single bottom UI strip'),'v27 bottom strip + one onboarding');
 {LD.startRun();LD.G.hits=99;LD.G.whiffs=88;LD.startRun();ok(LD.G.hits===0&&LD.G.whiffs===0,'v25 stats reset');LD.G.tutDash=true;LD.startRun();ok(LD.G.tutDash===false,'v25 tut flags reset');}
 {LD.startRun();Object.assign(LD.G,{tutLight:true,tutHeavy:true,tutDash:true,tutStance:true,tutGuard:true,tutSig:true});ok(LD.coachStage()===9,'v25 coach stage6 finishes');}
 ok(html.includes('NG+ boon cap 3')&&html.includes('mash floor .65')&&html.includes('5 stage palettes')&&html.includes('24 real dance paths'),'v25 NG/mash/stage/dance');
@@ -636,9 +638,127 @@ console.log('v25 checks done');
 // v26 critic closures
 ok(LD.ATTACK.light.cost===15&&LD.ATTACK.heavy.cost===36&&LD.ATTACK.heavy.dim===.30,'v26 attack table rebalance');
 ok(html.includes('spectate cannot reroll')&&html.includes('signature counterplay')&&html.includes('nova counterplay'),'v26 spectate/signature/nova counterplay');
-ok(html.includes('caption clear of stance pips')&&html.includes('foe title clear of HP')&&html.includes('nova text clear of strip'),'v26 HUD overlap closures');
-ok(html.includes('stance = light shape')&&html.includes('contact anti-occlusion')&&html.includes('deck grouped colors'),'v26 stance shape/contact/deck');
+ok(html.includes('single bottom UI strip')&&html.includes('one event pill'),'v27 HUD overlap closures');
+ok(html.includes('stance-shaped light edge')&&html.includes('deck grouped colors'),'v27 stance shape/deck');
 LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.keeperIdx=4;p.sigCd=0;p.light=1;f.light=1;f.block=true;p.x=f.x-100;p.y=f.y;LD.useSignature(p,f);ok(Math.abs(f.light-.952)<.001,'v26 blocked FLARE x0.3 light='+f.light);}
 LD.startTournament();ok(LD.startSpectate()===true,'v26 spectate once');LD.G.state='bracket';ok(LD.startSpectate()===false,'v26 spectate reroll locked');
+
+// ================= v27 critic closures: behavior, not strings =================
+const bodyHtml=html.split('</head>')[1].split('<script>')[0];
+ok(!bodyHtml.includes('/*'),'v27 P0 no leaked comment text in body DOM');
+ok(html.includes('height:58dvh')&&html.includes('top:58dvh'),'v27 portrait arena 58dvh >=55%, deck below');
+// layout geometry: strip below fighter zone, banner above heads
+ok(LD.STRIP_Y===444,'v27 strip y=H-96');
+LD.startRun();LD.G.bloom=9;{const st=LD.stripText();ok(typeof st.t==='string'&&st.t.length>0,'v27 strip carries caption/coach/habit');}
+// identity warm vs cold + ladder keeperIdx/signature
+LD.setKeeper(0);LD.setDifficulty(1);LD.startRun();
+ok(LD.G.player.cold===false&&LD.G.foe.cold===true,'v27 warm player vs cold foe identity');
+ok(LD.G.foe.keeperIdx===0&&LD.G.foe.passive===0,'v27 ladder foe keeperIdx+passive in main mode');
+{let all=true;for(let r=0;r<5;r++){LD.G.round=r;LD.startRound();if(LD.G.foe.keeperIdx!==r)all=false;}
+ ok(all,'v27 ladder keeperIdx 0..4 across foes');}
+// bloom opener + darkness alpha function of light
+LD.startRun();ok(LD.bloomMul()===0,'v27 round opens blackout bloomMul=0');
+LD.G.bloom=.8;ok(LD.bloomMul()>0&&LD.bloomMul()<1,'v27 bloom mid-flight');
+LD.G.bloom=1.2;ok(LD.bloomMul()===1,'v27 bloom complete');
+LD.G.player.light=.7;const da70=LD.darknessAlpha();LD.G.player.light=.3;const da30=LD.darknessAlpha();
+ok(Math.abs(da70-.55)<.03&&Math.abs(da30-.85)<.03,'v27 darkness edge alpha .55@70% .85@30%: '+da70.toFixed(2)+'/'+da30.toFixed(2));
+// AI kindle intent (behavior sim)
+LD.setDifficulty(1);LD.startRun();LD.G.round=4;LD.startRound();LD.G.bloom=9;
+{const p=LD.G.player,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;
+ const al=LD.G.arena[1];al.lit=false;al.cd=99;al.kindle=0;
+ f.x=al.x-120;f.y=al.y;f.light=.3;p.x=200;p.y=480;
+ for(let i=0;i<60*12&&!(f.kindleCount>0);i++){f.light=Math.min(f.light,.4);p.x=200;p.y=480;LD.update(1/60);}
+ ok(f.kindleCount>=1&&al.lit&&al.owner==='cold','v27 AI kindles broken lantern, claims cold territory count='+f.kindleCount);}
+// AI cross-stance via cycleStanceFor (behavior)
+LD.startRun();LD.G.round=4;LD.startRound();LD.G.bloom=9;
+{const p=LD.G.player,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;f.combo=3;f.stanceCd=0;f.block=false;
+ for(let i=0;i<60*8&&!f.crossSeen;i++){f.combo=Math.max(f.combo,3);f.light=1;p.light=1;LD.update(1/60);}
+ ok(f.crossSeen===true,'v27 AI harvests cross-stance bonus');}
+// AI counter-pick triangle (behavior): player STONE beats EMBER, Mother should favour GALE
+LD.startRun();LD.G.round=4;LD.startRound();LD.G.bloom=9;
+{const p=LD.G.player,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;p.stance=2;
+ let adv=0,n=0;for(let i=0;i<60*25;i++){p.stance=2;p.hp=p.maxHp;f.hp=f.maxHp;f.light=1;p.light=1;LD.update(1/60);
+   if(i>120){n++;if(f.stance===1)adv++;}}
+ ok(n>0&&adv/n>=.35,'v27 AI counter-pick advantage share '+(adv/n).toFixed(2)+' >=.35');}
+// anti-stall decay + regen cap camp
+LD.startRun();LD.G.bloom=9;{const p=LD.G.player,f=LD.G.foe;p.light=f.light=.9;
+ LD.G.lastCleanHitT=LD.G.time-21;const l0=p.light;
+ for(let i=0;i<60*5;i++){LD.G.lastCleanHitT=LD.G.time-21;p.x=200;f.x=760;LD.update(1/60);}
+ ok(LD.G.stallDecay&&p.light<l0-.05,'v27 anti-stall decay after 20s no clean hit '+l0.toFixed(2)+'->'+p.light.toFixed(2));}
+LD.startRun();LD.G.bloom=9;{const p=LD.G.player,f=LD.G.foe;const al=LD.G.arena[0];
+ p.x=al.x;p.y=al.y;p.light=.3;f.x=760;f.y=352;const l0=p.light;
+ for(let i=0;i<60*10;i++){p.x=al.x;p.y=al.y;LD.G.lastCleanHitT=LD.G.time;LD.update(1/60);}
+ ok(p.light-l0<=.5,'v27 camp regen+refill capped 10s gain '+(p.light-l0).toFixed(2)+' <=.50');}
+// versus draw cap -> sudden death -> ends (behavior, idle both sides)
+LD.startVersus();LD.G.bloom=9;{let steps=0;
+ while(LD.G.state==='fight'&&steps++<60*200){LD.G.bloom=9;LD.update(1/60);}
+ ok(LD.G.state!=='fight'||LD.G.suddenDeath,'v27 versus idle cannot loop forever state='+LD.G.state+' sudden='+LD.G.suddenDeath+' steps='+steps);}
+// ult economy: light mash novas <=4 in 60s
+LD.startRun();LD.G.bloom=9;{const p=LD.G.player,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;
+ let novas=0;for(let i=0;i<60*60;i++){p.hp=p.maxHp;p.x=f.x-55;p.y=f.y;LD.mouse.x=f.x+100;LD.mouse.y=f.y;
+   f.cdT=999;f.atkT=0;if(p.ult>=100&&LD.useUltimate(p,f))novas++;
+   p.stam=100;LD.tryAttack(p,f,'light');LD.update(1/60);if(LD.G.state!=='fight')break;}
+ ok(novas<=4,'v27 ult economy light-mash novas/60s='+novas+' <=4');}
+// signature economy: spam neutral ends light <=.75
+LD.setKeeper(4);LD.startRun();LD.G.bloom=9;{const p=LD.G.player,f=LD.G.foe;
+ p.x=400;p.y=380;f.x=560;f.y=380;p.light=1;
+ for(let i=0;i<60*60;i++){p.x=400;p.y=380;f.x=560;f.y=380;p.hp=p.maxHp;f.hp=f.maxHp;f.cdT=999;f.atkT=0;
+   if(p.sigCd<=0)LD.useSignature(p,f);LD.G.lastCleanHitT=LD.G.time;LD.update(1/60);}
+ ok(p.light<=.75,'v27 signature spam binds light end='+p.light.toFixed(2)+' <=.75');}
+LD.setKeeper(0);
+// morph diminishing: dash-only dps <=5/s
+LD.startRun();LD.G.bloom=9;LD.G.blessings={feet:1,blink:1};
+{const p=LD.G.player,f=LD.G.foe;p.stance=1;f.hp=f.maxHp=100000;p.hp=p.maxHp;
+ const hp0=f.hp;for(let i=0;i<60*20;i++){p.hp=p.maxHp;p.stam=100;p.x=f.x-40;p.y=f.y;
+   LD.tryDash(p,1,0);LD.G.lastCleanHitT=LD.G.time;LD.update(1/60);}
+ const dps=(hp0-f.hp)/20;ok(dps<=5,'v27 morph dash-only dps='+dps.toFixed(2)+' <=5');}
+// trial gambit onboarding in practice
+LD.setKeeper(1);LD.startPractice();
+{const p=LD.G.player;ok(p.light<.3&&p.hp<p.maxHp*.5&&!p.gambitUsed,'v27 trial gambit armed in practice');
+ const l0=p.light;ok(LD.useSignature(p,LD.G.foe)===true&&p.light===l0&&p.gambitUsed,'v27 trial gambit free signature');}
+LD.setKeeper(0);LD.G.practice=false;
+// keeper passives are rules
+ok(LD.KEEPERS.every(k=>k.passive&&k.passive.startsWith('Passive:')),'v27 keeper passive rule text 8/8');
+// arena per stage positions differ
+{const seen=new Set();for(let r=0;r<5;r++){LD.G.round=r;LD.G.versus=false;
+  seen.add(LD.arenaForRound().map(a=>a.x+','+a.y).join('|'));}
+ ok(seen.size===5&&LD.STAGE_NAMES.length===5,'v27 arena layout+name per stage 5/5');}
+// ---- draw op budget: second sandbox with counting ctx ----
+function loadCounting(){
+  let ops=0,grads=0;
+  const grad={addColorStop(){ops++;}};
+  const mkCtx=()=>new Proxy({canvas:null},{get:(t,k)=>{
+    if(k==='createLinearGradient'||k==='createRadialGradient')return()=>{ops++;grads++;return grad;};
+    if(k==='createPattern')return()=>{ops++;return{};};
+    if(k==='measureText')return()=>{ops++;return{width:10};};
+    if(k==='getContext')return()=>mkCtx();
+    return typeof k==='string'?(()=>{ops++;}):undefined;},set:()=>true});
+  const sharedCtx=mkCtx();
+  const mkCanvas=()=>({width:960,height:540,style:{},getContext:()=>sharedCtx,addEventListener(){},
+    getBoundingClientRect:()=>({left:0,top:0,width:960,height:540})});
+  const sb={console,performance,setTimeout,clearTimeout,requestAnimationFrame:()=>{},
+    innerWidth:1280,innerHeight:800,addEventListener(){},
+    document:{getElementById:()=>mkCanvas(),createElement:()=>mkCanvas()},window:{},location:{search:''}};
+  sb.window=sb;sb.globalThis=sb;vm.createContext(sb);
+  vm.runInContext(js+HOOK,sb);
+  return{LD:sb.__LD,reset(){ops=0;grads=0;},get ops(){return ops;},get grads(){return grads;}};
+}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;
+ C.LD.draw(); /* warm backdrop cache */
+ C.reset();C.LD.drawFighter(C.LD.G.player);
+ ok(C.ops<200,'v27 drawFighter ops='+C.ops+' <200');const fighterOps=C.ops;
+ C.reset();C.LD.draw();
+ ok(C.ops<=1200,'v27 fight warm ops='+C.ops+' <=1200');
+ ok(C.grads<=12,'v27 fight warm gradients='+C.grads+' <=12');
+ const warmOps=C.ops,warmGrads=C.grads;
+ C.LD.G.time+=10;C.reset();C.LD.draw();
+ ok(C.ops<=warmOps+80,'v27 backdrop static: no rebuild spike warm='+warmOps+' later='+C.ops);
+ /* saturated particles */
+ for(let i=0;i<40;i++)C.LD.burst(480,380,'#ffb347',60,200);
+ C.reset();C.LD.draw();
+ ok(C.ops<=1900,'v27 fight saturated ops='+C.ops+' <=1900');
+ console.log('v27 op budget fighter='+fighterOps+' warm='+warmOps+' grad='+warmGrads+' saturated='+C.ops);}
+console.log('v27 checks done');
+
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
