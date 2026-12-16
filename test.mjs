@@ -895,7 +895,7 @@ console.log('v29 checks done');
 // ---- v29 critic merge: bot skill0, versus/NG+/cap/oath, Monte Carlo boon, text-head ----
 {LD.setDifficulty(1);LD.setKeeper(0);LD.G.oath=null;LD.G.blessings={};LD.G.bot=true;LD.startRun();LD.G.player.skill=0; /* default beginner conditions */LD.G.player.aggro=0;let t=0;
  while(LD.G.state==='fight'&&t<60){LD.update(1/60);t+=1/60;if(LD.G.state==='upgrade')break;}
- ok(LD.G.state!=='fight'&&LD.G.foe.hp<=0,'v29 bot skill0 wins round1 in '+t.toFixed(1)+'s state='+LD.G.state);
+ ok(LD.G.state!=='fight'&&LD.G.foe.hp<=0,'v29 bot skill0 wins round1 in '+t.toFixed(1)+'s state='+LD.G.state+' php='+Math.ceil(LD.G.player.hp)+' fhp='+Math.ceil(LD.G.foe.hp)+' dist='+Math.round(Math.hypot(LD.G.player.x-LD.G.foe.x,LD.G.player.y-LD.G.foe.y))+' fblock='+LD.G.foe.block+' pblock='+LD.G.player.block+' kindle='+(!!LD.G.foe.kindleTarget));
  LD.G.bot=false;}
 { // versus synergy same, no double apply
  LD.startVersus();LD.offerVsBoons();LD.G.vsDraft.choices=[LD.UPGRADES.find(u=>u.id==='bright'),LD.UPGRADES[0],LD.UPGRADES[1]];
