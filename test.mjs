@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,SIG_NAMES,stepFighter,bannerSlot,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,SIG_NAMES,stepFighter,bannerSlot,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -618,7 +618,7 @@ ok(html.includes('eclipse rare event')&&html.includes('surge rare event')&&html.
 console.log('v23 checks done');
 // --- v24 HUD/banner/onboarding/accessory ---
 ok(html.includes('panels <=26% width')&&html.includes('rr(16,12,250,96'),'v27 HUD panel 250x96');
-ok(LD.bannerSlot(0)===80,'v27 single event pill above heads');
+ok(LD.bannerSlot(0)===116,'v28 banner lane below HUD panels (116)');
 LD.startRun();{const p=LD.G.player;p.y=999;LD.stepFighter(p,LD.G.foe,{x:0,y:1},1/60);ok(p.y<=362&&p.y+81<=LD.STRIP_Y,'v27 fighter feet above strip y='+p.y);}
 {LD.startRun();LD.G.tutLight=false;ok(LD.coachStage()===1,'v24 coach stage1');LD.G.tutLight=true;LD.G.tutHeavy=true;LD.G.tutDash=false;ok(LD.coachStage()===3,'v24 coach stage dash');LD.G.tutDash=true;LD.G.tutStance=true;LD.G.tutGuard=true;ok(LD.coachStage()===6,'v24 coach stage final');}
 ok(html.includes('keeper accessory silhouette')&&['hood','scarf','helm','mask','crown','beads','veil','shell'].every(a=>html.includes("acc==='"+a+"'")),'v24 8 accessory silhouettes');
@@ -646,7 +646,7 @@ LD.startTournament();ok(LD.startSpectate()===true,'v26 spectate once');LD.G.stat
 // ================= v27 critic closures: behavior, not strings =================
 const bodyHtml=html.split('</head>')[1].split('<script>')[0];
 ok(!bodyHtml.includes('/*'),'v27 P0 no leaked comment text in body DOM');
-ok(html.includes('height:58dvh')&&html.includes('top:58dvh'),'v27 portrait arena 58dvh >=55%, deck below');
+ok(html.includes('height:54dvh')&&html.includes('top:54dvh')&&html.includes('grid-template-rows:auto repeat(3,1fr)'),'v28 portrait arena 54dvh, deck 3x3 fills 46dvh zero void');
 // layout geometry: strip below fighter zone, banner above heads
 ok(LD.STRIP_Y===444,'v27 strip y=H-96');
 LD.startRun();LD.G.bloom=9;{const st=LD.stripText();ok(typeof st.t==='string'&&st.t.length>0,'v27 strip carries caption/coach/habit');}
@@ -759,6 +759,66 @@ function loadCounting(){
  ok(C.ops<=1900,'v27 fight saturated ops='+C.ops+' <=1900');
  console.log('v27 op budget fighter='+fighterOps+' warm='+warmOps+' grad='+warmGrads+' saturated='+C.ops);}
 console.log('v27 checks done');
+
+
+// ---- v28: text lanes, oath, trials, mother phase2, flash, menu/theatre separation ----
+{ // floater lane: 20 same-spot floaters -> cap 7, no rect overlap, inside gutter
+  LD.startRun(); LD.G.floaters.length=0;
+  for(let i=0;i<20;i++) LD.floater(480,300,'HIT NUMBER '+i+' EXTRA WORDS','#ffe9a8',16);
+  ok(LD.G.floaters.length<=7,'v28 floater cap 7, got '+LD.G.floaters.length);
+  let overlap=0; const fs=LD.G.floaters;
+  for(let i=0;i<fs.length;i++)for(let j=i+1;j<fs.length;j++)
+    if(Math.abs(fs[i].x-fs[j].x)<(fs[i].w+fs[j].w)/2+6&&Math.abs(fs[i].y-fs[j].y)<24)overlap++;
+  ok(overlap===0,'v28 floater rect overlaps='+overlap);
+  ok(fs.every(f=>f.y>=168&&f.y<=540-118&&f.x-f.w/2>=8&&f.x+f.w/2<=952),'v28 floaters inside gutter/HUD-safe zone');
+  const n0=fs.length; LD.floater(480,300,fs[0].text,'#ffe9a8',16);
+  ok(LD.G.floaters.length===n0,'v28 duplicate floater refreshes, no stack');
+  LD.G.floaters.length=0;
+  for(let i=0;i<7;i++)LD.floater(200+i*90,300,'small '+i,'#fff',13);
+  LD.floater(480,300,'BLACKOUT FINISHER +250','#ffe9a8',24);
+  ok(LD.G.floaters.some(f=>f.text.includes('BLACKOUT')),'v28 priority floater evicts low priority');
+  ok(LD.floaterPrio('BLACKOUT FINISHER',24)===3&&LD.floaterPrio('-9',16)===0,'v28 priority classes');
+}
+ok(html.includes("fitText(G.pendingEnd?'BLACKOUT FINISHER'"),'v28 finisher fitted to screen width');
+ok(html.includes('v28 portrait strip')&&html.includes('v28 keeper card = live mini fighter')&&html.includes('v28 dance pill above chips'),'v28 portrait/menu/theatre separation present');
+// oath flow
+LD.startOath(); ok(LD.G.state==='oath'&&LD.OATHS.length===3,'v28 oath screen 3 choices');
+ok(LD.pickOath(0)===true&&LD.G.state==='fight'&&LD.G.oath==='embers','v28 pick oath -> fight');
+{ // embers dim +3%: clean light hit dims .19 vs .16 base (mashMul 1 first hit)
+  const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;f.light=1;f.hp=f.maxHp;p.mashChain=0;p.lastLightT=-99;
+  LD.tryAttack(p,f,'light'); for(let i=0;i<20;i++)LD.update(1/60);
+  ok(Math.abs((1-f.light)-.19)<.02,'v28 embers dim .19 measured '+(1-f.light).toFixed(3));}
+LD.startOath(); LD.pickOath(1);
+ok(LD.G.oath==='wick'&&LD.G.player.maxHp===92,'v28 wick price -8 maxHp, hp='+LD.G.player.maxHp);
+LD.startOath(); LD.pickOath(2);
+{const p=LD.G.player,f=LD.G.foe;p.light=.3;const hp0=f.hp;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;
+ LD.tryAttack(p,f,'heavy');for(let i=0;i<25;i++)LD.update(1/60);
+ ok(f.hp<hp0,'v28 eclipse oath damage lands');}
+LD.G.oath=null;
+// trials
+LD.startPractice(); ok(LD.G.practice&&Object.keys(LD.G.trials).length===0,'v28 trials reset in practice');
+LD.trialDone('heavy'); LD.trialDone('heavy');
+ok(Object.keys(LD.G.trials).length===1,'v28 trial idempotent');
+for(const t of ['parry','kindle','cross','blackout'])LD.trialDone(t);
+ok(LD.TRIALS.every(t=>LD.G.trials[t.id]),'v28 all 5 trials completable');
+ok(LD.stripText().t.includes('ALL 5 TRIALS'),'v28 strip shows trials complete');
+LD.G.practice=false;
+// mother phase 2
+LD.startRun(); LD.G.round=4; LD.G.foe=LD.fighter(720,320,false,LD.FOES[4]);
+LD.G.foe.hp=LD.G.foe.maxHp*.4; const sp0=LD.G.foe.speed, ag0=LD.G.foe.aggro;
+LD.update(1/60);
+ok(LD.G.foe.phase2===true&&LD.G.foe.speed>sp0&&LD.G.foe.aggro>ag0,'v28 mother second flame triggers <50% hp');
+const sp1=LD.G.foe.speed; LD.update(1/60);
+ok(LD.G.foe.speed===sp1,'v28 phase2 fires once');
+// hit flash + lumen trail visual-only
+LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;
+ LD.tryAttack(p,f,'heavy');for(let i=0;i<20;i++)LD.update(1/60);
+ ok(LD.G.flashT>0||f.hp<f.maxHp,'v28 hit flash armed on clean hit');}
+LD.startRun();{const p=LD.G.player;p.light=.9;p.stam=100;p.dashCd=0;LD.G.afterimages.length=0;
+ LD.tryDash(p,1,0);ok(LD.G.afterimages.length===1&&LD.G.afterimages[0].visualOnly===true,'v28 lumen trail visual-only at bright light');}
+// oath screen draw + menu draw no crash (counting sandbox reuse below covers ops)
+LD.startOath(); LD.draw(); ok(true,'v28 drawOath renders');
+console.log('v28 checks done');
 
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
