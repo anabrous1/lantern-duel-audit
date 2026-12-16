@@ -117,7 +117,7 @@ for (let si = 0; si < 3; si++) {
   let dealt = 0;
   for (let i = 0; i < 1200; i++) {
     p.hp = p.maxHp; p.x = f.x - 55; p.y = f.y; LD.mouse.x = f.x + 100; LD.mouse.y = f.y;
-    f.block=false;f.cdT=999;f.atkT=0;f.stance=si;f.light=1;f.kindleTarget=null;f.x=720;f.vx=f.vy=0; /* v27 passive dummy: AI brain tested separately */
+    f.block=false;f.cdT=999;f.atkT=0;f.stance=si;f.light=1;f.borrowUsed=true;p.stam=100;f.kindleTarget=null; /* v29 dummy deterministic */f.x=720;f.vx=f.vy=0; /* v27 passive dummy: AI brain tested separately */
     const before = f.hp;
     LD.tryAttack(p, f, 'heavy');
     LD.update(1/60);
