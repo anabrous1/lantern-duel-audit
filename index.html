@@ -1625,7 +1625,9 @@ function frame(now){pollPad(); /* v17 pad polled every state */const raw=(now-la
     G.bloom=9;if(sc==='theatre'){G.state='theatre';G.theatreIdx=3;}else if(sc==='bracket'){startTournament();bracketAdvance();resolveTournament(true);}
     else if(sc==='versus'){startVersus();G.player.x=400;G.foe.x=560;G.player.y=G.foe.y=380;tryAttack(G.player,G.foe,'heavy');for(let i=0;i<9;i++)update(1/60);G.hitstop=0;}
     else if(sc==='draft'){startVersus();offerVsBoons();}else if(sc==='oath'){startOath();}else if(sc==='menu'){G.state='menu';}else if(sc==='cover'){G.state='cover';}else if(sc==='fight'){startRun();G.bloom=9;G.player.x=400;G.foe.x=512;G.player.y=G.foe.y=380;G.player.light=.7;G.foe.light=.35;G.player.ult=100;tryAttack(G.player,G.foe,'heavy');for(let i=0;i<9;i++)update(1/60);G.hitstop=0;G.msgT=0;}}
-  if(!demoDone&&location.search.includes('bot')){demoDone=true;G.bot=true;startOath();pickOath(0);G.bloom=9;}
+  if(!demoDone&&location.search.includes('bot')){demoDone=true;G.bot=true;startOath();pickOath(0);G.bloom=9;
+    const bt=Math.min(30,parseFloat((location.search.match(/[?&]t=([\d.]+)/)||[])[1]||0));
+    for(let i=0;i<bt*60;i++)update(1/60);G.hitstop=0;} /* v28 bot fast-forward for trailer frames */
   if(!demoDone&&location.search.includes('demo')){demoDone=true;startRun();
     G.player.x=400;G.foe.x=520;G.player.y=G.foe.y=380;
     G.player.light=.24; /* faltering: vignette narrowed */
