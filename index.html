@@ -868,6 +868,8 @@ function update(dt){if(G.state==='pause')return; /* v17 pause truly freezes */ i
       if(f.atkT>0&&bd<120){if(!p.block)p.blockT=0;p.block=true;if(p.dashCd<=0)tryDash(p,-Math.cos(p.face),-Math.sin(p.face));}
       else{p.block=false;if(p.light<.25&&!p.borrowUsed)borrowLight(p,borrowChoice(p,f),f);
         else if(bd<105&&p.cdT<=0)tryAttack(p,f,f.block?'heavy':'light');}
+      p._stall=(f.hp===p._lastFoeHp?(p._stall||0)+dt:0);p._lastFoeHp=f.hp;
+      if(p._stall>4){p._stall=2;cycleStanceFor(p,1);tryDash(p,Math.cos(p.face),Math.sin(p.face));tryAttack(p,f,'heavy');} /* v29 bot anti-stall */
       const bm2=bd>54?{x:Math.cos(p.face),y:Math.sin(p.face)*.7}:{x:0,y:0};
       stepFighter(p,f,bm2,dt);stepFighter(f,p,aiControl(f,p,dt),dt);return;} /* v29 beginner bot direct: approach, cut, dash telegraph, borrow */
     const bm=aiControl(p,f,dt);stepFighter(p,f,bm,dt);stepFighter(f,p,aiControl(f,p,dt),dt);return;}
