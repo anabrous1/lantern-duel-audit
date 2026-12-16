@@ -1,0 +1,78 @@
+name: lantern-duel-audit
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      repeats:
+        description: "test.mjs repeats (batch berat)"
+        default: "5"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: static audit
+        run: node audit.mjs | tee audit.log
+      - name: test.mjs batch
+        run: |
+          set -euo pipefail
+          N="${{ inputs.repeats || '5' }}"
+          for i in $(seq 1 "$N"); do
+            echo "=== repeat $i/$N node $(node -v) ==="
+            /usr/bin/time -v node test.mjs 2>&1 | tee -a test.log | tail -n 5
+          done
+          grep -c '^PASS' test.log
+          ! grep -q '^FAIL' test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-node${{ matrix.node }}
+          path: |
+            audit.log
+            audit.json
+            test.log
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        screen: [menu, cover, fight, versus, bracket, theatre, draft, demo]
+        viewport: ["1280,720", "960,540", "390,844"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: screenshot render (headless Chrome, no npm install)
+        run: |
+          set -euo pipefail
+          mkdir -p shots
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium)"
+          echo "chrome: $CHROME"; "$CHROME" --version
+          if [ "${{ matrix.screen }}" = "demo" ]; then Q="?demo"; else Q="?screen=${{ matrix.screen }}"; fi
+          OUT="shots/${{ matrix.screen }}-${{ matrix.viewport }}.png"
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
+            --hide-scrollbars --force-device-scale-factor=1 \
+            --window-size=${{ matrix.viewport }} --virtual-time-budget=5000 \
+            --screenshot="$OUT" "file://$PWD/index.html$Q"
+          ls -la "$OUT"
+      - name: non-blank check
+        run: |
+          python3 -c "import PIL" 2>/dev/null || pip install --quiet pillow
+          python3 check_screenshots.py shots/*.png | tee screenshot-stats.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.screen }}-${{ matrix.viewport }}
+          path: |
+            shots/
+            screenshot-stats.json
+            screenshot-stats.log
