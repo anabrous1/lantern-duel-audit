@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,SIG_NAMES,stepFighter,bannerSlot,coachStage};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,SIG_NAMES,stepFighter,bannerSlot,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -617,11 +617,20 @@ ok(html.includes('eclipse rare event')&&html.includes('surge rare event')&&html.
 console.log('v23 checks done');
 // --- v24 HUD/banner/onboarding/accessory ---
 ok(html.includes('HUD pangkas 40%')&&html.includes('308,96'),'v24 HUD panel compact 308x96');
-ok(LD.bannerSlot(0)===84&&LD.bannerSlot(1)===114&&LD.bannerSlot(2)===144,'v24 banner queue slots');
+ok(LD.bannerSlot(0)===176&&LD.bannerSlot(1)===206&&LD.bannerSlot(2)===236,'v25 banner queue below intro');
 {LD.startRun();LD.G.tutLight=false;ok(LD.coachStage()===1,'v24 coach stage1');LD.G.tutLight=true;LD.G.tutHeavy=true;LD.G.tutDash=false;ok(LD.coachStage()===3,'v24 coach stage dash');LD.G.tutDash=true;LD.G.tutStance=true;LD.G.tutGuard=true;ok(LD.coachStage()===6,'v24 coach stage final');}
 ok(html.includes('silhouette accessory per keeper')&&['hood','scarf','helm','mask','crown','beads','veil','shell'].every(a=>html.includes("acc==='"+a+"'")),'v24 8 accessory silhouettes');
 {LD.startRun();for(let i=0;i<8;i++){LD.G.player.keeperIdx=i;LD.drawFighter(LD.G.player);}ok(true,'v24 all keeper accessories draw');}
 {LD.startRun();LD.G.eclipseT=5;LD.G.surgeT=5;LD.G.adaptedText='test';LD.G.versus=false;LD.drawHUD();ok(true,'v24 stacked banners draw');}
 console.log('v24 checks done');
+// --- v25 camera aim/HUD/onboarding/stats/NG/mash ---
+{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;p.y=380;f.x=512;f.y=380;LD.G.camInit=false;LD.draw();const sp=LD.worldToScreen(f.x,f.y);LD.mouse.x=sp.x;LD.mouse.y=sp.y;const mw=LD.mouseWorld();const err=Math.abs(Math.atan2(mw.y-p.y,mw.x-p.x)-Math.atan2(f.y-p.y,f.x-p.x))*180/Math.PI;ok(err<2,'v25 camera aim error deg='+err.toFixed(2));}
+ok(html.includes('nova vertical strip')&&html.includes('one onboarding system'),'v25 nova strip + one onboarding');
+{LD.startRun();LD.G.hits=99;LD.G.whiffs=88;LD.startRun();ok(LD.G.hits===0&&LD.G.whiffs===0,'v25 stats reset');LD.G.tutDash=true;LD.startRun();ok(LD.G.tutDash===false,'v25 tut flags reset');}
+{LD.startRun();Object.assign(LD.G,{tutLight:true,tutHeavy:true,tutDash:true,tutStance:true,tutGuard:true,tutSig:true});ok(LD.coachStage()===9,'v25 coach stage6 finishes');}
+ok(html.includes('NG+ boon cap 3')&&html.includes('mash floor .475')&&html.includes('5 stage palettes')&&html.includes('24 real dance paths'),'v25 NG/mash/stage/dance');
+{LD.startRun();LD.burst(0,0,'#fff',400,100);ok(LD.G.particles.length<=240,'v25 burst clamp '+LD.G.particles.length);}
+{LD.startRun();LD.G.state='menu';LD.draw();LD.G.state='cover';LD.draw();LD.G.state='theatre';LD.draw();ok(true,'v25 menu/cover/theatre draw');}
+console.log('v25 checks done');
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
