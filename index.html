@@ -11,10 +11,10 @@
   #rotate{display:none;position:fixed;inset:auto 12px 12px 12px;z-index:5;background:rgba(10,10,30,.92);border:1px solid #ffb347;border-radius:12px;padding:12px 16px;text-align:center;font-size:16px;line-height:1.35}
   #deck{display:none}
   @media (orientation:portrait){#wrap{align-items:flex-start;padding-top:0}canvas{width:100vw!important;height:54dvh!important;border-radius:0}
-   #deck{display:grid;position:fixed;left:0;right:0;bottom:0;top:54dvh;z-index:6;grid-template-columns:repeat(3,1fr);grid-template-rows:auto repeat(3,1fr);gap:8px;padding:10px;box-sizing:border-box;background:linear-gradient(180deg,#141433,#070812)} /* v28 deck 3x3 fills 46dvh, zero black void */
+   #deck{display:grid;position:fixed;left:0;right:0;bottom:0;top:54dvh;z-index:6;grid-template-columns:repeat(3,1fr);grid-template-rows:auto repeat(4,1fr);gap:8px;padding:10px;box-sizing:border-box;background:linear-gradient(180deg,#141433,#070812)} /* v28 deck 3x3 fills 46dvh, zero black void */
    #deck .hint{grid-column:1/-1;text-align:center;font-size:14px;color:#ffe9a8}
    #deck button{min-height:64px;height:100%;font:700 15px Georgia,serif;color:#ffe9a8;background:rgba(74,44,30,.97);border:2px solid #ffb347;border-radius:12px;touch-action:none}
-   #deck button:active{background:#ffb347;color:#241832}} /* v27 portrait vertical layout: arena 58dvh crop-zoom, thumb deck 42dvh, deck grouped colors, no rotate banner */
+   #deck button:active{background:#ffb347;color:#241832}#deck button:last-child{grid-column:1/-1}} /* v28 pause spans, zero void */ /* v27 portrait vertical layout: arena 58dvh crop-zoom, thumb deck 42dvh, deck grouped colors, no rotate banner */
 </style>
 </head>
 <body>
@@ -1441,8 +1441,8 @@ function drawVsDraft(){drawBackdrop();if(G.player&&G.foe){for(const f of[G.foe,G
     fitText('owned x'+(b[u.id]||0)+' · family '+famCount(u.fam,b)+'/3'+(famCount(u.fam,b)===1?' · next = MORPH':famCount(u.fam,b)===2?' · next = APEX':''),c.x+c.w/2,c.y+140,11,'#8fe3ff',186);});
   fitText('Click a card or press 1/2/3',W/2,410,14,'#8fe3ff',600,'center','bold');}
 function drawOath(){ /* v28 oath draft: same card language as blessings, one rule per run */
-  drawBackdrop();const demo=fighter(240,392,true,null);applyKeeper(demo,G.keeper);demo.face=.15;demo.scaleMul=1.1;demo.walkPh=G.time*2;
-  const foe=fighter(720,392,false,FOES[4]);foe.face=Math.PI-.15;foe.scaleMul=1.1;foe.keeperIdx=4;foe.foeBodyIdx=4;foe.light=.45;
+  drawBackdrop();const demo=fighter(118,430,true,null);applyKeeper(demo,G.keeper);demo.face=.15;demo.scaleMul=.95;demo.walkPh=G.time*2;
+  const foe=fighter(842,430,false,FOES[4]);foe.face=Math.PI-.15;foe.scaleMul=.95;foe.keeperIdx=4;foe.foeBodyIdx=4;foe.light=.45;
   G.player=demo;G.foe=foe;drawFighter(foe);drawFighter(demo);drawDarkness();
   ctx.fillStyle='rgba(5,5,20,.55)';ctx.fillRect(0,0,W,H);
   text('Swear one oath for the ladder.',W/2,112,32,'#ffe9a8','center','bold');
@@ -1604,10 +1604,16 @@ function draw(){applyBase();
     if(G.blackoutT>0||G.pendingEnd){const lb=34*clamp(Math.max(G.blackoutT,G.pendingEnd?.8:0),0,1);ctx.fillStyle='#02020a';ctx.fillRect(0,0,W,lb);ctx.fillRect(0,H-lb,W,lb);} /* v15 cinema letterbox */
     drawPadamVignette();drawAtmosphere();
     if(G.foe.atkT>0){const f=G.foe;ctx.strokeStyle=G.player.light<.55?'rgba(255,90,70,.95)':'rgba(255,150,110,.55)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(f.x,f.y-6,44,f.face-1.1,f.face+1.1);ctx.stroke();ctx.fillStyle='#ff5a46';ctx.beginPath();ctx.arc(f.x+Math.cos(f.face)*14,f.y-24,3.5,0,TAU);ctx.arc(f.x+Math.cos(f.face)*22,f.y-24,3.5,0,TAU);ctx.fill();}
-    for(const f of G.floaters){ctx.globalAlpha=clamp(1-f.t/f.life,0,1); /* v28 readable pill behind every floater */
-      ctx.fillStyle='rgba(6,6,22,.78)';rr(f.x-f.w/2,f.y-f.size*.82,f.w,f.size*1.32,8);ctx.fill();
-      fitText(f.text,f.x,f.y+f.size*.36,f.size,f.color,f.w-12,'center','bold');}ctx.globalAlpha=1;
+    /* v28 floaters drawn screen-space after HUD: banner lane can never cover them */
     ctx.restore();ctx.globalAlpha=1;drawHUD();drawGambitPrompt();
+    {const placed=[];for(const f of G.floaters){const sp=worldToScreen(f.x,f.y);
+      const fw=Math.min(f.w,portrait?400:460),fs=f.size;
+      let fx=clamp(sp.x,fw/2+8,W-fw/2-8),fy=clamp(sp.y,portrait?150:172,H-124);
+      for(let k=0;k<6&&placed.some(q=>Math.abs(q.x-fx)<(q.w+fw)/2+6&&Math.abs(q.y-fy)<26);k++)fy=clamp(fy+28,portrait?150:172,H-124);
+      placed.push({x:fx,y:fy,w:fw});
+      ctx.globalAlpha=clamp(1-f.t/f.life,0,1);ctx.fillStyle='rgba(6,6,22,.82)';
+      rr(fx-fw/2,fy-fs*.82,fw,fs*1.32,8);ctx.fill();
+      fitText(f.text,fx,fy+fs*.36,fs,f.color,fw-12,'center','bold');}ctx.globalAlpha=1;}
     if(G.state==='pause'){ctx.fillStyle='rgba(5,5,20,.6)';ctx.fillRect(0,0,W,H);
       ctx.fillStyle='rgba(10,10,30,.9)';rr(W/2-300,206,600,120,14);ctx.fill();ctx.strokeStyle='#ffb347';rr(W/2-300,206,600,120,14);ctx.stroke();text('PAUSED',W/2,252,40,'#ffe9a8','center','bold');fitText('P resume · M mute · V shake · C contrast · X low FX · U remap (menu) · gamepad on · frame '+G.frameMs.toFixed(1)+'ms · draw '+(G.drawMs||0).toFixed(1)+'ms',W/2,288,15,'#f5e6c8',560);}}
   if(G.transT>0){ctx.fillStyle='rgba(4,4,18,'+(G.transT/.28*.55)+')';ctx.fillRect(0,0,W,H);} /* state fade */
