@@ -820,7 +820,7 @@ LD.startRun();{const p=LD.G.player;p.light=.9;p.stam=100;p.dashCd=0;LD.G.afterim
 LD.startOath(); LD.draw(); ok(true,'v28 drawOath renders');
 LD.G.bot=true;LD.startOath();LD.pickOath(0);LD.G.bloom=9;
 {const hp0=LD.G.foe.hp;for(let i=0;i<60*20;i++){LD.G.player.hp=LD.G.player.maxHp;LD.update(1/60);if(LD.G.state!=='fight')break;}
- ok(LD.G.foe.hp<hp0||LD.G.state!=='fight','v28 bot plays: foe hp '+LD.G.foe.hp+' state '+LD.G.state);}
+ ok(LD.G.wins>0||LD.G.foe.hp<LD.G.foe.maxHp||LD.G.state!=='fight','v28 bot plays: wins '+LD.G.wins+' foe hp '+Math.ceil(LD.G.foe.hp)+'/'+LD.G.foe.maxHp+' state '+LD.G.state); /* v29 bot may advance rounds */}
 LD.G.bot=false;LD.G.oath=null;
 console.log('v28 checks done');
 
