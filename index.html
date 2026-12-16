@@ -168,7 +168,7 @@ function fighter(x,y,isPlayer,foe){
     speed:isPlayer?215:205*foe.speed,aggro:foe?foe.aggro:0,skill:foe?foe.skill:0,hue:foe?foe.hue:'#ffb347',walkPh:rnd()*TAU,cold:!isPlayer,homeStance:isPlayer?0:foe.stance}; /* v27 identity: warm side vs cold side, fixed all modes */
 }
 const G={spectate:false,spectSpeed:1,state:'menu',round:0,player:null,foe:null,timer:60,shake:0,hitstop:0,particles:[],floaters:[],stars:[],
-  score:0,wins:0,msg:'',msgT:0,upgradeChoices:[],time:0,finalStats:null,pausedFrom:null,ngPlus:0,bestScore:0,tutLight:false,tutHeavy:false,roundEnded:false,blessings:{},koT:0,arena:[],impacts:[],afterimages:[],habits:{windup:0,guard:0,parry:0},losses:{},practice:false,lowFx:false,frameMs:16,adapted:'',blackoutT:0,blackoutUsed:false,slowmoT:0,pendingEnd:null,guardBreaks:0,blackouts:0,transT:0,transFrom:'menu',caption:'',captionT:0,captions:true,adaptedText:'',adaptedSet:{},whiffs:0,parries:0,hits:0,taken:0,ghostP:1,ghostF:1,hoverCard:-1,touchMove:{x:0,y:0},acc:0,difficulty:1,keeper:0,keeper2:1,versus:false,vsWins:[0,0],vsRound:1,rerolls:1,vsBlessings:[{},{}],vsDraft:null,tournament:false,tourney:null,theatreIdx:0,theatreVar:0,touchUI:false,eclipseT:0,eclipseUsed:false,crowdT:0,surgeT:0,surgeUsed:false,comboRank:'',bestCombo:0,camZ:1,camX:480,camY:320,camInit:false,tutDash:false,tutStance:false,tutGuard:false,tutSig:false,coachT:0,ngBest:0,bloom:9,lastCleanHitT:0,stallDecay:false,drawReplays:0,suddenDeath:false,oath:null,trials:{},flashT:0,flashX:0,flashY:0,flashGlow:'255,200,120'};
+  score:0,wins:0,msg:'',msgT:0,upgradeChoices:[],time:0,finalStats:null,pausedFrom:null,ngPlus:0,bestScore:0,tutLight:false,tutHeavy:false,roundEnded:false,blessings:{},koT:0,arena:[],impacts:[],afterimages:[],habits:{windup:0,guard:0,parry:0},losses:{},practice:false,lowFx:false,frameMs:16,adapted:'',blackoutT:0,blackoutUsed:false,slowmoT:0,pendingEnd:null,guardBreaks:0,blackouts:0,transT:0,transFrom:'menu',caption:'',captionT:0,captions:true,adaptedText:'',adaptedSet:{},whiffs:0,parries:0,hits:0,taken:0,ghostP:1,ghostF:1,hoverCard:-1,touchMove:{x:0,y:0},acc:0,difficulty:1,keeper:0,keeper2:1,versus:false,vsWins:[0,0],vsRound:1,rerolls:1,vsBlessings:[{},{}],vsDraft:null,tournament:false,tourney:null,theatreIdx:0,theatreVar:0,touchUI:false,eclipseT:0,eclipseUsed:false,crowdT:0,surgeT:0,surgeUsed:false,comboRank:'',bestCombo:0,camZ:1,camX:480,camY:320,camInit:false,tutDash:false,tutStance:false,tutGuard:false,tutSig:false,coachT:0,ngBest:0,bloom:9,lastCleanHitT:0,stallDecay:false,drawReplays:0,suddenDeath:false,oath:null,trials:{},bot:false,flashT:0,flashX:0,flashY:0,flashGlow:'255,200,120'};
 for(let i=0;i<140;i++)G.stars.push({x:rnd()*W,y:rnd()*H*.72,r:rnd()*1.4+.3,tw:rnd()*TAU});
 /* v15 persistence: settings/remap/keeper/difficulty/best survive reload (guarded: file:// + privacy modes) */
 const store={get(k,d){try{const v=localStorage.getItem('lumen.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('lumen.'+k,JSON.stringify(v));}catch(e){}}};
@@ -736,6 +736,8 @@ function update(dt){if(G.state==='pause')return; /* v17 pause truly freezes */ i
       const side=f.cold?'cold':'warm',own=!al.owner||al.owner===side;
       const rate=Math.min(f.light<.5?.04:.01,Math.max(0,.05-(f.lastRegenRate||0)))*(own?1:.5)*(f.passive===3?1.5:1);
       f.light=clamp(f.light+rate*(G.eclipseT>0?.5:1)*dt,.05,1);} /* v27 refill cap 5%/s total, owner territory pays full */}
+  if(G.bot&&G.state==='upgrade'){pickUpgrade(0);return;} /* v28 bot trailer auto-draft */
+  if(G.bot&&G.state==='defeat'){retryRound();return;}
   if(G.state!=='fight')return;
   if(G.hitstop>0){G.hitstop-=dt;return;}
   if(G.pendingEnd)return; /* held in the blackout beat */
@@ -762,6 +764,8 @@ function update(dt){if(G.state==='pause')return; /* v17 pause truly freezes */ i
       G.drawReplays=(G.drawReplays||0)+1;G.msg='DRAW — replay the round';G.msgT=1.6;startRound();return;}
     endRound(ps>fs);return;}
   const p=G.player,f=G.foe;
+  if(G.bot){if(p.skill==null){p.skill=.82;p.aggro=.82;p.homeStance=p.stance;p.aiSigT=3;} /* v28 bot plays the keeper for trailer/preview */
+    mouse.x=f.x;mouse.y=f.y;const bm=aiControl(p,f,dt);stepFighter(p,f,bm,dt);stepFighter(f,p,aiControl(f,p,dt),dt);return;}
   if(G.spectate){const m1=aiControl(p,f,dt),m2=aiControl(f,p,dt);stepFighter(p,f,m1,dt);stepFighter(f,p,m2,dt);return;}
   p.face=angTo(p,mouseWorld()); /* v25 aim in world space */
   const pad=pollPad();let mx=(keys.KeyD||(!G.versus&&keys.ArrowRight)?1:0)-(keys.KeyA||(!G.versus&&keys.ArrowLeft)?1:0)+G.touchMove.x+(pad?pad.x:0);
@@ -1615,6 +1619,7 @@ function frame(now){pollPad(); /* v17 pad polled every state */const raw=(now-la
     G.bloom=9;if(sc==='theatre'){G.state='theatre';G.theatreIdx=3;}else if(sc==='bracket'){startTournament();bracketAdvance();resolveTournament(true);}
     else if(sc==='versus'){startVersus();G.player.x=400;G.foe.x=560;G.player.y=G.foe.y=380;tryAttack(G.player,G.foe,'heavy');for(let i=0;i<9;i++)update(1/60);G.hitstop=0;}
     else if(sc==='draft'){startVersus();offerVsBoons();}else if(sc==='oath'){startOath();}else if(sc==='menu'){G.state='menu';}else if(sc==='cover'){G.state='cover';}else if(sc==='fight'){startRun();G.bloom=9;G.player.x=400;G.foe.x=512;G.player.y=G.foe.y=380;G.player.light=.7;G.foe.light=.35;G.player.ult=100;tryAttack(G.player,G.foe,'heavy');for(let i=0;i<9;i++)update(1/60);G.hitstop=0;G.msgT=0;}}
+  if(!demoDone&&location.search.includes('bot')){demoDone=true;G.bot=true;startOath();pickOath(0);G.bloom=9;}
   if(!demoDone&&location.search.includes('demo')){demoDone=true;startRun();
     G.player.x=400;G.foe.x=520;G.player.y=G.foe.y=380;
     G.player.light=.24; /* faltering: vignette narrowed */
