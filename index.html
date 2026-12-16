@@ -1084,7 +1084,7 @@ function drawHUD(){
   /* HUD panels sit ABOVE darkness: always readable, every bar labelled */
   ctx.fillStyle='rgba(8,8,26,.78)';rr(24,12,308,96,12);ctx.fill();rr(W-332,12,308,96,12);ctx.fill(); /* v24 HUD pangkas 40%: panel 372x134->308x96 */
   ctx.strokeStyle='rgba(255,201,120,.35)';ctx.lineWidth=1;rr(24,12,308,96,12);ctx.stroke();rr(W-332,12,308,96,12);ctx.stroke();
-  fitText((G.versus?'P1 ':'YOU ')+'— '+KEEPERS[G.keeper].name+' · '+'●▲■'[p.stance]+' '+STANCES[p.stance].name,36,32,16,'#ffe9a8',300,'left','bold');
+  fitText((G.versus?'P1 ':'YOU ')+'— '+KEEPERS[G.keeper].name+' · '+'●▲■'[p.stance]+' '+STANCES[p.stance].name,36,32,15,'#ffe9a8',232,'left','bold'); /* v25 title clear of HP */
   text('HP '+Math.ceil(p.hp),320,32,13,'#f5e6c8','right','bold');
   bar(36,40,284,14,G.ghostP,'rgba(255,90,70,.55)');bar(36,40,284,14,p.hp/p.maxHp,'#ffb347');
   text('STAMINA',36,74,12,'#8fe3ff','left','bold');bar(112,65,164,10,p.stam/100,'#8fe3ff');
@@ -1099,7 +1099,7 @@ function drawHUD(){
   text(Math.ceil(G.timer)+'',W/2,52,34,G.timer<=10?'#ff9d7a':'#f5e6c8','center','bold');
   text(G.versus?'Versus round '+G.vsRound+' · '+G.vsWins[0]+' — '+G.vsWins[1]:G.tournament?'Tournament '+(G.tourney.round===0?'quarterfinal':G.tourney.round===1?'semifinal':'FINAL')+' · Score '+G.score:'Round '+(G.round+1)+' / '+FOES.length+'   ·   Score '+G.score,W/2,76,14,'#cbba93');
   /* LANTERN NOVA meter: full = press R (P2: ') */
-  text('NOVA '+Math.round(p.ult||0)+'%',286,74,11,(p.ult||0)>=100?'#ffe9a8':'#8a7a5c','left','bold');ctx.fillStyle='rgba(0,0,0,.55)';rr(322,40,6,59,3);ctx.fill();ctx.fillStyle='#ffe9a8';const nv=59*clamp((p.ult||0)/100,0,1);if(nv>0){rr(322,99-nv,6,nv,3);ctx.fill();} /* v25 nova vertical strip, zero overlap */
+  text('NOVA '+Math.round(p.ult||0)+'%',278,74,10,(p.ult||0)>=100?'#ffe9a8':'#8a7a5c','left','bold');ctx.fillStyle='rgba(0,0,0,.55)';rr(322,40,6,59,3);ctx.fill();ctx.fillStyle='#ffe9a8';const nv=59*clamp((p.ult||0)/100,0,1);if(nv>0){rr(322,99-nv,6,nv,3);ctx.fill();} /* v25 nova vertical strip, zero overlap */
   if((p.ult||0)>=100&&G.msgT<=0)text('PRESS R!',280,74,12,'#ffe9a8','left','bold'); /* v17 text discipline: intro OR prompt, never both */
   if(G.versus){text('NOVA '+Math.round(f.ult||0)+'%',W-76,74,11,(f.ult||0)>=100?'#ffe9a8':'#8a7a5c','left','bold');ctx.fillStyle='rgba(0,0,0,.55)';rr(W-38,40,6,59,3);ctx.fill();ctx.fillStyle='#ffe9a8';const nv2=59*clamp((f.ult||0)/100,0,1);if(nv2>0){rr(W-38,99-nv2,6,nv2,3);ctx.fill();}} /* v25 foe nova strip */
   /* v25 one onboarding system: coach pill only */
