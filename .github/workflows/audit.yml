@@ -47,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        screen: [menu, cover, fight, versus, bracket, theatre, draft, demo]
+        screen: [menu, cover, fight, versus, bracket, theatre, draft, oath, demo]
         viewport: ["1280,720", "960,540", "390,844"]
     steps:
       - uses: actions/checkout@v4
