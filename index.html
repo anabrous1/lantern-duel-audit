@@ -18,7 +18,7 @@
 </style>
 </head>
 <body>
-<div id="wrap"><canvas id="game" width="960" height="540" aria-label="LUMEN — Lantern Duel: Light Is Sight, a fighting game"></canvas></div><div id="deck"><div class="hint">🏮 LUMEN — tap START LADDER in the arena, then fight from this deck</div><button data-act="left">◀ MOVE</button><button data-act="right">MOVE ▶</button><button data-act="light">⚔ LIGHT</button><button data-act="heavy">🪓 HEAVY</button><button data-act="guard">🛡 GUARD</button><button data-act="dash">💨 DASH</button><button data-act="stance">◐ STANCE</button><button data-act="sig">✦ SIGNATURE</button><button data-act="nova">🌕 NOVA</button><button data-act="pause">⏸ PAUSE</button></div>
+<div id="wrap"><canvas id="game" width="960" height="540" aria-label="LUMEN — Lantern Duel: Light Is Sight, a fighting game"></canvas></div><div id="deck"><div class="hint">🏮 LUMEN — tap START LADDER in the arena, then fight from this deck</div><button data-act="left">◀ MOVE</button><button data-act="right">MOVE ▶</button><button data-act="light" style="background:#8a4a1a">⚔ LIGHT</button><button data-act="heavy" style="background:#8a4a1a">✦ HEAVY</button><button data-act="guard" style="background:#1f5c3a">⬢ GUARD</button><button data-act="dash" style="background:#1f4a6e">≫ DASH</button><button data-act="stance" style="background:#4a2a6e">◐ STANCE</button><button data-act="sig" style="background:#4a2a6e">✦ SIGNATURE</button><button data-act="nova" style="background:#4a2a6e">● NOVA</button> /* v26 deck grouped colors */<button data-act="pause">⏸ PAUSE</button></div>
 <script>
 'use strict';
 /* LUMEN — Lantern Duel: Light Is Sight — a complete 1v1 arena fighter. One mechanic: your lantern is
@@ -81,7 +81,7 @@ const STANCES=[
  {id:'gale', name:'GALE', desc:'Swift blink, light cuts',speed:1.28,dmg:.78,reach:.92,cd:.78,stamCost:.85,color:'#8fe3ff',glow:'130,220,255'},
  {id:'stone',name:'STONE',desc:'Crushing hyper-armor guard',speed:.76,dmg:1.46,reach:1.12,cd:1.4,stamCost:1.70,color:'#c9b8ff',glow:'190,165,255'}];
 const PADAM_THRESHOLD=.38; /* below this light, the lantern falters */
-const MAX_PARTICLES=240;   /* hard cap: spectacle never costs frame rate */
+const MAX_PARTICLES=240;const ATTACK={light:{dmg:9,dim:.16,cost:15,cd:.36,reach:94},heavy:{dmg:18,dim:.30,cost:36,cd:.56,reach:112}}; /* v26 single attack table */   /* hard cap: spectacle never costs frame rate */
 const FOES=[
  {name:'Pip the Wick',hp:70,speed:.95,aggro:.58,skill:.38,stance:0,hue:'#ffd27a',title:'First spark',lore:'He guards the festival gate and fears the dark he serves.',sig:'wick',sigName:'Wick Flare',habit:'Habit: guards late — punish his windup'},
  {name:'Sister Gale',hp:85,speed:1.02,aggro:.5,skill:.45,stance:1,hue:'#8fe3ff',title:'She cuts the dark',lore:'A courier who outran her own shadow, and came back for it.',sig:'gale',sigName:'Gale Step',habit:'Habit: dashes in straight lines — sidestep, then cut'},
@@ -405,7 +405,7 @@ function burst(x,y,color,n,sp){
 /* light explosion on a clean hit: a ring of embers blown off the victim's
    lantern plus a rising plume — the dimming made visible (GLM fun pass) */
 function lightBurst(x,y,glow,heavy){
-  const n=heavy?30:17,room=Math.max(0,MAX_PARTICLES-G.particles.length);
+  const cap=G.lowFx?80:MAX_PARTICLES,n=heavy?30:17,room=Math.max(0,cap-G.particles.length); /* v26 lowFx cap */
   if(n>room)G.particles.splice(0,Math.min(G.particles.length,n-room));
   for(let i=0;i<n;i++){const a=(i/n)*TAU+rnd()*.35,s=(heavy?230:160)*(0.55+rnd()*0.7);
     G.particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.72-46,life:.45+rnd()*.55,t:0,
@@ -415,11 +415,11 @@ function floater(x,y,text,color,size){const near=G.floaters.filter(f=>Math.abs(f
 function tryAttack(f,foe,kind){
   const st=STANCES[f.stance];
   if(f.dead||f.stunT>0||f.hurtT>.1||f.block||f.atkT>0||f.cdT>0||f.dashT>0)return false;f.atkStance=f.stance; /* v15 hitstun: hurt locks action, true combos exist */
-  const cost=(kind==='heavy'?32:19)*(st.stamCost||1);
+  const cost=ATTACK[kind].cost*(st.stamCost||1); /* v26 light sustained, heavy burst */
   if(f.stam<cost)return false;
   f.stam-=cost;f.atkKind=kind;f.atkHit=false;
   f.atkT=kind==='heavy'?.34:.22;f.atkDur=f.atkT;
-  f.cdT=(kind==='heavy'?.52:.36)*st.cd;
+  f.cdT=ATTACK[kind].cd*st.cd;
   const lunge=kind==='heavy'?190:120;
   f.vx+=Math.cos(f.face)*lunge;f.vy+=Math.sin(f.face)*lunge*.55;
   SFX.swing();return true;
@@ -429,7 +429,7 @@ function useUltimate(f,foe){if(!f||!foe||foe.dead||G.pendingEnd||G.roundEnded||f
   lightBurst(f.x,f.y-8,STANCES[f.stance].glow,true);burst(f.x,f.y,STANCES[f.stance].color,42,300);
   floater(f.x,f.y-96,'LANTERN NOVA!',STANCES[f.stance].color,24);caption('[lantern nova — light floods the arena]');
   G.shake=Math.min(13,10*shakeMul*flashMul);G.hitstop=Math.max(G.hitstop,.16);
-  if(d<250){const gv=foe.block?.5:1;foe.light=clamp(foe.light-.35*gv,.05,1);foe.hp-=16*gv; /* v23 nova finisher 16dmg -35% light */foe.slowT=Math.max(foe.slowT,1.1*gv);f.light=clamp(f.light+.18,.05,1);
+  if(d<250){const gv=(foe.shieldT>0||(foe.dashT>0&&STANCES[foe.stance].id==='gale'))?0:(foe.block?.3:1); /* v26 nova counterplay */foe.light=clamp(foe.light-.35*gv,.05,1);foe.hp-=16*gv; /* v23 nova finisher 16dmg -35% light */foe.slowT=Math.max(foe.slowT,1.1*gv);f.light=clamp(f.light+.18,.05,1);
     floater(foe.x,foe.y-72,'NOVA DIM -35% light','#ffe9a8',17);
     if(foe.hp<=0){foe.hp=0;foe.dead=true;endRound(f===G.player) /* v24 spectate verdict */;}}
   else floater(foe.x,foe.y-72,'NOVA MISSES — too far','#cfe8ff',14);
@@ -437,17 +437,17 @@ function useUltimate(f,foe){if(!f||!foe||foe.dead||G.pendingEnd||G.roundEnded||f
 const SIG_NAMES=['HEARTH BURST','TAILWIND','AEGIS','BLINK','FLARE','STILLNESS','FORESIGHT','RIPTIDE'];
 function useSignature(f,foe){ /* v17 one verb per keeper, costs 8% light /* v21 rasa v16: signature murah agar berani ditekan, 6s cooldown — identity, not stats */
  if(!f||!foe||f.dead||f.stunT>0||f.hurtT>.1||f.block||f.atkT>0||f.dashT>0||G.hitstop>0||G.pendingEnd||(f.sigCd||0)>0||f.keeperIdx<0||G.state!=='fight'||f.light<=.12)return false; /* v18 signature needs neutral; v22 gambit window */
- f.sigCd=6;f.selfSpendT=4;if(f.isPlayer)G.tutSig=true; /* v25 coach stage6 done */const gambit=f.light<.3&&!f.gambitUsed;if(gambit){f.gambitUsed=true;floater(f.x,f.y-104,'DAWN GAMBIT — free signature!','#ffe9a8',16);}f.light=clamp(f.light-(gambit?0:.08),.05,1); /* v22 dawn gambit: comeback decision at low light */const i=f.keeperIdx,d=dist(f,foe);
+ f.sigCd=6;f.selfSpendT=4;if(f.isPlayer)G.tutSig=true; /* v25 coach stage6 done */const gambit=f.light<.3&&f.hp<f.maxHp*.5&&!f.gambitUsed; /* v26 gambit needs real comeback */if(gambit){f.gambitUsed=true;floater(f.x,f.y-104,'DAWN GAMBIT — free signature!','#ffe9a8',16);}f.light=clamp(f.light-(gambit?0:.08),.05,1); /* v22 dawn gambit: comeback decision at low light */const i=f.keeperIdx,d=dist(f,foe),defMul=(foe.shieldT>0||(foe.dashT>0&&STANCES[foe.stance].id==='gale'))?0:(foe.block?.3:1); /* v26 signature counterplay */
  floater(f.x,f.y-84,SIG_NAMES[i]+'!',KEEPERS[i].hue,19);caption('['+SIG_NAMES[i].toLowerCase()+(gambit?' — dawn gambit, free':' — signature spent 8% light')+']');
  burst(f.x,f.y,KEEPERS[i].hue,22,200);SFX.stance();
- if(i===0){f.light=clamp(f.light+(d<170?.12:.04),.05,1); /* v23 hearth net<=0.04 close, no light farm */if(d<170){foe.vx+=Math.cos(angTo(f,foe))*380;foe.vy+=Math.sin(angTo(f,foe))*200;}}
+ if(i===0){f.light=clamp(f.light+(d<170?.12:.04),.05,1); /* v23 hearth net<=0.04 close, no light farm */if(d<170){foe.vx+=Math.cos(angTo(f,foe))*380*defMul;foe.vy+=Math.sin(angTo(f,foe))*200*defMul;}}
  else if(i===1){f.surgeT=2.2;f.dashCd=0;}
  else if(i===2){f.shieldT=2;}
  else if(i===3){if(d>260){floater(f.x,f.y-64,'BLINK TOO FAR','#cfe8ff',14);f.sigCd=3;}else{f.x=clamp(foe.x-Math.cos(foe.face)*64,40,W-40);f.y=clamp(foe.y-Math.sin(foe.face)*40,120,H-60);f.face=angTo(f,foe);}}
- else if(i===4){if(d<300){foe.light=clamp(foe.light-.16,.05,1);foe.slowT=Math.max(foe.slowT,1.4);}}
- else if(i===5){if(d<280){foe.cdT=Math.max(foe.cdT,1.6);foe.slowT=Math.max(foe.slowT,1.2);}}
+ else if(i===4){if(d<300){foe.light=clamp(foe.light-.16*defMul,.05,1);foe.slowT=Math.max(foe.slowT,1.4*defMul);}}
+ else if(i===5){if(d<280&&defMul>0){foe.cdT=Math.max(foe.cdT,1.6*defMul);foe.slowT=Math.max(foe.slowT,1.2*defMul);}}
  else if(i===6){const fc=f.foreChain||0;const eng=d<320?1:.25;f.foreChain=fc+1;f.ult=clamp((f.ult||0)+Math.round([18,9,0][Math.min(2,fc)]*eng),0,100) /* v20 signature needs engagement */;f.foreT=[4,2.5,1.5][Math.min(2,fc)];if(fc>=2)floater(f.x,f.y-64,'FORESIGHT DIMINISHED','#cfe8ff',13);} /* v18 foresight on game clock, no setTimeout desync */
- else if(i===7){if(d<320){foe.vx+=Math.cos(angTo(foe,f))*420;foe.vy+=Math.sin(angTo(foe,f))*240;}f.stam=100;}
+ else if(i===7){if(d<320){foe.vx+=Math.cos(angTo(foe,f))*420*defMul;foe.vy+=Math.sin(angTo(foe,f))*240*defMul;}f.stam=Math.min(100,f.stam+55);} /* v26 riptide no free full refill */
  if(gambit)f.light=Math.min(f.light,.45); /* v23 gambit cap 45% light */
  return true;}
 function tryDash(f,dx,dy){if(f&&f.isPlayer)G.tutDash=true;
@@ -459,7 +459,7 @@ function tryDash(f,dx,dy){if(f&&f.isPlayer)G.tutDash=true;
 function haptic(kind){try{if(!navigator.vibrate)return;navigator.vibrate(kind==='hurt'?[30,40,30]:kind==='parry'?[10,30,60]:kind==='blackout'?[80]:kind==='heavy'?40:15);}catch(e){}} /* v25 4 haptic patterns */
 function resolveHit(att,def){if(att.isPlayer)haptic(att.atkKind);else if(def.isPlayer)haptic('hurt');
   const st=STANCES[att.atkStance==null?att.stance:att.atkStance],heavy=att.atkKind==='heavy';
-  const reach=(heavy?112:94)*st.reach,d=dist(att,def);const arc=heavy?1.35:1.2; /* generous, readable range: overlap = hit */
+  const reach=ATTACK[heavy?'heavy':'light'].reach*st.reach,d=dist(att,def);const arc=heavy?1.35:1.2; /* generous, readable range: overlap = hit */
   for(const al of G.arena){if(al.lit&&Math.hypot(att.x-al.x,att.y-al.y)<reach+16&&Math.abs(angDiff(angTo(att,al),att.face))<arc){al.lit=false;al.cd=4;floater(al.x,al.y-44,'ARENA LANTERN SHATTERED — dark zone','#c9b8ff',14);burst(al.x,al.y,'#ffe9a8',22,180);SFX.heavy();}}
   if(d>reach+def.r)return;
   if(Math.abs(angDiff(angTo(att,def),att.face))>arc)return;
@@ -471,8 +471,8 @@ function resolveHit(att,def){if(att.isPlayer)haptic(att.atkKind);else if(def.isP
     if(def.isPlayer&&def.dodgeRound<=6)G.score+=[80,40,10][Math.min(2,dChain)];return;} /* v17 perfect dodge: early dash through a strike, any stance, once per dash */
   if(def.shieldT>0){floater(def.x,def.y-64,'AEGIS!','#c9b8ff',16);burst(def.x,def.y,'#c9b8ff',12,140);SFX.block();return;}
   const blocking=def.block&&Math.abs(angDiff(angTo(def,att),def.face))<1.2;
-  let dmg=(heavy?18:9)*st.dmg*att.dmgMul*(0.9+rnd()*0.2);
-  if(!heavy){att.mashChain=(G.time-(att.lastLightT||-9)<1.2)?(att.mashChain||0)+1:0;att.lastLightT=G.time;att.mashMul=att.mashChain>=2?Math.pow(.78,Math.min(3,att.mashChain-1)) /* v25 mash floor .475 */:1;dmg*=att.mashMul; /* v24 anti-mash time chain, stance rotation no reset */}else{att.mashChain=0;att.mashMul=1;} /* v23 anti-mash light diminishing */if(stanceAdv(att,def)){dmg*=1.08;if(att.isPlayer)floater(def.x,def.y-96,'STANCE ADVANTAGE +8%','#8fe3ff',13);}if(att.crossBonus){dmg*=1.18;att.crossBonus=false;att.combo=0;floater(att.x,att.y-70,'CROSS HIT!','#8fe3ff',16);}const hyperArmor=STANCES[def.stance].id==='stone'&&def.atkT>0;if(hyperArmor&&!blocking){dmg*=.5;floater(def.x,def.y-84,'HYPER-ARMOR','#c9b8ff',14);}
+  let dmg=ATTACK[heavy?'heavy':'light'].dmg*st.dmg*att.dmgMul*(0.9+rnd()*0.2);
+  if(!heavy){att.mashChain=(G.time-(att.lastLightT||-9)<1.2)?(att.mashChain||0)+1:0;att.lastLightT=G.time;att.mashMul=att.mashChain>=2?Math.max(.65,Math.pow(.86,Math.min(3,att.mashChain-1))):1 /* v26 mash floor .65 */;dmg*=att.mashMul; /* v24 anti-mash time chain, stance rotation no reset */}else{att.mashMul=1;} /* v26 LLLH cannot erase anti-mash */ /* v23 anti-mash light diminishing */if(stanceAdv(att,def)){dmg*=1.08;if(att.isPlayer)floater(def.x,def.y-96,'STANCE ADVANTAGE +8%','#8fe3ff',13);}if(att.crossBonus){dmg*=1.18;att.crossBonus=false;att.combo=0;floater(att.x,att.y-70,'CROSS HIT!','#8fe3ff',16);}const hyperArmor=STANCES[def.stance].id==='stone'&&def.atkT>0;if(hyperArmor&&!blocking){dmg*=.5;floater(def.x,def.y-84,'HYPER-ARMOR','#c9b8ff',14);}
   if(blocking){const perfect=def.blockT<Math.min(.28,.2*(def.parryMul||1)*(def.foreT>0?1.5:1))&&(def.isPlayer||G.versus);dmg*=perfect?0:(STANCES[def.stance].id==='stone'?.18:(STANCES[att.stance].id==='ember'?.5:.35));
     /* guard chip stamina (GLM anti-turtle): heavy cuts drain more; empty stamina = GUARD BREAK, 1s vulnerable. Perfect parry costs nothing — timing beats turtling. */
     if(!perfect){def.stam=Math.max(0,def.stam-(heavy?16:9)*(STANCES[att.stance].id==='ember'?1.25:1));
@@ -480,12 +480,12 @@ function resolveHit(att,def){if(att.isPlayer)haptic(att.atkKind);else if(def.isP
         floater(def.x,def.y-78,'GUARD BREAK!','#ff9d7a',20);caption('[guard breaks]');G.impacts.push({x:def.x,y:def.y-10,kind:'heavy',t:0});
         burst(def.x,def.y,'#cfe8ff',20,190);SFX.heavy();if(att.isPlayer)G.score+=120;}}
     SFX.block();
-    if(perfect){def.parryRiskT=0;G.parries++;if(def.isPlayer)haptic('parry');const chain=(G.time-(def.lastParryT||-9)<4)?(def.parryChain||0)+1:0;def.parryChain=chain;def.lastParryT=G.time;const pUlt=[10,5,0][Math.min(2,chain)],pLight=[.12,.06,.03][Math.min(2,chain)],pStun=[.4,.32,.24] /* v23 parry stun trimmed */[Math.min(2,chain)];def.ult=clamp((def.ult||0)+pUlt,0,100); /* v18 parry diminishing core */caption('[flash parry — clang]');G.habits.parry++;G.hitstop=Math.max(G.hitstop,.09);G.impacts.push({x:def.x,y:def.y-10,kind:'parry',t:0});att.stunT=Math.max(att.stunT,pStun);def.light=clamp(def.light+(def.light<PADAM_THRESHOLD?pLight+.08:pLight),.05,1);floater(def.x,def.y-80,'+light','#ffe9a8',13);SFX.parry();lightBurst(def.x,def.y-8,'255,233,168',true);floater(def.x,def.y-62,'FLASH PARRY — COUNTER!','#ffe9a8',18);if(def.isPlayer){G.parryRound=(G.parryRound||0)+1;G.score+=Math.max(10,60-(G.parryRound-1)*10);}} /* v17 parry farm diminishing */
+    if(perfect){def.parryRiskT=0;G.parries++;if(def.isPlayer)haptic('parry');const chain=(G.time-(def.lastParryT||-9)<4)?(def.parryChain||0)+1:0;def.parryChain=chain;def.lastParryT=G.time;const pUlt=[10,5,0][Math.min(2,chain)],pLight=[.12,.06,.03][Math.min(2,chain)],pStun=[.4,.32,.24] /* v23 parry stun trimmed */[Math.min(2,chain)];def.ult=clamp((def.ult||0)+pUlt,0,100); /* v18 parry diminishing core */caption('[flash parry — clang]');G.habits.parry++;G.hitstop=Math.max(G.hitstop,.09);G.impacts.push({x:def.x,y:def.y-10,kind:'parry',t:0});att.stunT=Math.max(att.stunT,pStun);def.light=clamp(def.light+(def.light<PADAM_THRESHOLD?pLight+.08:pLight),.05,1);floater(def.x,def.y-80,'+light','#ffe9a8',13);SFX.parry();lightBurst(def.x,def.y-8,'255,233,168',true);floater(def.x,def.y-62,'FLASH PARRY — COUNTER!','#ffe9a8',18);if(def.isPlayer){G.parryRound=(G.parryRound||0)+1;G.score+=G.parryRound<=6?Math.max(10,60-(G.parryRound-1)*10):0; /* v26 parry farm cap */}} /* v17 parry farm diminishing */
     if(def.isPlayer)G.habits.guard++;G.impacts.push({x:def.x,y:def.y-10,kind:'guard',t:0});floater(def.x,def.y-36,'GUARDED','#cfe8ff',14);burst(def.x,def.y,'#cfe8ff',8,110);}
   else{
     /* THE mechanic: a clean hit dims the victim's lantern. */
     const lightBefore=def.light;
-    const dim=(heavy?.34:.16)*(heavy?1:(att.mashMul||1))*(hyperArmor?.5:1);def.light=clamp(def.light-dim,.05,1);floater(def.x,def.y-58,'-'+Math.round(dim*100)+'% light','#ffcf87',13); /* v24 dim diminishing + hyperarmor */
+    const dim=ATTACK[heavy?'heavy':'light'].dim*(heavy?1:(att.mashMul||1))*(hyperArmor?.5:1);def.light=clamp(def.light-dim,.05,1);floater(def.x,def.y-58,'-'+Math.round(dim*100)+'% light','#ffcf87',13); /* v24 dim diminishing + hyperarmor */
     if(!att.isPlayer&&G.round===3&&att.combo<2){att.light=clamp(att.light+.06,.05,1);floater(att.x,att.y-58,'STOLEN +6% light','#c9b8ff',13);burst(att.x,att.y,'#c9b8ff',10,120);} /* Dimmer steals, capped 2 per combo */
     if(att.isPlayer){G.hits++;if(heavy)G.tutHeavy=true;else G.tutLight=true;}else G.taken++;
     def.combo=0;def.hurtT=(STANCES[def.stance].id==='stone'&&def.atkT>0)?.08:.25;def.lastHurt=G.time;def.hitDir=att.face;def.hitDirT=.7;att.combo++;att.comboT=1.6;att.ult=clamp((att.ult||0)+(heavy?16:10*(att.mashMul||1)),0,100); /* v24 ult diminishing */def.ult=clamp((def.ult||0)+6,0,100);
@@ -520,7 +520,7 @@ function endRound(playerWon){if(G.player&&G.foe&&G.player.hp<=0&&G.foe.hp<=0&&!G
     G.hitstop=Math.max(G.hitstop,.3);G.score+=250;SFX.heart();setTimeout(()=>SFX.heart(),480);
     floater(G.foe.x,G.foe.y-110,'BLACKOUT FINISHER +250','#ffe9a8',24);return;}
   finalizeEnd(playerWon);}
-function startSpectate(){const t=G.tourney;if(!t)return false;let pair=null;for(let i=0;i<t.alive.length;i+=2){if(!t.alive[i].isPlayer&&!t.alive[i+1].isPlayer){pair=[t.alive[i],t.alive[i+1]];break;}}
+function startSpectate(){const t=G.tourney;if(!t)return false;t.spectated=t.spectated||{};const skey=t.round+':'+t.alive.map(a=>a.name).join('|');if(t.spectated[skey]){floater(W/2,150,'Spectate locked — bracket result stands','#cfe8ff',15);return false;}t.spectated[skey]=true; /* v26 spectate cannot reroll */let pair=null;for(let i=0;i<t.alive.length;i+=2){if(!t.alive[i].isPlayer&&!t.alive[i+1].isPlayer){pair=[t.alive[i],t.alive[i+1]];break;}}
  if(!pair)return false;G.savedPlayer=G.player;G.spectate=true;G.spectSpeed=1;G.spectPair=pair;G.round=Math.max(0,pair[1].foeIdx);G.timer=60;G.roundEnded=false;G.pendingEnd=null;
  G.player=fighter(300,360,true,FOES[Math.max(0,pair[0].foeIdx)]);G.player.isPlayer=false;G.player.name=pair[0].name;G.player.hue=pair[0].hue;G.player.skill=.62;G.player.aggro=.62;
  G.foe=fighter(660,360,false,FOES[Math.max(0,pair[1].foeIdx)]);G.foe.keeperIdx=(Math.max(0,pair[1].foeIdx)+2)%8;G.player.keeperIdx=(Math.max(0,pair[0].foeIdx)+5)%8; /* v23 AI signature wired spectate */G.foe.name=pair[1].name;G.foe.hue=pair[1].hue;G.foe.skill=.62;G.foe.aggro=.62;
@@ -599,7 +599,7 @@ function stepFighter(f,foe,move,dt){
   if(f.block&&!f.prevBlock){f.blockT=(G.time-(f.lastGuardEnd||-9)<.4)?.25:0;f.parryRiskT=f.blockT===0?.30:0;} /* v18 parry is a bet: whiffed window costs stamina+recovery */ /* v13 anti guard-flicker: re-guard fast = no parry window */
   if(!f.block&&f.prevBlock)f.lastGuardEnd=G.time;f.prevBlock=f.block;
   if(f.parryRiskT>0){f.parryRiskT-=dt;if(f.parryRiskT<=0&&f.block&&G.state==='fight'){if(G.difficulty===2)f.stam=Math.max(0,f.stam-12);f.cdT=Math.max(f.cdT,.18);floater(f.x,f.y-66,'PARRY WHIFF — open!','#ff9d7a',13);caption('[parry whiffs — guard open]');}}f.cdT=Math.max(0,f.cdT-dt);f.sigCd=Math.max(0,(f.sigCd||0)-dt);f.shieldT=Math.max(0,(f.shieldT||0)-dt);f.surgeT=Math.max(0,(f.surgeT||0)-dt);f.stanceCd=Math.max(0,(f.stanceCd||0)-dt);f.dashCd=Math.max(0,f.dashCd-dt);f.hurtT=Math.max(0,f.hurtT-dt);f.blockT+=dt;f.stunT=Math.max(0,f.stunT-dt);f.slowT=Math.max(0,f.slowT-dt);
-  f.selfSpendT=Math.max(0,(f.selfSpendT||0)-dt);if(f.crossBonus){f.crossT=(f.crossT==null?1.6:f.crossT)-dt;if(f.crossT<=0)f.crossBonus=false;}f.foreT=Math.max(0,(f.foreT||0)-dt);if((f.isPlayer||G.versus)&&!f.secondWind&&f.light<.16&&!(f.selfSpendT>0)&&G.state==='fight'){f.secondWind=true;f.light=.34;SFX.wind();lightBurst(f.x,f.y-8,'255,233,168',true);floater(f.x,f.y-70,'SECOND WIND!','#ffe9a8',19);}
+  f.selfSpendT=Math.max(0,(f.selfSpendT||0)-dt);if(f.crossBonus){f.crossT=(f.crossT==null?1.6:f.crossT)-dt;if(f.crossT<=0)f.crossBonus=false;}f.foreT=Math.max(0,(f.foreT||0)-dt);if((f.isPlayer||G.versus)&&!f.secondWind&&f.light<.16&&!(f.selfSpendT>0)&&(G.time-(f.lastHurt||-9)<2||G.versus) /* v26 second wind enemy-caused */&&G.state==='fight'){f.secondWind=true;f.light=.34;SFX.wind();lightBurst(f.x,f.y-8,'255,233,168',true);floater(f.x,f.y-70,'SECOND WIND!','#ffe9a8',19);}
   f.comboT-=dt;if(f.comboT<=0)f.combo=0;
   if(f.block&&f.stunT<=0&&f.blockT>.4){f.stam=Math.max(0,f.stam-10*dt) /* v22 guard bleed anti guard-punish */; /* holding guard bleeds stamina (0.4s grace: tap-parry stays free) */
     if(f.stam<=0){f.stam=35;f.block=false;f.stunT=Math.max(f.stunT,1);G.guardBreaks++;floater(f.x,f.y-78,'GUARD BREAK!','#ff9d7a',20);SFX.heavy();}}
@@ -1017,7 +1017,7 @@ function drawDarkness(){
   for(const f of [G.player,G.foe]){if(!f)continue;
     const sputter=f.light<PADAM_THRESHOLD
       ? .8+.2*Math.abs(Math.sin(G.time*13+f.x))*(0.6+0.4*Math.sin(G.time*29)) : 1;
-    const R=(70+330*f.light)*(f.lightMul||1)*sputter; /* v17 dimming visible: radius strictly follows LIGHT% */
+    const shape=[1,.82,1.22][f.stance];const R=(70+330*f.light)*(f.lightMul||1)*shape*sputter; /* v26 stance = light shape: stone narrow-intense, gale wide-dim */ /* v17 dimming visible: radius strictly follows LIGHT% */
     const g=d.createRadialGradient(f.x,f.y,10,f.x,f.y,R);
     g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.55,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,0)');
     d.fillStyle=g;d.beginPath();d.arc(f.x,f.y,R,0,TAU);d.fill();}
@@ -1065,7 +1065,7 @@ function drawAtmosphere(strength){strength=strength==null?1:strength; /* vignett
       gc.fillRect(Math.floor(rnd()*128),Math.floor(rnd()*128),1,1);}}
   if((G.drawMs||0)>6)return;ctx.save();ctx.globalAlpha=(hiContrast?.025:.05)*strength;
   const ox=flashMul<1?0:Math.floor(G.time*8)%128,oy=flashMul<1?0:Math.floor(G.time*5)%128;
-  ctx.translate(-ox,-oy);ctx.fillStyle=ctx.createPattern(grainCanvas,'repeat');
+  ctx.translate(-ox,-oy);if(!G.grainPattern)G.grainPattern=ctx.createPattern(grainCanvas,'repeat');ctx.fillStyle=G.grainPattern; /* v26 cached grain */
   ctx.fillRect(0,0,W+128,H+128);ctx.restore(); /* grain/gloom, frozen under reduced flash */
 }
 function bar(x,y,w,h,frac,color,bg){ctx.fillStyle=bg||'rgba(0,0,0,.55)';rr(x,y,w,h,h/2);ctx.fill();
@@ -1089,8 +1089,8 @@ function drawHUD(){
   bar(36,40,284,14,G.ghostP,'rgba(255,90,70,.55)');bar(36,40,284,14,p.hp/p.maxHp,'#ffb347');
   text('STAMINA',36,74,12,'#8fe3ff','left','bold');bar(112,65,164,10,p.stam/100,'#8fe3ff');
   text('LIGHT '+Math.round(p.light*100)+'%',36,98,12,'#ffe9a8','left','bold');bar(112,89,164,10,p.light,'#ffe9a8');
-  fitText(f.name.toUpperCase()+' — '+'●▲■'[f.stance]+' '+STANCES[f.stance].name,W-36,32,16,'#ffd9c9',300,'right','bold');
-  text('HP '+Math.ceil(f.hp),W-320,32,13,'#f5e6c8','left','bold');
+  fitText(f.name.toUpperCase()+' — '+'●▲■'[f.stance]+' '+STANCES[f.stance].name,W-92,32,15,'#ffd9c9',232,'right','bold'); /* v26 foe title clear of HP */
+  text('HP '+Math.ceil(f.hp),W-36,32,13,'#f5e6c8','right','bold');
   bar(W-320,40,284,14,G.ghostF,'rgba(255,90,70,.55)');bar(W-320,40,284,14,f.hp/f.maxHp,'#ff8f6b');
   text('STAMINA',W-320,74,12,'#c9b8ff','left','bold');bar(W-244,65,164,10,f.stam/100,'#c9b8ff'); /* v19 foe HUD mirrors player geometry */
   text('LIGHT '+Math.round(f.light*100)+'%',W-320,98,12,'#ffe9a8','left','bold');bar(W-244,89,164,10,f.light,'#ffe9a8');
@@ -1099,9 +1099,9 @@ function drawHUD(){
   text(Math.ceil(G.timer)+'',W/2,52,34,G.timer<=10?'#ff9d7a':'#f5e6c8','center','bold');
   text(G.versus?'Versus round '+G.vsRound+' · '+G.vsWins[0]+' — '+G.vsWins[1]:G.tournament?'Tournament '+(G.tourney.round===0?'quarterfinal':G.tourney.round===1?'semifinal':'FINAL')+' · Score '+G.score:'Round '+(G.round+1)+' / '+FOES.length+'   ·   Score '+G.score,W/2,76,14,'#cbba93');
   /* LANTERN NOVA meter: full = press R (P2: ') */
-  text('NOVA '+Math.round(p.ult||0)+'%',278,74,10,(p.ult||0)>=100?'#ffe9a8':'#8a7a5c','left','bold');ctx.fillStyle='rgba(0,0,0,.55)';rr(322,40,6,59,3);ctx.fill();ctx.fillStyle='#ffe9a8';const nv=59*clamp((p.ult||0)/100,0,1);if(nv>0){rr(322,99-nv,6,nv,3);ctx.fill();} /* v25 nova vertical strip, zero overlap */
-  if((p.ult||0)>=100&&G.msgT<=0)text('PRESS R!',36,124,12,'#ffe9a8','left','bold'); /* v17 text discipline: intro OR prompt, never both */
-  if(G.versus){text('NOVA '+Math.round(f.ult||0)+'%',W-76,74,11,(f.ult||0)>=100?'#ffe9a8':'#8a7a5c','left','bold');ctx.fillStyle='rgba(0,0,0,.55)';rr(W-38,40,6,59,3);ctx.fill();ctx.fillStyle='#ffe9a8';const nv2=59*clamp((f.ult||0)/100,0,1);if(nv2>0){rr(W-38,99-nv2,6,nv2,3);ctx.fill();}} /* v25 foe nova strip */
+  text('NOVA '+Math.round(p.ult||0)+'%',316,74,10,(p.ult||0)>=100?'#ffe9a8':'#8a7a5c','right','bold');ctx.fillStyle='rgba(0,0,0,.55)';rr(322,40,6,59,3); /* v26 nova text clear of strip */ctx.fill();ctx.fillStyle='#ffe9a8';const nv=59*clamp((p.ult||0)/100,0,1);if(nv>0){rr(322,99-nv,6,nv,3);ctx.fill();} /* v25 nova vertical strip, zero overlap */
+  if((p.ult||0)>=100&&G.msgT<=0){ctx.fillStyle='rgba(74,44,30,.95)';rr(232,82,84,20,8);ctx.fill();text('PRESS R!',274,96,11,'#ffe9a8','center','bold');} /* v26 prompt pill inside panel */ /* v17 text discipline: intro OR prompt, never both */
+  if(G.versus){text('NOVA '+Math.round(f.ult||0)+'%',W-44,74,10,(f.ult||0)>=100?'#ffe9a8':'#8a7a5c','right','bold');ctx.fillStyle='rgba(0,0,0,.55)';rr(W-38,40,6,59,3);ctx.fill();ctx.fillStyle='#ffe9a8';const nv2=59*clamp((f.ult||0)/100,0,1);if(nv2>0){rr(W-38,99-nv2,6,nv2,3);ctx.fill();}} /* v25 foe nova strip */
   /* v25 one onboarding system: coach pill only */
   /* visible touch controls once a finger has played */
   if(G.touchUI&&(G.state==='fight'||G.state==='pause')){ctx.save();ctx.globalAlpha=.75;ctx.fillStyle='rgba(10,10,30,.7)';rr(892,14,54,40,10);ctx.fill();rr(812,14,54,40,10);ctx.fill();ctx.strokeStyle='#ffb347';rr(892,14,54,40,10);ctx.stroke();rr(812,14,54,40,10);ctx.stroke();text('❚❚',919,42,17,'#ffe9a8');text(muted?'✕♪':'♪',839,42,18,'#ffe9a8');ctx.restore();}
@@ -1122,7 +1122,7 @@ function drawHUD(){
   if(p.combo>=2){const cs=worldToScreen(p.x,p.y-92);text(p.combo+' COMBO'+(comboRankFor(p.combo)?' · RANK '+comboRankFor(p.combo):''),cs.x,cs.y,17,'#ffd27a','center','bold');} /* v25 combo world */
   if(G.eclipseT>0){const by=bannerSlot(G.adaptedText&&!G.versus?1:0);ctx.fillStyle='rgba(30,18,60,.88)';rr(W/2-210,by,420,26,9);ctx.fill();ctx.strokeStyle='#c9b8ff';rr(W/2-210,by,420,26,9);ctx.stroke();fitText('ECLIPSE '+Math.ceil(G.eclipseT)+'s — refill halved · KINDLE +24%',W/2,by+17,12,'#e6dcff',400,'center','bold');}
   if(G.surgeT>0){const by=bannerSlot((G.adaptedText&&!G.versus?1:0)+(G.eclipseT>0?1:0));ctx.fillStyle='rgba(74,44,10,.9)';rr(W/2-230,by,460,26,9);ctx.fill();ctx.strokeStyle='#ffd27a';rr(W/2-230,by,460,26,9);ctx.stroke();fitText('FESTIVAL SURGE '+Math.ceil(G.surgeT)+'s — combo score x2',W/2,by+17,12,'#ffe9a8',440,'center','bold');}
-  if(G.captions&&G.captionT>0){ctx.globalAlpha=clamp(G.captionT,0,1);ctx.fillStyle='rgba(5,5,20,.72)';rr(W/2-220,H-92,440,26,9);ctx.fill();text(G.caption,W/2,H-74,14,'#cfe8ff','center','bold');ctx.globalAlpha=1;}
+  if(G.captions&&G.captionT>0){ctx.globalAlpha=clamp(G.captionT,0,1);ctx.fillStyle='rgba(5,5,20,.72)';rr(W/2-220,H-132,440,26,9);ctx.fill();text(G.caption,W/2,H-114,14 /* v26 caption clear of stance pips */,'#cfe8ff','center','bold');ctx.globalAlpha=1;}
   /* aim reticle + in-range ring: onboarding you can see */
   ctx.strokeStyle=dist(p,f)<112?'rgba(255,233,168,.95)':'rgba(207,232,255,.55)';ctx.lineWidth=2;
   ctx.beginPath();ctx.arc(mouse.x,mouse.y,10,0,TAU);ctx.stroke();
@@ -1353,7 +1353,7 @@ function drawCover(){ /* v15 cover art: the duel itself, symmetric clash, readab
   ctx.strokeStyle='rgba(255,179,71,.5)';ctx.lineWidth=1.4;rr(W/2-330,482,660,40,11);ctx.stroke();
   text('Every clean hit dims their sight. Blackout finishes it.',W/2,508,20,'#f5e6c8','center','bold');
 }
-function draw(){
+function draw(){ctx.fillStyle='#070716';ctx.fillRect(0,0,W,H); /* v26 no camera-edge ghosting */
   ctx.save();
   if(G.shake>0)ctx.translate((rnd()-.5)*G.shake,(rnd()-.5)*G.shake);
   if(G.state==='cover'){drawCover();drawAtmosphere(.4);}
@@ -1364,7 +1364,7 @@ function draw(){
   else if(G.state==='upgrade'){drawUpgrade();}
   else if(G.state==='victory'){drawEnd(true);}
   else if(G.state==='defeat'){drawEnd(false);}
-  else{ctx.save();const ct=camTarget();if(!G.camInit){G.camZ=ct.z;G.camX=ct.x;G.camY=ct.y;G.camInit=true;}G.camZ+=(ct.z-G.camZ)*.08;G.camX+=(ct.x-G.camX)*.08;G.camY+=(ct.y-G.camY)*.08;ctx.translate(W/2,H/2);ctx.scale(G.camZ,G.camZ);ctx.translate(-G.camX,-G.camY); /* v25 smoothed camera, aim inverse */
+  else{ctx.save();const ct=camTarget();if(!G.camInit){G.camZ=ct.z;G.camX=ct.x;G.camY=ct.y;G.camInit=true;}const ck=1-Math.exp(-Math.min(.05,(G.frameMs||16)/1000)*5);G.camZ+=(ct.z-G.camZ)*ck;G.camX+=(ct.x-G.camX)*ck;G.camY+=(ct.y-G.camY)*ck; /* v26 dt camera */ctx.translate(W/2,H/2);ctx.scale(G.camZ,G.camZ);ctx.translate(-G.camX,-G.camY); /* v25 smoothed camera, aim inverse */
     drawBackdrop();
     for(const al of G.arena){ctx.save();if(al.lit){const ag=ctx.createRadialGradient(al.x,al.y,4,al.x,al.y,86);ag.addColorStop(0,'rgba(255,220,150,.5)');ag.addColorStop(1,'rgba(255,220,150,0)');ctx.fillStyle=ag;ctx.beginPath();ctx.arc(al.x,al.y,86,0,TAU);ctx.fill();}
       else{ctx.fillStyle='rgba(2,2,14,.55)';ctx.beginPath();ctx.ellipse(al.x,al.y+18,86,34,0,0,TAU);ctx.fill();}
@@ -1383,7 +1383,7 @@ function draw(){
       ctx.beginPath();ctx.ellipse(ai.x,ai.y,16,26,0,0,TAU);ctx.fill();ctx.restore();}
     if(G.player.light<PADAM_THRESHOLD){ctx.save();ctx.globalAlpha=.4;ctx.fillStyle='#0a0a22';
       ctx.beginPath();ctx.ellipse(G.player.x+26,G.player.y+10,16,27,.15,0,TAU);ctx.fill();ctx.restore();} /* shadow decoy silhouette */
-    drawFighter(G.foe);drawFighter(G.player);
+    drawFighter(G.foe);if(dist(G.player,G.foe)<70)ctx.globalAlpha=.72;drawFighter(G.player);ctx.globalAlpha=1; /* v26 contact anti-occlusion */
     for(const p of G.particles){ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.color;
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill();}
     ctx.globalAlpha=1;drawDarkness();{ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='rgba(20,14,40,.9)';ctx.lineWidth=2;for(let r=0;r<2;r++){ctx.beginPath();ctx.moveTo(-20,26+r*34);ctx.quadraticCurveTo(W/2,86+r*34,W+20,26+r*34);ctx.stroke();for(let i=0;i<9;i++){const lx=60+i*105,ly=34+r*34+Math.sin(i/8*Math.PI)*26;ctx.fillStyle=['#ffb347','#ff8f6b','#8fe3ff','#c9b8ff'][(i+r)%4];ctx.globalAlpha=.28;ctx.beginPath();ctx.ellipse(lx,ly,9,13,0,0,TAU);ctx.fill();}}ctx.restore();} /* v19 foreground lantern strings parallax */
