@@ -646,7 +646,7 @@ LD.startTournament();ok(LD.startSpectate()===true,'v26 spectate once');LD.G.stat
 // ================= v27 critic closures: behavior, not strings =================
 const bodyHtml=html.split('</head>')[1].split('<script>')[0];
 ok(!bodyHtml.includes('/*'),'v27 P0 no leaked comment text in body DOM');
-ok(html.includes('height:54dvh')&&html.includes('top:54dvh')&&html.includes('grid-template-rows:auto repeat(3,1fr)'),'v28 portrait arena 54dvh, deck 3x3 fills 46dvh zero void');
+ok(html.includes('height:54dvh')&&html.includes('top:54dvh')&&html.includes('grid-template-rows:auto repeat(4,1fr)'),'v28 portrait arena 54dvh, deck fills 46dvh zero void');
 // layout geometry: strip below fighter zone, banner above heads
 ok(LD.STRIP_Y===444,'v27 strip y=H-96');
 LD.startRun();LD.G.bloom=9;{const st=LD.stripText();ok(typeof st.t==='string'&&st.t.length>0,'v27 strip carries caption/coach/habit');}
