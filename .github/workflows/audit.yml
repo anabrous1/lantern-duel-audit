@@ -76,3 +76,28 @@ jobs:
             shots/
             screenshot-stats.json
             screenshot-stats.log
+
+  trailer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: bot gameplay frames (headless Chrome virtual time)
+        run: |
+          set -euo pipefail
+          mkdir -p frames
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium)"
+          for i in $(seq 0 29); do
+            T=$((800 + i*500))
+            OUT=$(printf "frames/f%02d.png" "$i")
+            "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
+              --hide-scrollbars --force-device-scale-factor=1 \
+              --window-size=1280,720 --virtual-time-budget=$T \
+              --screenshot="$OUT" "file://$PWD/index.html?bot" >/dev/null 2>&1
+            ls -la "$OUT"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trailer-frames
+          path: frames/
