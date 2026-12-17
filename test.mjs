@@ -1153,5 +1153,23 @@ ok(html.includes('demo.scaleMul=.36/bodyFor(demo).h')&&html.includes('rr(54,180,
  ok(C.ops<=700,'v32 fight warm ops='+C.ops+' <=700');console.log('v32 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v32 checks done');
 
+{ // v33 douse expiry + self-state gate + steal relight cd
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.light=.2;p.borrowUsed=false;p.stunT=1;
+ ok(LD.borrowLight(p,'douse',f)===false,'v33 douse rejected while stunned');
+ p.stunT=0;ok(LD.borrowLight(p,'douse',f)===true&&p.nextHitMul===2,'v33 douse arms x2');
+ for(let i=0;i<130;i++)LD.stepFighter(p,f,{x:0,y:0},1/60);
+ ok(p.nextHitMul===1,'v33 douse x2 expires with invis');
+ ok(html.includes('al.cd=12'),'v33 stolen lantern relightable after 12s');
+ ok(html.includes('dmg+def.maxHp*.25'),'v33 douse bonus capped 25% maxHP');}
+{ // v33 archetype sig telegraph + lockout + screen gate
+ ok(html.includes('archTeleT=.45')&&html.includes('FOE SIGNATURE INCOMING'),'v33 archetype sig telegraphed');
+ ok(html.includes('f.aiSigT=Math.max(f.aiSigT||0,4)')&&html.includes('f.sigT=Math.max(f.sigT||0,4)'),'v33 shared sig lockout both ways');
+ ok(html.includes("includes('debug')&&location.search.includes('screen=')"),'v33 screen hook debug-gated');
+ ok(html.includes("'WHIFF — move closer'"),'v33 whiff pill shortened');
+ ok(html.includes('PLAYGROUND · ∞'),'v33 playground HUD label');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=700,'v33 fight warm ops='+C.ops+' <=700');console.log('v33 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v33 checks done');
+
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
