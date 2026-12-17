@@ -556,7 +556,7 @@ function floater(x,y,text,color,size){size=size||16;const prio=floaterPrio(text,
  if(prio>G.floaters[0].prio){const old=G.floaters[0];G.floaters[0]=e;if(old.prio>=1)G.floaterQ.unshift(old);return;}
  G.floaterQ.push(e);G.floaterQ.sort((a,b)=>b.prio-a.prio);
  while(G.floaterQ.length>5)G.floaterQ.pop();}
-function floaterLane(fx,fy,fw){fy=clamp(fy,152,H-124);for(const h of[G.player,G.foe]){if(!h)continue;const hs=worldToScreen(h.x,h.y);if(Math.abs(hs.x-fx)<fw/2+56&&fy>hs.y-138&&fy<hs.y+54)fy=Math.max(152,hs.y-150);}return fy;}
+function floaterLane(fx,fy,fw){fy=clamp(fy,152,H-124);for(const h of[G.player,G.foe]){if(!h)continue;const hs=worldToScreen(h.x,h.y);if(Math.abs(hs.x-fx)<fw/2+56&&fy>hs.y-164&&fy<hs.y+54)fy=Math.max(152,hs.y-176);}return fy;}
 function textQueueState(){return{banner:G.msgT>0?G.msg:null,visible:G.floaters.length,queued:G.floaterQ.length,
  dupes:new Set([...G.floaters,...G.floaterQ].map(f=>f.text)).size!==G.floaters.length+G.floaterQ.length};}
 function tryAttack(f,foe,kind){
