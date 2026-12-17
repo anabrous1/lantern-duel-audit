@@ -1030,7 +1030,7 @@ LD.drawIcon('lantern',100,100,1,'#ffe9a8');ok(true,'v30 drawIcon renders');
  measure('menu',L=>{L.G.state='menu';L.G.playground=false;},700);
  measure('cover',L=>{L.G.state='cover';},1400);
  measure('bracket',L=>{L.startTournament();},1400);
- measure('theatre',L=>{L.G.state='theatre';},1500); // v31 curtain+floor stage, fight warm stays <=700
+ measure('theatre',L=>{L.G.state='theatre';},1700); // v34 theatre 8/8 keepers row, fight warm stays <=700
  measure('oath',L=>{L.startOath();},1400);
  measure('rush',L=>{L.startRush();},1400);
  measure('playground',L=>{L.startPlayground();},1400);
@@ -1065,7 +1065,7 @@ console.log('v30 checks done');
  ok(Math.abs(feetA-feetB)<1&&feetA<482,'v31 cover feet baseline equal '+feetA.toFixed(0)+' above tagline panel');
  ok(a.atkKind==='heavy'&&b.atkKind==='heavy','v31 cover spark-cross clash poses');}
 ok(LD.bannerSlot(0)<120,'v31 banner safe-zone above heads slot='+LD.bannerSlot(0));
-{LD.startPlayground();const eff=LD.G.playF.map(f=>f.scaleMul*LD.bodyFor(f).h);
+{LD.startPlayground();const eff=LD.G.playF.map(f=>f.scaleMul*Math.max(LD.bodyFor(f).w,LD.bodyFor(f).h));
  ok(Math.max(...eff)-Math.min(...eff)<.01,'v31 playground uniform effective scale '+eff.map(x=>x.toFixed(2)).join(','));
  ok(html.includes('bar(pf.x-22,pf.y+74')&&html.includes('bar(pf.x-22,pf.y+82'),'v31 playground mini HP/light bars P1-P4');
  LD.draw();LD.G.playground=false;}
@@ -1133,8 +1133,8 @@ console.log('v31 checks done');
  ok(html.includes('rr(W/2-190,bannerSlot(0),380,42,12)'),'v32 banner 380 wide inside HUD gap');
  LD.startRun();LD.G.player.x=400;LD.G.foe.x=512;LD.G.player.y=LD.G.foe.y=380;LD.G.camInit=false;
  const hs=LD.worldToScreen(512,380);const fy=LD.floaterLane(hs.x,hs.y-66,220);
- ok(fy<=hs.y-138||fy>=152&&fy<hs.y-100,'v32 floater lane above halo fy='+fy.toFixed(0)+' head='+hs.y.toFixed(0));
- ok(LD.floaterLane(480,100,300)===152,'v32 floater lane below banner');}
+ ok(fy<=hs.y-120,'v34 floater lane clears head fy='+fy.toFixed(0)+' head='+hs.y.toFixed(0));
+ ok(LD.floaterLane(480,100,300)===138,'v34 floater lane below banner');}
 ok(html.includes("kind==='eclipse'")&&html.includes('quadraticCurveTo(0,-11,11,-3)'),'v32 eclipse crescent + shaped theatre mask icons');
 ok(html.includes('bc[i%4]')&&html.includes('i<20'),'v32 bracket bunting pennants bright in backplate');
 ok(html.includes('demo.scaleMul=.36/bodyFor(demo).h')&&html.includes('rr(54,180,322,22,8)'),'v32 portrait keeper clear of difficulty backplate');
@@ -1160,7 +1160,7 @@ console.log('v32 checks done');
  for(let i=0;i<130;i++)LD.stepFighter(p,f,{x:0,y:0},1/60);
  ok(p.nextHitMul===1,'v33 douse x2 expires with invis');
  ok(html.includes('al.cd=12'),'v33 stolen lantern relightable after 12s');
- ok(html.includes('dmg+def.maxHp*.25'),'v33 douse bonus capped 25% maxHP');}
+ ok(html.includes('bd+def.maxHp*.25'),'v34 douse cap applied last vs base dmg');}
 { // v33 archetype sig telegraph + lockout + screen gate
  ok(html.includes('archTeleT=.45')&&html.includes('FOE SIGNATURE INCOMING'),'v33 archetype sig telegraphed');
  ok(html.includes('f.aiSigT=Math.max(f.aiSigT||0,4)')&&html.includes('f.sigT=Math.max(f.sigT||0,4)'),'v33 shared sig lockout both ways');
@@ -1170,6 +1170,42 @@ console.log('v32 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=700,'v33 fight warm ops='+C.ops+' <=700');console.log('v33 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v33 checks done');
+
+{ // v34 visual P0 closures
+ ok(html.includes('n=heavy?18:11')&&html.includes('ctx.globalAlpha=.5;ctx.fill()'),'v34 particle occlusion cut');
+ ok(html.includes('(f.keeperIdx+(f.isPlayer?0:3))%8'),'v34 foe robe never twin of player');
+ ok(html.includes('ctx.globalAlpha=.45+.55*G.foe.light'),'v34 foe alpha follows LIGHT');
+ ok(!html.includes('if(i===G.theatreIdx)return;const x=90'),'v34 theatre shows 8/8 keepers');
+ ok(html.includes('[3,5,7,9].includes(att.combo)'),'v34 combo floater milestones only');
+ ok(html.includes('bar(585,74,60,10,f.light'),'v34 portrait foe LIGHT bar');}
+{ // v34 rush streak: fast second lantern pays bonus
+ LD.startRush();const r=LD.G.rush,p=LD.G.player;LD.keys[LD.REMAP.guard]=true;
+ const lightLamp=i=>{p.x=r.lamps[i].x;p.y=r.lamps[i].y;for(let k=0;k<40&&!r.lamps[i].lit;k++)LD.updateRush(1/60);};
+ lightLamp(0);const s1=LD.G.score;lightLamp(1);
+ ok(r.lit===2&&LD.G.score-s1>200,'v34 rush streak bonus score +'+(LD.G.score-s1));
+ LD.keys[LD.REMAP.guard]=false;LD.G.state='menu';}
+{ // v34 douse consumed on guard contact, cap last
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;f.face=Math.PI;f.block=true;f.blockT=1;f.stam=100;
+ p.nextHitMul=2;p.atkKind='heavy';p.atkStance=2;const hp0=f.hp;LD.resolveHit(p,f);
+ ok(p.nextHitMul===1,'v34 douse consumed by guard contact');
+ ok(hp0-f.hp<=f.maxHp*.25+30,'v34 douse dmg capped loss='+(hp0-f.hp).toFixed(1));}
+{ // v34 dash-hit cd stops stunlock, guard press costs stamina
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=f.x-20;p.y=f.y;p.face=0;p.dashT=.15;p.dashKind='stone';f.stunT=0;
+ LD.stepFighter(p,f,{x:0,y:0},1/60);ok(f.dashHitCd>0&&f.stunT>0,'v34 shove lands + dashHitCd armed');
+ f.stunT=0;p.dashT=.15;LD.stepFighter(p,f,{x:0,y:0},1/60);
+ ok(f.stunT===0,'v34 shove cannot refresh during dashHitCd');
+ p.block=true;p.prevBlock=false;p.stam=100;LD.stepFighter(p,f,{x:0,y:0},1/60);
+ ok(p.stam<=95,'v34 guard press costs 5 stamina stam='+p.stam.toFixed(0));
+ ok(html.includes('Math.max(.45,f.dashCdMul||1)'),'v34 dash cooldown floor');}
+{ // v34 second wind versus no free relight, lowFx sheds atmosphere
+ LD.startVersus();const p=LD.G.player;p.light=.13;p.secondWind=false;p.selfSpendT=0;p.lastHurt=LD.G.time-99;
+ LD.stepFighter(p,LD.G.foe,{x:0,y:0},1/60);
+ ok(!p.secondWind,'v34 versus self-spend no free Second Wind');
+ ok(html.includes('function drawAtmosphere(strength){if(G.lowFx)return;')&&html.includes('function drawPadamVignette(){if(G.lowFx)return;'),'v34 lowFx sheds full-screen passes');
+ ok(html.includes('lastParryT||-9)<8'),'v34 parry chain window 8s');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=700,'v34 fight warm ops='+C.ops+' <=700');console.log('v34 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v34 checks done');
 
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
