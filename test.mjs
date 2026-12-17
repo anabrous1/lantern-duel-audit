@@ -1256,5 +1256,19 @@ console.log('v36 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=720,'v37 fight warm ops='+C.ops+' <=720');console.log('v37 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v37 checks done');
+
+{ // v38 flicker guard + switch surge + peripheral bloom
+ LD.startRun();const a=LD.G.player,b=LD.G.foe;a.x=400;b.x=455;a.y=b.y=320;a.face=0;a.light=.5;b.light=.3;b.hp=200;b.maxHp=200;b.block=false;b.dashT=0;b.shieldT=0;b.flickerGuardT=0;a.switchSurgeT=0;a.atkKind='light';a.atkStance=a.stance;a.mashChain=0;a.lastLightT=-99;LD.resolveHit(a,b);
+ const d1=.3-b.light;ok(b.flickerGuardT>0,'v38 flicker guard armed after clean hit');
+ const l1=b.light;b.hp=200;b.block=false;a.mashChain=0;a.lastLightT=-99;a.atkKind='light';LD.resolveHit(a,b);
+ const d2=l1-b.light;ok(d2<d1*.65,'v38 flicker guard halves chain dim d1='+d1.toFixed(3)+' d2='+d2.toFixed(3));
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.stance=0;p.stanceCd=0;p.switchSurgeT=0;LD.cycleStance(1);
+ ok(p.switchSurgeT>0,'v38 switch surge window on stance switch');
+ p.x=400;f.x=455;p.y=f.y=320;p.face=0;p.light=.85;f.light=.85;f.hp=200;f.maxHp=200;f.block=false;f.flickerGuardT=0;p.mashChain=0;p.lastLightT=-99;p.atkKind='light';p.atkStance=p.stance;LD.resolveHit(p,f);
+ ok(p.switchSurgeT===0&&f.light<.85-d1*.9,'v38 switch surge consumed +20% dim light='+f.light.toFixed(3));
+ ok(html.includes('peripheral bloom foe silhouette'),'v38 peripheral bloom silhouette');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=730,'v38 fight warm ops='+C.ops+' <=730');console.log('v38 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v38 checks done');
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
