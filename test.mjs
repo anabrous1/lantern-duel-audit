@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -1339,5 +1339,22 @@ console.log('v41 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v42 fight warm ops='+C.ops+' <=750');console.log('v42 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v42 checks done');
+{ // v43 shard clutter + footprint fringe/cap + predictive shadow
+ ok(html.includes('v43 shard clutter alpha cap'),'v43 shard clutter cap');
+ ok(html.includes('v43 footprint fringe-sync spacing'),'v43 footprint fringe-sync');
+ ok(html.includes('v43 predictive shadow velocity lag'),'v43 predictive shadow');
+ LD.startRun();LD.G.arena=[{shard:6},{shard:6}];ok(LD.shardAlpha()===.55,'v43 shard alpha full <=2 zones');
+ LD.G.arena=[{shard:6},{shard:6},{shard:6}];ok(LD.shardAlpha()===.3,'v43 shard alpha capped >2 zones');
+ const p=LD.G.player,f=LD.G.foe;p.light=.2;p.footT=0;LD.G.particles.length=0;
+ LD.stepFighter(p,f,{x:1,y:0},1/60);
+ const fp=LD.G.particles.find(q=>q.foot);ok(fp&&Math.abs(fp.r-(2+.2*6))<.01,'v43 footprint radius fringe-sync r='+(fp&&fp.r));
+ LD.G.particles.length=0;for(let i=0;i<30;i++)LD.G.particles.push({foot:1,life:1,t:0});
+ p.footT=0;LD.stepFighter(p,f,{x:1,y:0},1/60);
+ ok(LD.G.particles.filter(q=>q.foot).length<=24,'v43 footprint cap 24 got '+LD.G.particles.filter(q=>q.foot).length);
+ const g={light:.2};ok(LD.shadowMul(g,.3,.9)===1.06,'v43 fast move shadow on at .3s predictive');
+ const g2={light:.2};ok(LD.shadowMul(g2,.3,.2)===1,'v43 slow move shadow still lagging at .3s');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v43 fight warm ops='+C.ops+' <=750');console.log('v43 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v43 checks done');
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
