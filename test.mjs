@@ -277,7 +277,7 @@ ok(new Set(LD.KEEPERS.map(k=>k.name)).size===8&&LD.DANCE_COUNT===24&&new Set(LD.
 for(let i=0;i<6;i++){LD.setKeeper(i);LD.startRun();
   ok(LD.G.player.keeperIdx===i&&LD.G.player.hue===LD.KEEPERS[i].hue,'v8 keeper playable: '+LD.KEEPERS[i].name);}
 LD.setKeeper(3);LD.startRun();ok(LD.G.player.regenMul>1.3&&LD.G.player.maxHp===95,'v8 Wisp Trickster regen trade');
-LD.setKeeper(4);LD.startRun();ok(LD.G.player.dmgMul>1.08,'v8 Solar Duelist damage passive');
+LD.setKeeper(4);LD.startRun();ok(LD.G.player.dmgMul>1.04&&LD.G.player.dmgMul<1.06,'v8 Solar Duelist damage passive v37 normalized');
 LD.setKeeper(5);LD.startRun();ok(LD.G.player.stamMul>1.1,'v8 Void Monk stamina passive');
 LD.setKeeper(0);
 // versus P2 morph: give P2 two gale boons, dash leaves afterimage that bursts P1
@@ -1247,5 +1247,14 @@ console.log('v35 checks done');
  ok(C.ops<=710,'v36 fight warm ops='+C.ops+' <=710');console.log('v36 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v36 checks done');
 
+{ // v37 DPS normalization + rim/flash readability
+ const dm=LD.KEEPERS.map((k,i)=>{LD.setKeeper(i);LD.startRun();return LD.G.player.dmgMul;});
+ const spread=Math.max(...dm)/Math.min(...dm);
+ ok(spread<=1.08,'v37 keeper dmg spread='+spread.toFixed(3)+' <=1.08 (was 1.147)');
+ ok(html.includes('rim-light readability in dark'),'v37 rim light dark');
+ ok(html.includes('heavy flash-cue telegraph'),'v37 heavy flash cue');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=720,'v37 fight warm ops='+C.ops+' <=720');console.log('v37 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v37 checks done');
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
