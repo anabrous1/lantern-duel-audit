@@ -402,7 +402,7 @@ const off=e=>{e.preventDefault();if(act==='light')mouse.down=false;else if(act==
 b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off);});
 function togglePause(){if(G.state==='fight'){G.state='pause';}else if(G.state==='pause'){G.state='fight';}}
 function cycleStanceFor(f,d){if(G.state!=='fight'||!f||f.dead||f.block||f.stunT>0||f.atkT>0||(f.stanceCd||0)>0)return false;
-f.stance=(f.stance+d+3)%3;f.stanceCd=[.32,.22,.5][f.stance]*(f.passive===5?.62:1);f.stanceTrailT=.18;f.switchSurgeT=2; /* v36 stance recovery + v38 switch surge window */
+f.stance=(f.stance+d+3)%3;f.stanceCd=[.32,.22,.5][f.stance]*(f.passive===5?.62:1);f.stanceTrailT=.18;f.switchSurgeT=(f.surgeCd||0)>0?0:2; /* v39 surge cooldown anti switch-spam */
 if(f.combo>=3){f.crossBonus=true;f.crossSeen=true;f.crossT=1.6; floater(f.x,f.y-58,'CROSS-STANCE: next hit +18%','#8fe3ff',14);}
 f.mashChain=0;SFX.stance();burst(f.x,f.y,STANCES[f.stance].color,14,90);
 floater(f.x,f.y-34,STANCES[f.stance].name,STANCES[f.stance].color,15);return true;}
@@ -622,7 +622,7 @@ if(perfect){def.parryRiskT=0;G.parries++;if(def.isPlayer)haptic('parry');const c
 if(def.isPlayer)G.habits.guard++;G.impacts.push({x:def.x,y:def.y-10,kind:'guard',t:0});floater(def.x,def.y-36,'GUARDED','#cfe8ff',14);burst(def.x,def.y,'#cfe8ff',8,110);}
 else{
 const lightBefore=def.light;
-let dim=(ATTACK[heavy?'heavy':'light'].dim*st.dimMul+(att.flareDim||0)+(att.isPlayer&&G.oath==='embers'?.03:0))*(heavy?1:(att.mashMul||1))*(hyperArmor?.5:1);const comeback=def.light<.3&&att.light-def.light>.3;if(comeback){dim*=.55;def.ult=clamp((def.ult||0)+2,0,100);floater(def.x,def.y-78,'LAST EMBER — dimming halved','#a8ffd8',13);} /* v36 anti-snowball comeback window */ if((def.flickerGuardT||0)>0&&def.light<.35){dim*=.5;floater(def.x,def.y-92,'FLICKER GUARD — dim halved','#a8ffd8',13);} /* v38 flicker guard anti-snowball chain */ if((att.switchSurgeT||0)>0){dim*=1.2;att.switchSurgeT=0;floater(att.x,att.y-70,'SWITCH SURGE +20% dim','#8fe3ff',14);} /* v38 switch surge rotation reward */ def.flickerGuardT=.6; def.light=clamp(def.light-dim,.05,1);floater(def.x,def.y-58,'-'+Math.round(dim*100)+'% light','#ffcf87',13);
+let dim=(ATTACK[heavy?'heavy':'light'].dim*st.dimMul+(att.flareDim||0)+(att.isPlayer&&G.oath==='embers'?.03:0))*(heavy?1:(att.mashMul||1))*(hyperArmor?.5:1);const comeback=def.light<.3&&att.light-def.light>.3;if(comeback){dim*=.55;def.ult=clamp((def.ult||0)+2,0,100);floater(def.x,def.y-78,'LAST EMBER — dimming halved','#a8ffd8',13);} /* v36 anti-snowball comeback window */ if((def.flickerGuardT||0)>0&&def.light<.35){dim*=.5;floater(def.x,def.y-92,'FLICKER GUARD — dim halved','#a8ffd8',13);} /* v38 flicker guard anti-snowball chain */ if((att.switchSurgeT||0)>0){dim*=1.2;att.switchSurgeT=0;att.surgeCd=4;floater(att.x,att.y-70,'SWITCH SURGE +20% dim','#8fe3ff',14);} /* v38 switch surge rotation reward */ def.flickerGuardT=.6; def.light=clamp(def.light-dim,.05,1);floater(def.x,def.y-58,'-'+Math.round(dim*100)+'% light','#ffcf87',13);
 if(!att.isPlayer&&G.round===3&&att.combo<2){att.light=clamp(att.light+.06,.05,1);floater(att.x,att.y-58,'STOLEN +6% light','#c9b8ff',13);burst(att.x,att.y,'#c9b8ff',10,120);}
 if(att.isPlayer){G.hits++;if(heavy){G.tutHeavy=true;trialDone('heavy');}else G.tutLight=true;if(att.crossHit)trialDone('cross');}else G.taken++;
 def.combo=0;def.hurtT=(STANCES[def.stance].id==='stone'&&def.atkT>0)?.08:.25;def.lastHurt=G.time;def.hitDir=att.face;def.hitDirT=.7;att.combo++;att.comboT=1.6;att.ult=clamp((att.ult||0)+(heavy?10:4*(att.mashMul||1))+(att.passive===4?2:0),0,100);  def.ult=clamp((def.ult||0)+6,0,100);G.lastCleanHitT=G.time;if(G.stallDecay){G.stallDecay=false;floater(W/2,150,'THE FESTIVAL BREATHES AGAIN','#ffe9a8',15);}
@@ -765,7 +765,7 @@ for(const k of['pSigT','pNovaT'])if(f[k]>0){if(f.hurtT>.1||f.stunT>0||f.dead){f[
 if(f.feintAt&&G.time>=f.feintAt&&f.atkT>f.atkDur*.55){f.feintAt=0;f.atkT=0;f.cdT=.05;floater(f.x,f.y-78,'FEINT — parry punished!','#ff9d7a',15);caption('[feint — windup cancelled]');tryDash(f,Math.cos(angTo(f,foe)),Math.sin(angTo(f,foe)));}
 if(f.block&&!f.prevBlock){f.stam=Math.max(0,f.stam-5);f.blockT=(G.time-(f.lastGuardEnd||-9)<1.1)?.25:0;f.parryRiskT=f.blockT===0?.30:0;}   /* anti guard-flicker */
 if(!f.block&&f.prevBlock)f.lastGuardEnd=G.time;f.prevBlock=f.block;
-if(f.parryRiskT>0){f.parryRiskT-=dt;if(f.parryRiskT<=0&&f.block&&G.state==='fight'){if(G.difficulty===2)f.stam=Math.max(0,f.stam-12);f.cdT=Math.max(f.cdT,.18);floater(f.x,f.y-66,'PARRY WHIFF — open!','#ff9d7a',13);caption('[parry whiffs — guard open]');}}f.cdT=Math.max(0,f.cdT-dt);f.sigCd=Math.max(0,(f.sigCd||0)-dt);f.shieldT=Math.max(0,(f.shieldT||0)-dt);f.surgeT=Math.max(0,(f.surgeT||0)-dt);f.stanceCd=Math.max(0,(f.stanceCd||0)-dt);f.stanceTrailT=Math.max(0,(f.stanceTrailT||0)-dt);f.flickerGuardT=Math.max(0,(f.flickerGuardT||0)-dt);f.switchSurgeT=Math.max(0,(f.switchSurgeT||0)-dt);f.dashCd=Math.max(0,f.dashCd-dt);f.hurtT=Math.max(0,f.hurtT-dt);f.blockT+=dt;f.stunT=Math.max(0,f.stunT-dt);f.slowT=Math.max(0,f.slowT-dt);
+if(f.parryRiskT>0){f.parryRiskT-=dt;if(f.parryRiskT<=0&&f.block&&G.state==='fight'){if(G.difficulty===2)f.stam=Math.max(0,f.stam-12);f.cdT=Math.max(f.cdT,.18);floater(f.x,f.y-66,'PARRY WHIFF — open!','#ff9d7a',13);caption('[parry whiffs — guard open]');}}f.cdT=Math.max(0,f.cdT-dt);f.sigCd=Math.max(0,(f.sigCd||0)-dt);f.shieldT=Math.max(0,(f.shieldT||0)-dt);f.surgeT=Math.max(0,(f.surgeT||0)-dt);f.stanceCd=Math.max(0,(f.stanceCd||0)-dt);f.stanceTrailT=Math.max(0,(f.stanceTrailT||0)-dt);f.flickerGuardT=Math.max(0,(f.flickerGuardT||0)-dt);f.switchSurgeT=Math.max(0,(f.switchSurgeT||0)-dt);f.surgeCd=Math.max(0,(f.surgeCd||0)-dt);f.dashCd=Math.max(0,f.dashCd-dt);f.hurtT=Math.max(0,f.hurtT-dt);f.blockT+=dt;f.stunT=Math.max(0,f.stunT-dt);f.slowT=Math.max(0,f.slowT-dt);
 f.selfSpendT=Math.max(0,(f.selfSpendT||0)-dt);if(f.crossBonus){f.crossT=(f.crossT==null?1.6:f.crossT)-dt;if(f.crossT<=0)f.crossBonus=false;}f.foreT=Math.max(0,(f.foreT||0)-dt);if(!f.secondWind&&f.light>=.10&&f.light<.16&&!(f.selfSpendT>0)&&(G.time-(f.lastHurt||-9)<2)  &&G.state==='fight'){f.secondWind=true;f.light=.34;SFX.wind();lightBurst(f.x,f.y-8,'255,233,168',true);floater(f.x,f.y-70,'SECOND WIND!','#ffe9a8',19);}
 f.comboT-=dt;if(f.comboT<=0)f.combo=0;
 if(f.block&&f.stunT<=0&&f.blockT>.4){f.stam=Math.max(0,f.stam-10*dt)  ;
@@ -780,7 +780,7 @@ if(f.atkT>0){const before=f.atkT;f.atkT-=dt;
 const strikeAt=f.atkDur*.45;
 if(!f.atkHit&&before>strikeAt&&f.atkT<=strikeAt){resolveHit(f,foe);if(f.isPlayer&&!f.atkHit){G.whiffs++;const d=dist(f,foe);if(!G.floaters.some(fl=>fl.text.startsWith('WHIFF')))floater(f.x,f.y-66,'WHIFF — move closer','#cfe8ff',14);caption('[swing misses]');}}}
 if(f.dashT>0)f.dashT-=dt;
-const sp=f.speed*st.speed*(f.speedMul||1)*(f.wakeT>0?1.18:1)*(f.surgeT>0?1.45:1)*(f.block?.35:1)*(f.atkT>0?.45:1)*(f.slowT>0?.55:1)*(f.stunT>0?0:1);
+const sp=f.speed*st.speed*(f.light<.25?1.08:1)*(f.speedMul||1) /* v39 shadow-step darkness mobility */*(f.wakeT>0?1.18:1)*(f.surgeT>0?1.45:1)*(f.block?.35:1)*(f.atkT>0?.45:1)*(f.slowT>0?.55:1)*(f.stunT>0?0:1);
 f.vx+=move.x*sp*7*dt;f.vy+=move.y*sp*7*dt;
 const damp=Math.pow(.0018,dt);f.vx*=damp;f.vy*=damp;
 f.x=clamp(f.x+f.vx*dt,portrait?300:46,portrait?660:W-46);f.y=clamp(f.y+f.vy*dt,300,362);
@@ -1210,7 +1210,7 @@ ctx.beginPath();ctx.arc(0,-10,33,f.face-1.1,f.face+1.1);ctx.stroke();}
 ctx.restore();ctx.globalAlpha=1;
 }
 let darkCanvas=null;
-function bloomMul(){if(G.bloom>=1.2)return 1;if(G.bloom<.4)return 0;const t=(G.bloom-.4)/.8;return 1-Math.pow(1-t,3);}
+function bloomMul(){if((G.player.combo||0)>=5)return .55; /* v39 dynamic bloom scaling combo overload */ if(G.bloom>=1.2)return 1;if(G.bloom<.4)return 0;const t=(G.bloom-.4)/.8;return 1-Math.pow(1-t,3);}
 function darknessAlpha(){const l=G.player?G.player.light:1;return hiContrast?.45:clamp(1.07-.75*l,.5,.92);}
 function drawDarkness(){
 if(!darkCanvas){darkCanvas=document.createElement('canvas');darkCanvas.width=W/2;darkCanvas.height=H/2;}

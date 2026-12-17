@@ -1270,5 +1270,17 @@ console.log('v37 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=730,'v38 fight warm ops='+C.ops+' <=730');console.log('v38 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v38 checks done');
+{ // v39 surge cooldown + shadow-step + dynamic bloom
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.stance=0;p.stanceCd=0;p.surgeCd=0;p.switchSurgeT=0;LD.cycleStance(1);
+ ok(p.switchSurgeT>0,'v39 surge armed when cooldown ready');
+ p.x=400;f.x=455;p.y=f.y=320;p.face=0;p.light=.85;f.light=.85;f.hp=200;f.maxHp=200;f.block=false;f.flickerGuardT=0;p.mashChain=0;p.lastLightT=-99;p.atkKind='light';p.atkStance=p.stance;LD.resolveHit(p,f);
+ ok(p.surgeCd>0,'v39 surge consume sets 4s cooldown cd='+p.surgeCd);
+ p.stanceCd=0;p.switchSurgeT=0;LD.cycleStance(1);
+ ok(p.switchSurgeT===0,'v39 switch-spam blocked during surge cooldown');
+ ok(html.includes('shadow-step darkness mobility'),'v39 shadow-step darkness mobility');
+ ok(html.includes('dynamic bloom scaling combo overload'),'v39 dynamic bloom scaling');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=740,'v39 fight warm ops='+C.ops+' <=740');console.log('v39 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v39 checks done');
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
