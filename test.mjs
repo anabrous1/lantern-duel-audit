@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,echoFlipHit,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,vigAlpha,pullMul,hurtFlash,flashAlpha,whiffRec,strideRate,beaconUrgency,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,echoFlipHit,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,vigAlpha,pullMul,hurtFlash,flashAlpha,whiffRec,strideRate,beaconUrgency,swapHeat,glowBudget,flickerHeat,cycleStanceFor,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -1748,5 +1748,39 @@ console.log('v44 checks done');
  console.log('v58 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v58 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v58 warm grads='+C.grads+' <=1');console.log('v58 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+{ // v59 dash-swap heat + glow budget + flicker heat
+ ok(html.includes('v59 dash-swap heat'),'v59 dash-swap');
+ ok(html.includes('v59 glow budget'),'v59 glow budget');
+ ok(html.includes('v59 flicker heat'),'v59 flicker heat');
+ ok(html.includes('v59 dash-swap heat wired'),'v59 dash-swap wired');
+ ok(html.includes('v59 glow budget wired'),'v59 glow wired');
+ ok(html.includes('v59 flicker heat wired'),'v59 flicker wired');
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
+ p.dashT=0;ok(Math.abs(LD.swapHeat(p)-.34)<1e-9,'v59 swap heat grounded .34');
+ p.dashT=.1;ok(Math.abs(LD.swapHeat(p)-.17)<1e-9,'v59 swap heat dash .17');
+ // behavior: dash-swap adds half heat, grounded swap full
+ p.heat=0;p.stanceCd=0;p.atkT=0;p.block=false;p.stunT=0;p.dead=false;
+ ok(LD.cycleStanceFor(p,1)!==false,'v59 dash swap fires');
+ ok(Math.abs(p.heat-.17)<1e-9,'v59 dash swap heat applied .17 got '+p.heat);
+ p.dashT=0;p.heat=0;p.stanceCd=0;
+ LD.cycleStanceFor(p,1);
+ ok(Math.abs(p.heat-.34)<1e-9,'v59 grounded swap heat .34 got '+p.heat);
+ // glow budget stacking
+ LD.G.echo=null;LD.G.beaconOn=0;ok(LD.glowBudget()===1,'v59 glow full alone');
+ LD.G.echo={x:0,y:0};ok(Math.abs(LD.glowBudget()-.55)<1e-9,'v59 glow echo .55');
+ LD.G.beaconOn=1;ok(Math.abs(LD.glowBudget()-.35)<1e-9,'v59 glow stacked floor .35');
+ LD.G.vigT=.5;ok(Math.abs(LD.vigAlpha()-.35*.35)<1e-9,'v59 vig dimmed by glow budget');
+ LD.G.echo=null;LD.G.beaconOn=0;LD.G.vigT=0;
+ ok(Math.abs(LD.vigAlpha())<1e-9,'v59 vig off restored');
+ // flicker heat cost
+ ok(Math.abs(LD.flickerHeat()-.12)<1e-9,'v59 flicker heat .12');
+ f.heat=0;f.flickerCd=0;f.flickerGuardT=0;
+ ok(LD.flickerArm(f)===1,'v59 flicker arms');
+ ok(Math.abs(f.heat-.12)<1e-9,'v59 flicker heat applied');
+ ok(LD.flickerArm(f)===0,'v59 flicker blocked by cd');
+ ok(Math.abs(f.heat-.12)<1e-9,'v59 blocked flicker no extra heat');
+ console.log('v59 checks done');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v59 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v59 warm grads='+C.grads+' <=1');console.log('v59 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
