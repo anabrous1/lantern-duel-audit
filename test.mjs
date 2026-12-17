@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,echoFlipHit,ventMul,braceCut,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,echoFlipHit,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -1646,5 +1646,30 @@ console.log('v44 checks done');
  console.log('v54 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v54 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v54 warm grads='+C.grads+' <=1');console.log('v54 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+{ // v55 echo volatile + heat burst + flicker refresh limit
+ ok(html.includes('v55 echo volatile well'),'v55 echo volatile');
+ ok(html.includes('v55 heat burst dash'),'v55 heat burst');
+ ok(html.includes('v55 flicker refresh limit'),'v55 flicker limit');
+ ok(html.includes('dt*echoDecay()'),'v55 volatile decay wired');
+ ok(html.includes('heatBurst(f);f.heat='),'v55 heat burst wired dash');
+ ok(html.includes('flickerArm(def);/*v55 flicker arm wired*/'),'v55 flicker arm wired');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.G.echo={x:480,y:340,t:2,owner:p};p.x=480;p.y=340;f.x=480;f.y=340;p.light=.9;f.light=.9;
+ ok(LD.echoDecay()===3,'v55 volatile both bright decay3');
+ ok(LD.echoRing()==='#ffb37a','v55 volatile ring orange');
+ p.light=.5;f.light=.5;ok(LD.echoDecay()===1,'v55 both dim decay1');
+ ok(LD.echoRing()==='#8fe3ff','v55 calm ring cyan');
+ p.light=.9;f.light=.9;f.x=700;ok(LD.echoDecay()===1,'v55 one outside decay1');
+ LD.G.echo.flip=1;ok(LD.echoRing()==='#ff8fe3','v55 flip ring magenta priority');
+ LD.G.echo=null;ok(LD.echoDecay()===1,'v55 no echo decay1');
+ p.heat=.79;p.stanceCd=.3;ok(LD.heatBurst(p)===0&&p.stanceCd===.3,'v55 heat burst below .8 no');
+ p.heat=.9;ok(LD.heatBurst(p)===1,'v55 heat burst fires');
+ ok(Math.abs(p.heat-.5)<1e-9&&p.stanceCd===0,'v55 burst burns .4 frees stance');
+ f.flickerCd=0;f.flickerGuardT=0;ok(LD.flickerArm(f)===1&&f.flickerGuardT===.6,'v55 flicker arm first');
+ f.flickerGuardT=.1;ok(LD.flickerArm(f)===0&&f.flickerGuardT===.1,'v55 flicker refresh blocked');
+ f.flickerCd=0;ok(LD.flickerArm(f)===1&&f.flickerGuardT===.6,'v55 flicker rearm after cd');
+ console.log('v55 checks done');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v55 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v55 warm grads='+C.grads+' <=1');console.log('v55 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
