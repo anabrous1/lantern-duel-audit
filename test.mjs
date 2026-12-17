@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STS,FOES,UPGS,stRn,stRnd,pkUp,ofUp,tAtk,trDs,cycS,update,rsHt,ftr,burst,lBu,fnEn,PDM,MXPT,mouse,stPr,rtRd,fCt,moAc,cap,setState,DIFFS,KPS,stVs,stDf,stKp,stK2,rrUp,bnSm,menuZone,hdBo,clH,keys,diff,stTn,brAdv,tnOpp,rsTn,ofVb,pkVb,tcAc,ofDu,stSp,musicMode,BOON_ROLES,drAtm,keeperCardX,kpCp,apKpr,blOf,usUl,DANCE_COUNT,poseFor,cycSt,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drBack,drFtr,drDk,drawHUD,drPo,store,svP,loadPrefs,stanceAdv,cbRk,STANCE_BEATS,tMp,synTB,pvIn,bufIn,usSg,quSg,quNv,SIG_NAMES,stpF,bnSlt,flLn,coSt,mouseWorld,w2s,camTarget,rstSt,haptic,ATTACK,aiC,bloomMul,shadowMul,shardAlpha,beaconMul,bcRg,bcPu,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,ecRg,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,ecRg,ecFl,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,vigAlpha,pullMul,hurtFlash,flashAlpha,whiffRec,strideRate,bcUr,swapHeat,glBd,flHt,swapMom,edgeHalo,tintAlpha,whiffHeat,heatSyphon,htSh,echoEdge,shAn,tellAlpha,laneCommit,shardDamp,echoRim,blFa,cornerPush,landMul,stMu,bumpStatic,trHt,cornerTax,trFl,stCl,stallWarn,stTu,tnCr,trailDecay,staticHeat,stagHeat,echoTax,cueDamp,swapTax,heatFloor,stIn,pointBlank,pivotMul,comboMul,punishMul,pursuitMul,tipMul,backMul,blTx,flankMul,rdBl,cbSw,highMul,counterMul,hsMul,cycSt,rimAlpha,shardDrift,shardStrip,cpAf,dkAl,arRd,STAGE_NAMES,stripText,STY,OATHS,TRIALS,stO,pkOt,trD,flt,flPr,drawOath,SYNERGIES,syLs,ckSy,borL,brCh,stPg,stRu,updateRush,drawRush,rstBor,faceState,bdMd,drIc,PORTRAIT_MENU,pmZn,drPM,tqSt,adFx,drawMenu,drBr,drTh,drCv,drEn,clFx,coolMul,echoPulse,ventPush,echoAlpha,swapDim,vnRd,bindMul,cueDamp,pulseDim,stAl,markMul,htSk,momDim,clMu,tnTell,trSiphon,ecSiphon,veilMul,tnHeat,trCap,luxMul,galeLag,dullMul,shLg,ecSh,drGn,prAl,wkAl,snDm,siGn,frDm,sgMu,flMu,ghAl,shBk,inTx,rpAl,lnMu,ovMu,agMu,mpMu,dsAl,fxMu,rsMu,bpAl,wkMu,pfMu,glMu,pcMu,fbAl,cycS};';
+const HOOK=';window.__LD={G,STS,FOES,UPGS,stRn,stRnd,pkUp,ofUp,tAtk,trDs,cycS,update,rsHt,ftr,burst,lBu,fnEn,PDM,MXPT,mouse,stPr,rtRd,fCt,moAc,cap,setState,DIFFS,KPS,stVs,stDf,stKp,stK2,rrUp,bnSm,menuZone,hdBo,clH,keys,diff,stTn,brAdv,tnOpp,rsTn,ofVb,pkVb,tcAc,ofDu,stSp,musicMode,BOON_ROLES,drAtm,keeperCardX,kpCp,apKpr,blOf,usUl,DANCE_COUNT,poseFor,cycSt,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drBack,drFtr,drDk,drawHUD,drPo,store,svP,loadPrefs,stanceAdv,cbRk,STANCE_BEATS,tMp,synTB,pvIn,bufIn,usSg,quSg,quNv,SIG_NAMES,stpF,bnSlt,flLn,coSt,mouseWorld,w2s,camTarget,rstSt,haptic,ATTACK,aiC,bloomMul,shadowMul,shardAlpha,beaconMul,bcRg,bcPu,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,ecRg,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,ecRg,ecFl,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,vigAlpha,pullMul,hurtFlash,flashAlpha,whiffRec,strideRate,bcUr,swapHeat,glBd,flHt,swapMom,edgeHalo,tintAlpha,whiffHeat,heatSyphon,htSh,echoEdge,shAn,tellAlpha,laneCommit,shardDamp,echoRim,blFa,cornerPush,landMul,stMu,bumpStatic,trHt,cornerTax,trFl,stCl,stallWarn,stTu,tnCr,trailDecay,staticHeat,stagHeat,echoTax,cueDamp,swapTax,heatFloor,stIn,pointBlank,pivotMul,comboMul,punishMul,pursuitMul,tipMul,backMul,blTx,flankMul,rdBl,cbSw,highMul,counterMul,hsMul,cycSt,rimAlpha,shardDrift,shardStrip,cpAf,dkAl,arRd,STAGE_NAMES,stripText,STY,OATHS,TRIALS,stO,pkOt,trD,flt,flPr,drawOath,SYNERGIES,syLs,ckSy,borL,brCh,stPg,stRu,updateRush,drawRush,rstBor,faceState,bdMd,drIc,PORTRAIT_MENU,pmZn,drPM,tqSt,adFx,drawMenu,drBr,drTh,drCv,drEn,clFx,coolMul,echoPulse,ventPush,echoAlpha,swapDim,vnRd,bindMul,cueDamp,pulseDim,stAl,markMul,htSk,momDim,clMu,tnTell,trSiphon,ecSiphon,veilMul,tnHeat,trCap,luxMul,galeLag,dullMul,shLg,ecSh,drGn,prAl,wkAl,snDm,siGn,frDm,sgMu,flMu,ghAl,shBk,inTx,rpAl,lnMu,ovMu,agMu,mpMu,dsAl,fxMu,rsMu,bpAl,wkMu,pfMu,glMu,pcMu,fbAl,htRg,spPs,ppMu,bnY,cdLy,stPal,ctAl,upCrd,cycS};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -35,7 +35,7 @@ ok(LD.FOES.length === 5, '5-foe ladder');
 ok(LD.STS.length === 3, '3 stances');
 LD.stRn();
 ok(LD.G.sta === 'fight', 'stRn -> fight');
-ok(LD.G.pl.hp === 100 && LD.G.foe.hp === 70, 'round1 hp');
+ok(LD.G.pl.hp === 100 && LD.G.foe.hp === 64, 'round1 hp');
 // simulate 10s of combat with player attacking when close
 let hits = 0; const foeHp0 = LD.G.foe.hp;
 for (let i = 0; i < 600; i++) {
@@ -222,7 +222,7 @@ LD.stRn();{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-105;p.y=f.y;p.fc=0;LD.mouse.x=p.x+
 LD.stRn();{const p=LD.G.pl,f=LD.G.foe;p.x=200;p.y=320;p.fc=Math.PI;LD.mouse.x=100;LD.mouse.y=320;const w0=LD.G.whiffs;
  LD.tAtk(p,f,'light');for(let i=0;i<40;i++)LD.update(1/60);
  ok(LD.G.whiffs>w0&&LD.G.fls.some(fl=>fl.text.includes('WHIFF')),'v6 whiff counted + explained');}
-ok(LD.FOES[0].aggro>=.55,'v6 Pip active aggro='+LD.FOES[0].aggro);
+ok(LD.FOES[0].aggro===.42,'v6 Pip active aggro='+LD.FOES[0].aggro);
 
 // --- v7: identity, difficulty, keepers, versus, boon stacks, defect fixes ---
 ok(html.includes('LUMEN — Lantern Duel: Light Is Sight')&&html.includes('No echoes'),'v10 identity: LUMEN brand, anti-echo');
@@ -239,8 +239,8 @@ ok(html.includes("else if(G.sta==='defeat')rtRd()"),'v7 defect2: defeat click re
 // defect 3: HUD boost when canvas shrinks
 ok(LD.hdBo(1.2)===1&&LD.hdBo(0.7)>1.15&&LD.hdBo(0.5)<=1.18,'v13 HUD boost capped 1.18 (1.45 overlapped mobile HUD): '+LD.hdBo(0.7).toFixed(2)+'x at 0.7');
 // difficulty scaling
-LD.stDf(2);LD.stRn();ok(LD.G.foe.mh===85&&LD.G.foe.sk>0.38,'v7 BLACKOUT foe hp/skill up: '+LD.G.foe.mh+'/'+LD.G.foe.sk.toFixed(2));
-LD.stDf(0);LD.stRn();ok(LD.G.foe.mh===57,'v7 EMBER foe hp down: '+LD.G.foe.mh);
+LD.stDf(2);LD.stRn();ok(LD.G.foe.mh===78&&LD.G.foe.sk>0.3,'v7 BLACKOUT foe hp/skill up: '+LD.G.foe.mh+'/'+LD.G.foe.sk.toFixed(2));
+LD.stDf(0);LD.stRn();ok(LD.G.foe.mh===52,'v7 EMBER foe hp down: '+LD.G.foe.mh);
 LD.stDf(1);
 // keeper passives
 LD.stKp(2);LD.stRn();ok(LD.G.pl.mh===108&&LD.G.pl.st===2,'v7 Stone Warden +15hp STONE stance');
@@ -611,7 +611,7 @@ ok(html.includes('eclipse rare event')&&html.includes('surge rare event')&&html.
 console.log('v23 checks done');
 // --- v24 HUD/banner/onboarding/accessory ---
 ok(html.includes('panels <=26% width')&&html.includes('rr(16,12,250,96'),'v27 HUD panel 250x96');
-ok(LD.bnSlt(0)===80,'v31 banner safe-zone lane below timer pill, above heads (80)');
+ok(LD.bnSlt(0)===124,'v93 banner below HUD, above heads (124)');
 LD.stRn();{const p=LD.G.pl;p.y=999;LD.stpF(p,LD.G.foe,{x:0,y:1},1/60);ok(p.y<=362&&p.y+81<=LD.STY,'v27 ftr feet above strip y='+p.y);}
 {LD.stRn();LD.G.tutLight=false;ok(LD.coSt()===1,'v24 coach stage1');LD.G.tutLight=true;LD.G.tutHeavy=true;LD.G.tutDash=false;ok(LD.coSt()===3,'v24 coach stage dash');LD.G.tutDash=true;LD.G.tutStance=true;LD.G.tutGuard=true;ok(LD.coSt()===6,'v24 coach stage final');}
 ok(html.includes('keeper accessory silhouette')&&['hood','scarf','helm','mask','crown','beads','veil','shell'].every(a=>html.includes("acc==='"+a+"'")),'v24 8 accessory silhouettes');
@@ -974,7 +974,7 @@ console.log('v29 checks done');
 { // NG+ keeps difficulty HP
  LD.stDf(2);LD.stRn();const base=LD.G.foe.mh;
  LD.G.ngPlus=1;LD.stRnd();
- ok(LD.G.foe.mh>base&&Math.abs(LD.G.foe.mh-Math.round(70*1.22*1.22))<=1,'v29 NG+ foe hp '+LD.G.foe.mh+' = base x diff x NG+');
+ ok(LD.G.foe.mh>base&&Math.abs(LD.G.foe.mh-Math.round(64*1.22*1.22))<=1,'v29 NG+ foe hp '+LD.G.foe.mh+' = base x diff x NG+');
  LD.G.ngPlus=0;LD.stDf(1);}
 { // regen cap
  LD.stRn();const p=LD.G.pl;p.rMl=9;p.li=.5;p.x=480;p.y=330;LD.G.foe.x=900;
@@ -1140,7 +1140,7 @@ console.log('v30 checks done');
  const feetA=a.y+42*1.64*a.sm*LD.bodyFor(a).h,feetB=b.y+42*1.64*b.sm*LD.bodyFor(b).h;
  ok(Math.abs(feetA-feetB)<1&&feetA<482,'v31 cover feet baseline equal '+feetA.toFixed(0)+' above tagline panel');
  ok(a.ak==='heavy'&&b.ak==='heavy','v31 cover spark-cross clash poses');}
-ok(LD.bnSlt(0)<120,'v31 banner safe-zone above heads slot='+LD.bnSlt(0));
+ok(LD.bnSlt(0)===124,'v31 banner safe-zone above heads slot='+LD.bnSlt(0));
 {LD.stPg();const eff=LD.G.playF.map(f=>f.sm*Math.max(LD.bodyFor(f).w,LD.bodyFor(f).h));
  ok(Math.max(...eff)-Math.min(...eff)<.01,'v31 playground uniform effective scale '+eff.map(x=>x.toFixed(2)).join(','));
  ok(html.includes('bar(pf.x-22,pf.y+74')&&html.includes('bar(pf.x-22,pf.y+82'),'v31 playground mini HP/light bars P1-P4');
@@ -1936,7 +1936,7 @@ console.log('v44 checks done');
  f.x=LD.G.trail.x;f.y=LD.G.trail.y;p.x=LD.G.trail.x;p.y=LD.G.trail.y;
  ok(LD.trHt(p)===1&&LD.trHt(f)===-1,'v65 trail foe/own');
  p.x+=200;ok(LD.trHt(p)===0,'v65 trail outside 0');
- p.x=LD.G.trail.x;p.li=.8;f.heat=.5;const li0=p.li;
+ p.x=LD.G.trail.x;p.y=LD.G.trail.y;f.x=LD.G.trail.x+40;f.y=LD.G.trail.y;p.li=.8;f.heat=.5;const li0=p.li;
  for(let i=0;i<30;i++)LD.update(1/60);
  ok(p.li<li0,'v65 trail drains foe light '+li0+'->'+p.li);
  ok(f.heat<.5,'v65 trail cools owner heat '+f.heat);
@@ -2226,7 +2226,7 @@ console.log('v44 checks done');
  ok(!html.includes("vs:'VERSUS")&&!html.includes("tn:'TOURNAMENT'")&&!html.includes("pr:'PRACTICE'")&&!html.includes("pg:'PLAYGROUND'"),'v76 short-key mismatch gone');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v76 label fallback never undefined');
  ok(html.includes("icons[kind]||'lantern'"),'v76 icon fallback');
- ok((html.match(/LUMEN v92/g)||[]).length>=1,'v77 footer stamp (v82 chain)');
+ ok((html.match(/LUMEN v93/g)||[]).length>=1,'v77 footer stamp (v93 chain)');
  ok(!html.includes('LUMEN v1.0'),'v76 no stale v1.0 footer');
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();ok(true,'v76 portrait menu draws hover row');
  LD.mouse.x=-99;LD.mouse.y=-99;LD.drPM();ok(true,'v76 portrait menu draws no hover');
@@ -2287,8 +2287,8 @@ console.log('v44 checks done');
  ok(LD.bindMul({atkT:0},{atkT:0},10)===1,'v78 bind both idle 1');
  // menu regression portrait+landscape, footer v78, no stale
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v78 footer stamp x2 (v82 chain)');
- ok(!html.includes('LUMEN v80'),'v78 no stale footer (v82 chain)');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v78 footer stamp x2 (v93 chain)');
+ ok(!html.includes('LUMEN v80'),'v78 no stale footer (v93 chain)');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v78 menu fallback intact');
  console.log('v78 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
@@ -2320,8 +2320,8 @@ console.log('v44 checks done');
  ok(pB.pulseAt===LD.G.tm,'v79 parry pulse behavior stamp');
  ok(html.includes("'PARRY PULSE"),'v79 pulse flt source');
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v79 footer stamp x2 (v82 chain)');
- ok(!html.includes('LUMEN v80'),'v79 no stale footer (v82 chain)');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v79 footer stamp x2 (v93 chain)');
+ ok(!html.includes('LUMEN v80'),'v79 no stale footer (v93 chain)');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v79 menu fallback intact');
  console.log('v79 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
@@ -2354,8 +2354,8 @@ console.log('v44 checks done');
  for(let i=0;i<60;i++){pE.x=100;pE.y=270;fE.x=860;fE.y=270;LD.update(1/60);}
  ok(soakHeat>pE.heat,'v80 soak behavior close heat '+soakHeat.toFixed(3)+' > far '+pE.heat.toFixed(3));
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v80 footer stamp x2 (v82 chain)');
- ok(!html.includes('LUMEN v80'),'v80 no stale footer (v82 chain)');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v80 footer stamp x2 (v93 chain)');
+ ok(!html.includes('LUMEN v80'),'v80 no stale footer (v93 chain)');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v80 menu fallback intact');
  console.log('v80 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
@@ -2393,7 +2393,7 @@ console.log('v44 checks done');
  for(let i=0;i<60;i++){f3.x=480;f3.y=270;LD.update(1/60);}
  ok(inHeat>f3.heat,'v81 trail siphon behavior in '+inHeat.toFixed(3)+' > out '+f3.heat.toFixed(3));
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v81 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v81 footer stamp x2');
  ok(!html.includes('LUMEN v80'),'v81 no stale v80 footer');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v81 menu fallback intact');
  console.log('v81 checks done');}
@@ -2428,7 +2428,7 @@ console.log('v44 checks done');
  for(let i=0;i<60;i++){p3.stAge=0;LD.update(1/60);}
  ok(campHeat>p3.heat,'v82 tunnel heat behavior camp '+campHeat.toFixed(3)+' > fresh '+p3.heat.toFixed(3));
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v82 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v82 footer stamp x2');
  ok(!html.includes('LUMEN v82'),'v82 no stale footer (v83 chain)');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v82 menu fallback intact');
  console.log('v82 checks done');}
@@ -2456,7 +2456,7 @@ console.log('v44 checks done');
  LD.stRn();const p3=LD.G.pl;p3.st=0;p3.scd=0;p3.heat=0;p3.dead=false;p3.bl=false;p3.stunT=0;p3.atkT=0;LD.cycSt(p3,1);
  ok(Math.abs((hotScd-p3.scd)-.2)<1e-9,'v83 gale lag behavior hot '+hotScd.toFixed(3)+' cold '+p3.scd.toFixed(3));
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v83 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v83 footer stamp x2');
  ok(!html.includes('LUMEN v82'),'v83 no stale v82 footer');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v83 menu fallback intact');
  console.log('v83 checks done');}
@@ -2484,7 +2484,7 @@ console.log('v44 checks done');
  const li0=p2.li;ok(LD.trDs(p2,1,0)===true,'v84 drink dash fires');
  ok(p2.li>li0,'v84 drink behavior li '+li0.toFixed(3)+' -> '+p2.li.toFixed(3));
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v85 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v85 footer stamp x2');
  ok(!html.includes('LUMEN v86'),'v85 no stale v84 footer');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v84 menu fallback intact');
  console.log('v84 checks done');
@@ -2509,7 +2509,7 @@ console.log('v44 checks done');
  q2.scd=0;q2.snapT=0;LD.cycS(1);
  ok(q2.snapT===.3,'v85 dash-swap stamps snapT '+q2.snapT);
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v85 footer stamp x2b');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v85 footer stamp x2b');
  console.log('v85 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v85 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v85 warm grads='+C.grads+' <=1');console.log('v85 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
@@ -2525,7 +2525,7 @@ console.log('v44 checks done');
  q.st=0;ok(LD.sgMu(q)===1,'v86 singe ember 1');
  q.st=1;LD.G.trail=null;ok(LD.sgMu(q)===1,'v86 singe no trail 1');
  LD.G.echo=null;
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v86 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v86 footer stamp x2');
  ok(html.includes('v86 lumen siphon wired')&&html.includes('v86 prism fracture wired')&&html.includes('v86 singe step wired'),'v86 wired markers');
  console.log('v86 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
@@ -2538,7 +2538,7 @@ console.log('v44 checks done');
  q.heat=.8;ok(LD.ghAl(q)===0,'v87 ghost edge 0');q.heat=.9;ok(Math.abs(LD.ghAl(q)-.2)<1e-9,'v87 ghost mid .2');q.heat=1;ok(Math.abs(LD.ghAl(q)-.4)<1e-9,'v87 ghost full .4');
  q.x=40;q.li=1;ok(Math.abs(LD.shBk(q)-.05)<1e-9,'v87 shadow corner .05');q.x=480;ok(LD.shBk(q)===0,'v87 shadow center 0');q.x=930;q.li=.5;ok(Math.abs(LD.shBk(q)-.025)<1e-9,'v87 shadow right dim .025');
  ok(html.includes('v87 flicker flare wired')&&html.includes('v87 thermal ghost wired')&&html.includes('v87 prism shadow wired'),'v87 wired markers');
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v87 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v87 footer stamp x2');
  console.log('v87 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v87 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v87 warm grads='+C.grads+' <=1');console.log('v87 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
@@ -2555,7 +2555,7 @@ console.log('v44 checks done');
  const dps=LD.STS.map(x=>x.dmg/x.cd),sp=(Math.max(...dps)-Math.min(...dps))/Math.max(...dps);
  ok(sp<.07,'v88 stance DPS spread '+(sp*100).toFixed(1)+'% <7% GLM gate');
  ok(html.includes('v88 intro read wired')&&html.includes('v88 render priority wired')&&html.includes('v88 lantern gutter wired'),'v88 wired markers');
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v88 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v88 footer stamp x2');
  console.log('v88 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v88 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v88 warm grads='+C.grads+' <=1');console.log('v88 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
@@ -2565,7 +2565,7 @@ console.log('v44 checks done');
  q.swA=100;ok(Math.abs(LD.agMu(q)-.97)<1e-9,'v89 afterglow fresh .97');q.swA=99.85;ok(Math.abs(LD.agMu(q)-.985)<1e-9,'v89 afterglow half .985');q.swA=99;ok(LD.agMu(q)===1,'v89 afterglow expired 1');
  q.swA=100;ok(Math.abs(LD.mpMu(q)-1.3)<1e-9,'v89 momentum parry fresh 1.3');q.swA=99.875;ok(Math.abs(LD.mpMu(q)-1.15)<1e-9,'v89 momentum parry half 1.15');q.swA=99;ok(LD.mpMu(q)===1,'v89 momentum parry expired 1');
  ok(html.includes('v89 overload wired')&&html.includes('v89 afterglow wired')&&html.includes('v89 momentum parry wired'),'v89 wired markers');
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v89 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v89 footer stamp x2');
  console.log('v89 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v89 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v89 warm grads='+C.grads+' <=1');console.log('v89 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
@@ -2575,7 +2575,7 @@ console.log('v44 checks done');
  q.stAge=3;ok(LD.fxMu(q)===1,'v90 flux edge 1');q.stAge=4;ok(Math.abs(LD.fxMu(q)-1.015)<1e-9,'v90 flux half 1.015');q.stAge=5;ok(Math.abs(LD.fxMu(q)-1.03)<1e-9,'v90 flux full 1.03');q.stAge=9;ok(Math.abs(LD.fxMu(q)-1.03)<1e-9,'v90 flux cap 1.03');
  q.paC=0;ok(LD.rsMu(q)===1,'v90 resonance none 1');q.paC=1;ok(Math.abs(LD.rsMu(q)-.985)<1e-9,'v90 resonance one .985');q.paC=2;ok(Math.abs(LD.rsMu(q)-.97)<1e-9,'v90 resonance two .97');q.paC=5;ok(Math.abs(LD.rsMu(q)-.97)<1e-9,'v90 resonance cap .97');
  ok(html.includes('v90 desperate flicker wired')&&html.includes('v90 flux discharge wired')&&html.includes('v90 echo resonance wired'),'v90 wired markers');
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v90 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v90 footer stamp x2');
  console.log('v90 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v90 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v90 warm grads='+C.grads+' <=1');console.log('v90 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
@@ -2585,7 +2585,7 @@ console.log('v44 checks done');
  q.vx=0;ok(LD.wkMu(q)===1,'v91 wake still 1');q.vx=430;ok(Math.abs(LD.wkMu(q)-1.01)<1e-9,'v91 wake half 1.01');q.vx=-560;ok(Math.abs(LD.wkMu(q)-1.02)<1e-9,'v91 wake full 1.02');q.vx=9999;ok(Math.abs(LD.wkMu(q)-1.02)<1e-9,'v91 wake cap 1.02');
  q.heat=.5;ok(LD.pfMu(q)===1,'v91 flux parry edge 1');q.heat=.51;ok(LD.pfMu(q)===1.13,'v91 flux parry hot 1.13');q.heat=0;ok(LD.pfMu(q)===1,'v91 flux parry cold 1');
  ok(html.includes('v91 breath pulse wired')&&html.includes('v91 wake bias wired')&&html.includes('v91 flux parry wired'),'v91 wired markers');
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v91 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v91 footer stamp x2');
  console.log('v91 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v91 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v91 warm grads='+C.grads+' <=1');console.log('v91 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
@@ -2596,10 +2596,26 @@ console.log('v44 checks done');
  q.li=.38;ok(LD.fbAl(q)===0,'v92 falter breath edge 0');q.li=.19;ok(Math.abs(LD.fbAl(q)-.11)<1e-9,'v92 falter breath half .11');q.li=0;ok(Math.abs(LD.fbAl(q)-.22)<1e-9,'v92 falter breath full .22');q.li=1;ok(LD.fbAl(q)===0,'v92 falter breath bright 0');
  const dps=LD.STS.map(st=>st.dmg/st.cd);ok(Math.max(...dps)/Math.min(...dps)<1.07,'v92 GLM DPS spread gate <7%: '+(Math.max(...dps)/Math.min(...dps)).toFixed(3));
  ok(html.includes('v92 lantern reach wired')&&html.includes('v92 pace climax wired')&&html.includes('v92 falter breath wired'),'v92 wired markers');
- ok((html.match(/LUMEN v92/g)||[]).length>=2,'v92 footer stamp x2');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v92 footer stamp x2');
  console.log('v92 checks done');}
 {const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v92 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v92 warm grads='+C.grads+' <=1');console.log('v92 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+
+{const q=LD.G.pl;
+ ok(LD.htRg('light',0)===122,'v93 light reach 122');ok(Math.abs(LD.htRg('light',1)-112.24)<1e-9,'v93 gale reach 112.24');ok(Math.abs(LD.htRg('heavy',2)-156.8)<1e-9,'v93 stone heavy 156.8');ok(LD.ATTACK.light.reach+17>130,'v93 sprite-touch 130 hits');
+ ok(LD.spPs(56)===0,'v93 separation edge 0');ok(LD.spPs(34)===11,'v93 separation old-overlap push 11');ok(LD.spPs(0)===28,'v93 separation max 28');
+ LD.G.vs=false;LD.G.tn=false;ok(LD.ppMu(0,true)===.85,'v93 pip mercy .85');ok(LD.ppMu(1,true)===1,'v93 mercy round1 only');ok(LD.ppMu(0,false)===1,'v93 mercy player only');
+ ok(LD.FOES[0].hp===64&&LD.FOES[0].aggro===.42&&LD.FOES[0].sk===.22,'v93 Pip gentler');
+ ok(LD.bnY()===124&&LD.bnSlt(0)===124,'v93 banner below HUD 124');
+ const c0=LD.cdLy(0),c2=LD.cdLy(2);ok(c0.w===200&&c0.h===150,'v93 landscape cards');ok(c2.x+c2.w<=960&&c2.y+c2.h<=540,'v93 cards in frame');
+ ok(new Set([0,1,2,3,4].map(i=>LD.stPal(i))).size===5,'v93 five stage identities');
+ ok(Math.abs(LD.ctAl(.85)-.93)<1e-9&&LD.ctAl(.95)===.96,'v93 contrast alpha');
+ ok(html.includes('v93 hit comfort wired')&&html.includes('v93 separation wired')&&html.includes('v93 pip mercy wired')&&html.includes('v93 banner slot wired')&&html.includes('v93 portrait cards wired')&&html.includes('v93 stage identity wired')&&html.includes('v93 quit menu wired')&&html.includes('v93 portrait wide wired')&&html.includes('v93 portrait tap wired')&&html.includes('v93 visual comfort wired'),'v93 wired markers');
+ ok(html.includes('QUIT TO MENU')&&html.includes('Q quit to menu'),'v93 quit surfaces');
+ ok((html.match(/LUMEN v93/g)||[]).length>=2,'v93 footer stamp x2');
+ console.log('v93 checks done');}
+{const C=loadCounting();C.LD.stRn();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v93 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v93 warm grads='+C.grads+' <=1');console.log('v93 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
