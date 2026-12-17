@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -1172,7 +1172,7 @@ console.log('v32 checks done');
 console.log('v33 checks done');
 
 { // v34 visual P0 closures
- ok(html.includes('n=heavy?18:11')&&html.includes('visual priority telegraph>particles'),'v34 particle occlusion cut');
+ ok(html.includes('n=heavy?M.max(4,M.round(18*fringeMul())):11')&&html.includes('visual priority telegraph>particles'),'v34 particle occlusion cut');
  ok(html.includes('(f.keeperIdx+(f.isPlayer?0:3))%8'),'v34 foe robe never twin of player');
  ok(html.includes('ctx.globalAlpha=.45+.55*G.foe.light'),'v34 foe alpha follows LIGHT');
  ok(!html.includes('if(i===G.theatreIdx)return;const x=90'),'v34 theatre shows 8/8 keepers');
@@ -1390,7 +1390,7 @@ console.log('v44 checks done');
  p.light=.35;ok(LD.beaconMul()===1,'v44b beacon off >.34');
  p.light=.3;f.light=.3;ok(LD.beaconMul()===1,'v44b beacon stays off at .30');
  p.light=.27;f.light=.27;ok(LD.beaconMul()===1.35,'v44b beacon re-on <.28');
- const gain=(pl,fl)=>{LD.startRun();const q=LD.G.player,e=LD.G.foe;LD.G.beaconOn=0;q.light=pl;e.light=fl;q.x=200;q.y=340;e.x=760;e.y=340;q.lastHurt=-9;const l0=q.light;for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);return q.light-l0;};
+ const gain=(pl,fl)=>{LD.startRun();const q=LD.G.player,e=LD.G.foe;LD.G.beaconOn=0;q.light=pl;e.light=fl;q.x=400;q.y=340;e.x=560;e.y=340;q.lastHurt=-9;const l0=q.light;for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);return q.light-l0;};
  const gOn=gain(.2,.2),gOff=gain(.2,.5);
  ok(gOn>gOff*1.2,'v44b beacon recovery race faster gOn='+gOn.toFixed(3)+' gOff='+gOff.toFixed(3));}
 
@@ -1410,5 +1410,25 @@ console.log('v44 checks done');
  ok(mx>1.35&&mn<1.35,'v45 pulse oscillates around 1.35 '+mn.toFixed(3)+'-'+mx.toFixed(3));
  LD.G.beaconOn=0;p.light=.9;f.light=.9;LD.beaconMul();ok(LD.beaconPulse()===1,'v45 pulse off =1');
  console.log('v45 checks done');}
+{ // v46 beacon gambit + fringe clash dampen + stance weight
+ ok(html.includes('v46 beacon gambit'),'v46 beacon gambit');
+ ok(html.includes('v46 fringe clash dampen'),'v46 fringe dampen');
+ ok(html.includes('v46 stance weight'),'v46 stance weight');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ p.light=.2;f.light=.25;LD.G.beaconOn=0;LD.beaconMul();
+ ok(LD.beaconRegen(p,f,200)===1.8,'v46 gambit near full 1.8');
+ ok(Math.abs(LD.beaconRegen(p,f,600)-1.4)<1e-9,'v46 gambit far decay 1.4');
+ ok(Math.abs(LD.beaconRegen(f,p,600)-1.1)<1e-9,'v46 gambit brighter far 1.1');
+ p.x=200;p.y=340;f.x=760;f.y=340;p.combo=0;ok(LD.fringeMul()===1,'v46 fringe far full');
+ f.x=300;ok(LD.fringeMul()===.3,'v46 fringe clash dampen .3');
+ f.x=760;p.combo=6;ok(LD.fringeMul()===.6,'v46 fringe combo dampen .6');
+ ok(LD.stanceAccel(1)>LD.stanceAccel(0)&&LD.stanceAccel(0)>LD.stanceAccel(2),'v46 accel gale>ember>stone');
+ ok(LD.stanceDamp(2)>LD.stanceDamp(0)&&LD.stanceDamp(0)>LD.stanceDamp(1),'v46 damp stone momentum>gale snap');
+ // behavior: stone retains velocity longer than gale after impulse
+ const retain=s=>{LD.startRun();const q=LD.G.player,e=LD.G.foe;q.stance=s;q.x=480;q.y=340;e.x=900;e.y=340;q.vx=300;q.vy=0;for(let i=0;i<30;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);return q.vx;};
+ ok(retain(2)>retain(1)*1.5,'v46 stone momentum retains vx stone='+retain(2).toFixed(1)+' gale='+retain(1).toFixed(1));
+ console.log('v46 checks done');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v46 fight warm ops='+C.ops+' <=750');console.log('v46 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
