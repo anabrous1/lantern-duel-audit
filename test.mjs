@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -755,6 +755,34 @@ function loadCounting(){
  ok(LD.beaconMark(p)===true&&LD.beaconMark(f)===true,'v48 tie marks both');
  p.light=.2;ok(LD.beaconMark(p)===true&&LD.beaconMark(f)===false,'v48 dimmer still sole mark');
  console.log('v48 checks done');}
+{ // v49 drag hoist + footprint fade + shard chain + lead thread + stance buffer
+ ok(html.includes('v49 drag hoist'),'v49 drag hoist');
+ ok(html.includes('v49 footprint progressive fade'),'v49 footprint fade');
+ ok(html.includes('v49 shard chain'),'v49 shard chain');
+ ok(html.includes('v49 beacon lead thread'),'v49 lead thread');
+ ok(html.includes('v49 stance input buffer'),'v49 stance buffer');
+ ok((html.match(/M\.pow\(\.12,dt\)/g)||[]).length===1,'v49 one drag pow total');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ ok(LD.footAlpha({t:0,life:.55})===.5,'v49 foot fresh .5');
+ ok(Math.abs(LD.footAlpha({t:.275,life:.55})-.125)<1e-9,'v49 foot mid quadratic .125');
+ ok(LD.footAlpha({t:.55,life:.55})===0,'v49 foot dead 0');
+ p.light=.2;f.light=.25;LD.G.beaconOn=1;p.x=200;f.x=500;p.y=f.y=340;
+ ok(Math.abs(LD.threadLead()-.8)<1e-9,'v49 thread gap .05 -> .8 '+LD.threadLead());
+ f.light=.2;ok(Math.abs(LD.threadLead()-.7)<1e-9,'v49 thread tie .7');
+ f.light=.5;ok(Math.abs(LD.threadLead()-1.3)<1e-9,'v49 thread gap capped 1.3');
+ LD.G.beaconOn=0;ok(LD.threadLead()===0,'v49 thread off no beacon');
+ p.light=.2;f.light=.25;LD.G.beaconOn=1;LD.G.time=100;p.shardChain=0;p.shardChainT=null;
+ ok(LD.shardUlt(p)===14,'v49 chain cold 14');
+ p.shardChain=1;p.shardChainT=99;ok(LD.shardUlt(p)===16,'v49 chain1 +2 =16');
+ p.shardChain=9;ok(LD.shardUlt(p)===20,'v49 chain cap3 +6 =20');
+ p.shardChainT=90;ok(LD.shardUlt(p)===14,'v49 chain expired 14');
+ p.stance=0;p.stanceCd=.1;p.block=false;p.stunT=0;p.atkT=0;p.dead=false;
+ ok(LD.cycleStanceFor(p,1)===false&&p.stanceBuf===1,'v49 late press buffered');
+ for(let i=0;i<10&&p.stance===0;i++)LD.update(1/60);
+ ok(p.stance===1,'v49 buffer applied on cd expiry stance='+p.stance);
+ p.stanceCd=.4;p.stanceBuf=0;LD.cycleStanceFor(p,1);
+ ok(!p.stanceBuf,'v49 early press not buffered');
+ console.log('v49 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;
  C.LD.draw(); /* warm backdrop cache */
  C.reset();C.LD.drawFighter(C.LD.G.player);
@@ -1489,6 +1517,6 @@ console.log('v44 checks done');
  LD.G.beaconOn=0;ok(LD.dawnThread()===0,'v48b thread off without beacon');
  console.log('v48b checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
- ok(C.ops<=750,'v48 fight warm ops='+C.ops+' <=750');console.log('v48 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+ ok(C.ops<=750,'v49 fight warm ops='+C.ops+' <=750');console.log('v49 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
