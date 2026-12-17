@@ -2218,5 +2218,21 @@ console.log('v44 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v75 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v75 warm grads='+C.grads+' <=1');console.log('v75 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 
+{// v76 live defect: portrait menu undefined labels + stale footer
+ ok(html.includes('v76 portrait labels wired'),'v76 labels wired');
+ ok(html.includes('v76 menu hover wired'),'v76 hover wired');
+ for(const k of LD.PORTRAIT_MENU.rows.map(r=>r[0]))
+   ok(html.includes(k+":'")||html.includes(k+':"'),'v76 portrait label key '+k);
+ ok(!html.includes("vs:'VERSUS")&&!html.includes("tn:'TOURNAMENT'")&&!html.includes("pr:'PRACTICE'")&&!html.includes("pg:'PLAYGROUND'"),'v76 short-key mismatch gone');
+ ok(html.includes('labels[kind]||kind.toUpperCase()'),'v76 label fallback never undefined');
+ ok(html.includes("icons[kind]||'lantern'"),'v76 icon fallback');
+ ok((html.match(/LUMEN v76/g)||[]).length>=2,'v76 footer stamps portrait+landscape');
+ ok(!html.includes('LUMEN v1.0'),'v76 no stale v1.0 footer');
+ LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drawPortraitMenu();ok(true,'v76 portrait menu draws hover row');
+ LD.mouse.x=-99;LD.mouse.y=-99;LD.drawPortraitMenu();ok(true,'v76 portrait menu draws no hover');
+ console.log('v76 checks done');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v76 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v76 warm grads='+C.grads+' <=1');console.log('v76 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
