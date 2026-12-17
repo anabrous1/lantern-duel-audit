@@ -1282,5 +1282,15 @@ console.log('v38 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=740,'v39 fight warm ops='+C.ops+' <=740');console.log('v39 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v39 checks done');
+{ // v40 bloom limiter + ghost trail + stance morph
+ ok(html.includes('bloom limiter clash proximity clarity'),'v40 bloom limiter clash');
+ ok(html.includes('shadow-step ghost trail fairness cue'),'v40 ghost trail fairness');
+ ok(html.includes('stance morph ring weight feedback'),'v40 stance morph ring');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;f.x=460;p.y=f.y=320;p.combo=0;LD.G.bloom=9;
+ ok(LD.bloomMul()===.45,'v40 clash bloom limited .45 got '+LD.bloomMul());
+ f.x=800;ok(LD.bloomMul()===1,'v40 far bloom full got '+LD.bloomMul());}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v40 fight warm ops='+C.ops+' <=750');console.log('v40 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v40 checks done');
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
