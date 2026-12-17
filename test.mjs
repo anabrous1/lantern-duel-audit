@@ -1380,5 +1380,18 @@ console.log('v43 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v44 fight warm ops='+C.ops+' <=750');console.log('v44 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v44 checks done');
+{ // v44b beacon hysteresis + arc-sync + recovery race
+ ok(html.includes('v44 shared-darkness beacon hysteresis'),'v44b beacon hysteresis');
+ ok(html.includes('v44 beacon arc-sync'),'v44b beacon arc-sync');
+ ok(html.includes('v44 beacon recovery race'),'v44b beacon recovery race');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;LD.G.beaconOn=0;
+ p.light=.2;f.light=.2;ok(LD.beaconMul()===1.35,'v44b beacon on <.28 both');
+ p.light=.32;f.light=.32;ok(LD.beaconMul()===1.35,'v44b beacon holds .32 hysteresis no flicker');
+ p.light=.35;ok(LD.beaconMul()===1,'v44b beacon off >.34');
+ p.light=.3;f.light=.3;ok(LD.beaconMul()===1,'v44b beacon stays off at .30');
+ p.light=.27;f.light=.27;ok(LD.beaconMul()===1.35,'v44b beacon re-on <.28');
+ const gain=(pl,fl)=>{LD.startRun();const q=LD.G.player,e=LD.G.foe;LD.G.beaconOn=0;q.light=pl;e.light=fl;q.x=200;q.y=340;e.x=760;e.y=340;q.lastHurt=-9;const l0=q.light;for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);return q.light-l0;};
+ const gOn=gain(.2,.2),gOff=gain(.2,.5);
+ ok(gOn>gOff*1.2,'v44b beacon recovery race faster gOn='+gOn.toFixed(3)+' gOff='+gOff.toFixed(3));}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
