@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -783,6 +783,37 @@ function loadCounting(){
  p.stanceCd=.4;p.stanceBuf=0;LD.cycleStanceFor(p,1);
  ok(!p.stanceBuf,'v49 early press not buffered');
  console.log('v49 checks done');}
+{ // v50 crush charge + rim strobe smooth + shard drift + stance array hoist
+ ok(html.includes('v50 crush charge'),'v50 crush charge');
+ ok(html.includes('v50 rim strobe smooth'),'v50 rim strobe smooth');
+ ok(html.includes('v50 shard drift'),'v50 shard drift');
+ ok(html.includes('SA=[1,1.3,.72]')&&!html.includes('[1,1.3,.72][s]'),'v50 stance arrays hoisted no alloc');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ p.stance=2;p.crush=0;ok(LD.crushMul(p)===1,'v50 crush cold 1');
+ p.crush=1;ok(Math.abs(LD.crushMul(p)-1.35)<1e-9,'v50 crush full 1.35');
+ p.crush=9;ok(Math.abs(LD.crushMul(p)-1.35)<1e-9,'v50 crush capped');
+ p.stance=1;ok(LD.crushMul(p)===1,'v50 crush stone only');
+ // behavior: holding move in STONE builds crush, idle decays
+ LD.startRun();const q=LD.G.player,e=LD.G.foe;q.stance=2;q.crush=0;q.x=480;q.y=340;e.x=900;e.y=340;
+ for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:1,y:0},1/60);
+ ok(q.crush>.9,'v50 crush builds holding move '+q.crush.toFixed(2));
+ for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);
+ ok(q.crush<.1,'v50 crush decays idle '+q.crush.toFixed(2));
+ // rim strobe: smoothed, no instant jump to 1.7, converges
+ LD.startRun();const p2=LD.G.player,f2=LD.G.foe;p2.x=200;p2.y=340;f2.x=300;f2.y=340;LD.G._rimS=1;
+ const r1=LD.rimAlpha(1);ok(r1>1&&r1<1.2,'v50 rim smoothed no strobe jump '+r1.toFixed(3));
+ let r=r1;for(let i=0;i<30;i++)r=LD.rimAlpha(1);
+ ok(r>1.6,'v50 rim converges to clash '+r.toFixed(3));
+ f2.x=900;for(let i=0;i<30;i++)r=LD.rimAlpha(1);
+ ok(r<1.05,'v50 rim relaxes far '+r.toFixed(3));
+ // shard drift toward dimmer, capped, guards
+ LD.startRun();const p3=LD.G.player,f3=LD.G.foe;p3.light=.2;f3.light=.6;p3.x=800;f3.x=200;
+ const al={x:480,y:340,shard:6};const dx=LD.shardDrift(al,1);
+ ok(dx>0&&dx<=7&&al.x===480+dx,'v50 drift toward dimmer capped '+dx);
+ p3.light=.6;f3.light=.2;ok(LD.shardDrift(al,1)<0,'v50 drift flips to new dimmer');
+ p3.light=f3.light=.4;ok(LD.shardDrift(al,1)===0,'v50 drift tie none');
+ p3.light=.2;al.shard=0;ok(LD.shardDrift(al,1)===0,'v50 drift no shard none');
+ console.log('v50 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;
  C.LD.draw(); /* warm backdrop cache */
  C.reset();C.LD.drawFighter(C.LD.G.player);
@@ -1517,6 +1548,6 @@ console.log('v44 checks done');
  LD.G.beaconOn=0;ok(LD.dawnThread()===0,'v48b thread off without beacon');
  console.log('v48b checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
- ok(C.ops<=750,'v49 fight warm ops='+C.ops+' <=750');console.log('v49 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+ ok(C.ops<=750,'v50 fight warm ops='+C.ops+' <=750');console.log('v50 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
