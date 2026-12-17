@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,SIG_NAMES,stepFighter,bannerSlot,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -1070,7 +1070,7 @@ ok(LD.bannerSlot(0)<120,'v31 banner safe-zone above heads slot='+LD.bannerSlot(0
  ok(html.includes('bar(pf.x-22,pf.y+74')&&html.includes('bar(pf.x-22,pf.y+82'),'v31 playground mini HP/light bars P1-P4');
  LD.draw();LD.G.playground=false;}
 ok(html.includes("r.t<5?'#ff5a46'")&&html.includes('nx=r.lamps.find'),'v31 rush red timer <5s + pulsing target arrow');
-ok(html.includes("drawIcon(['lantern','flame','mask'][i]"),'v31 oath equal icons + glow');
+ok(html.includes("drawIcon(['lantern','flame','eclipse'][i]"),'v32 oath eclipse crescent icon + glow');
 ok(html.includes("rgba(90,18,34")&&html.includes('variant===0)demo.block=true'),'v31 theatre curtain/floor + per-variant dance pose');
 ok(html.includes("dk.style.display=(G.state==='fight'||G.state==='pause')?'grid':'none'"),'v31 portrait deck only in fight/pause');
 ok(!/shadowBlur=(24|26|32)\b/.test(html),'v31 shadowBlur gated by lowFx everywhere');
@@ -1127,6 +1127,31 @@ ok(html.includes('byCol'),'v31 particles batched by color');
  ok(C.sets<=900,'v31 fight warm property sets='+C.sets+' <=900');
  console.log('v31 op+sets warm ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v31 checks done');
+
+
+{ // v32 banner fits HUD gap 266..694, floater lane clears halo
+ ok(html.includes('rr(W/2-190,bannerSlot(0),380,42,12)'),'v32 banner 380 wide inside HUD gap');
+ LD.startRun();LD.G.player.x=400;LD.G.foe.x=512;LD.G.player.y=LD.G.foe.y=380;LD.G.camInit=false;
+ const hs=LD.worldToScreen(512,380);const fy=LD.floaterLane(hs.x,hs.y-66,220);
+ ok(fy<=hs.y-138||fy>=152&&fy<hs.y-100,'v32 floater lane above halo fy='+fy.toFixed(0)+' head='+hs.y.toFixed(0));
+ ok(LD.floaterLane(480,100,300)===152,'v32 floater lane below banner');}
+ok(html.includes("kind==='eclipse'")&&html.includes('quadraticCurveTo(0,-11,11,-3)'),'v32 eclipse crescent + shaped theatre mask icons');
+ok(html.includes('bc[i%4]')&&html.includes('i<20'),'v32 bracket bunting pennants bright in backplate');
+ok(html.includes('demo.scaleMul=.36/bodyFor(demo).h')&&html.includes('rr(54,180,322,22,8)'),'v32 portrait keeper clear of difficulty backplate');
+{ // LANTERN WAKE: dash through lit lantern, cooldown, symmetric foe
+ LD.startRun();const p=LD.G.player,f=LD.G.foe,al=LD.G.arena[0];
+ p.x=al.x;p.y=al.y;p.ult=0;p.light=.5;p.dashT=.15;p.wakeT=0;al.lit=true;al.wakeCd=0;
+ LD.stepFighter(p,f,{x:0,y:0},1/60);
+ ok(p.wakeT>0&&p.ult===6&&p.light>.53,'v32 lantern wake +6 ult +4% light swift');
+ const u=p.ult;p.dashT=.15;LD.stepFighter(p,f,{x:0,y:0},1/60);
+ ok(p.ult===u,'v32 lantern wake per-lantern cooldown blocks farm');
+ f.x=al.x;f.y=al.y;f.ult=0;f.dashT=.15;al.wakeCd=0;LD.stepFighter(f,p,{x:0,y:0},1/60);
+ ok(f.ult===6,'v32 lantern wake symmetric for foe');
+ ok(html.includes('f.wakeT>0?1.18:1'),'v32 wake +18% move speed wired');
+ al.wakeCd=0;p.dashT=.15;const u2=p.ult;LD.stepFighter(p,f,{x:0,y:0},1/60);ok(p.ult===u2,'v32 wake once per dash anti-snowball');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=700,'v32 fight warm ops='+C.ops+' <=700');console.log('v32 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v32 checks done');
 
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
