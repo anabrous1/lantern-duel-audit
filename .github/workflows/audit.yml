@@ -57,7 +57,7 @@ jobs:
           mkdir -p shots
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium)"
           echo "chrome: $CHROME"; "$CHROME" --version
-          if [ "${{ matrix.screen }}" = "demo" ]; then Q="?demo"; else Q="?screen=${{ matrix.screen }}"; fi
+          if [ "${{ matrix.screen }}" = "demo" ]; then Q="?debug&demo"; else Q="?debug&screen=${{ matrix.screen }}"; fi
           OUT="shots/${{ matrix.screen }}-${{ matrix.viewport }}.png"
           "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
             --hide-scrollbars --force-device-scale-factor=1 \
