@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -1162,7 +1162,7 @@ console.log('v32 checks done');
  ok(html.includes('al.cd=12'),'v33 stolen lantern relightable after 12s');
  ok(html.includes('bd+def.maxHp*.25'),'v34 douse cap applied last vs base dmg');}
 { // v33 archetype sig telegraph + lockout + screen gate
- ok(html.includes('archTeleT=.45')&&html.includes('FOE SIGNATURE INCOMING'),'v33 archetype sig telegraphed');
+ ok(html.includes('archTeleT=d<110?.7:.45')&&html.includes('FOE SIGNATURE INCOMING'),'v33 archetype sig telegraphed');
  ok(html.includes('f.aiSigT=Math.max(f.aiSigT||0,4)')&&html.includes('f.sigT=Math.max(f.sigT||0,4)'),'v33 shared sig lockout both ways');
  ok(html.includes("includes('debug')&&location.search.includes('screen=')"),'v33 screen hook debug-gated');
  ok(html.includes("'WHIFF — move closer'"),'v33 whiff pill shortened');
@@ -1206,6 +1206,33 @@ console.log('v33 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=700,'v34 fight warm ops='+C.ops+' <=700');console.log('v34 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v34 checks done');
+
+{ // v35 human signature/nova telegraph: queued, locked, interruptible, no cost on interrupt
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.9;p.sigCd=0;p.x=400;f.x=520;p.y=f.y=320;
+ ok(LD.queueSig(p,f)===true&&p.pSigT===.35&&Math.abs(p.light-.9)<.001,'v35 signature queued 0.35s, cost not yet paid');
+ ok(LD.tryAttack(p,f,'light')===false&&LD.tryDash(p,1,0)===false,'v35 charge locks attack+dash');
+ for(let i=0;i<30;i++)LD.stepFighter(p,f,{x:0,y:0},1/60);
+ ok(p.pSigT===0&&p.sigCd>5&&p.light<.85,'v35 signature fires after telegraph, cost paid light='+p.light.toFixed(2));
+ p.sigCd=0;p.light=.9;ok(LD.queueSig(p,f)===true,'v35 requeue for interrupt');
+ p.hurtT=.3;LD.stepFighter(p,f,{x:0,y:0},1/60);
+ ok(p.pSigT===0&&Math.abs(p.light-.9)<.02,'v35 hit interrupts charge, no cost light='+p.light.toFixed(2));
+ p.hurtT=0;p.ult=100;const fh=f.hp;ok(LD.queueNova(p,f)===true&&p.pNovaT===.35&&f.hp===fh,'v35 nova queued, not instant');
+ for(let i=0;i<30;i++)LD.stepFighter(p,f,{x:0,y:0},1/60);
+ ok(p.ult===0&&f.hp<fh,'v35 nova fires after telegraph');}
+{ // v35 hug no longer disables foe signature: close = longer telegraph
+ ok(html.includes('sigTeleT=d<90?.7:.45')&&html.includes('archTeleT=d<110?.7:.45'),'v35 foe sig hug telegraph 0.7s');
+ ok(!html.includes('d>70&&d<360')&&!html.includes('d>90&&d<340'),'v35 hug dead-zone removed');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;f.x=450;p.y=f.y=320;f.keeperIdx=4;f.aiSigT=0;f.sigTeleT=0;f.sigT=99;f.stunT=0;f.block=false;LD.G.timer=60;LD.G.tutLight=true;f.light=.9;f.kindleTarget=null;
+ LD.aiControl(f,p,1/60);
+ ok(f.sigTeleT>.6,'v35 foe keeper sig charges at hug range tele='+f.sigTeleT.toFixed(2));}
+{ // v35 seed reproducible + telegraph ring + hurt squash
+ ok(html.includes("seed=(\\d+)")&&html.includes('?seed=N reproducible'),'v35 ?seed=N reproducible');
+ ok(html.includes('tele=Math.max(f.pSigT||0'),'v35 telegraph ring drawn');
+ ok(html.includes('1-.24*Math.min(1,f.hurtT*3)'),'v35 hurt squash proportional');
+ ok(!html.includes('useSignature(G.player')&&!html.includes('useUltimate(G.player'),'v35 human inputs queue, never instant');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=700,'v35 fight warm ops='+C.ops+' <=700');console.log('v35 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v35 checks done');
 
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
