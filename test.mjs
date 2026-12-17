@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -1163,7 +1163,7 @@ console.log('v32 checks done');
  ok(html.includes('bd+def.maxHp*.25'),'v34 douse cap applied last vs base dmg');}
 { // v33 archetype sig telegraph + lockout + screen gate
  ok(html.includes('archTeleT=d<110?.7:.45')&&html.includes('FOE SIGNATURE INCOMING'),'v33 archetype sig telegraphed');
- ok(html.includes('f.aiSigT=Math.max(f.aiSigT||0,4)')&&html.includes('f.sigT=Math.max(f.sigT||0,4)'),'v33 shared sig lockout both ways');
+ ok(html.includes('f.aiSigT=M.max(f.aiSigT||0,4)')&&html.includes('f.sigT=M.max(f.sigT||0,4)'),'v33 shared sig lockout both ways');
  ok(html.includes("includes('debug')&&location.search.includes('screen=')"),'v33 screen hook debug-gated');
  ok(html.includes("'WHIFF — move closer'"),'v33 whiff pill shortened');
  ok(html.includes('PLAYGROUND · ∞'),'v33 playground HUD label');}
@@ -1196,7 +1196,7 @@ console.log('v33 checks done');
  ok(f.stunT===0,'v34 shove cannot refresh during dashHitCd');
  p.block=true;p.prevBlock=false;p.stam=100;LD.stepFighter(p,f,{x:0,y:0},1/60);
  ok(p.stam<=95,'v34 guard press costs 5 stamina stam='+p.stam.toFixed(0));
- ok(html.includes('Math.max(.45,f.dashCdMul||1)'),'v34 dash cooldown floor');}
+ ok(html.includes('M.max(.45,f.dashCdMul||1)'),'v34 dash cooldown floor');}
 { // v34 second wind versus no free relight, lowFx sheds atmosphere
  LD.startVersus();const p=LD.G.player;p.light=.13;p.secondWind=false;p.selfSpendT=0;p.lastHurt=LD.G.time-99;
  LD.stepFighter(p,LD.G.foe,{x:0,y:0},1/60);
@@ -1227,8 +1227,8 @@ console.log('v34 checks done');
  ok(f.sigTeleT>.6,'v35 foe keeper sig charges at hug range tele='+f.sigTeleT.toFixed(2));}
 { // v35 seed reproducible + telegraph ring + hurt squash
  ok(html.includes("seed=(\\d+)")&&html.includes('?seed=N reproducible'),'v35 ?seed=N reproducible');
- ok(html.includes('tele=Math.max(f.pSigT||0'),'v35 telegraph ring drawn');
- ok(html.includes('1-.24*Math.min(1,f.hurtT*3)'),'v35 hurt squash proportional');
+ ok(html.includes('tele=M.max(f.pSigT||0'),'v35 telegraph ring drawn');
+ ok(html.includes('1-.24*M.min(1,f.hurtT*3)'),'v35 hurt squash proportional');
  ok(!html.includes('useSignature(G.player')&&!html.includes('useUltimate(G.player'),'v35 human inputs queue, never instant');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=700,'v35 fight warm ops='+C.ops+' <=700');console.log('v35 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
@@ -1393,5 +1393,22 @@ console.log('v44 checks done');
  const gain=(pl,fl)=>{LD.startRun();const q=LD.G.player,e=LD.G.foe;LD.G.beaconOn=0;q.light=pl;e.light=fl;q.x=200;q.y=340;e.x=760;e.y=340;q.lastHurt=-9;const l0=q.light;for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);return q.light-l0;};
  const gOn=gain(.2,.2),gOff=gain(.2,.5);
  ok(gOn>gOff*1.2,'v44b beacon recovery race faster gOn='+gOn.toFixed(3)+' gOff='+gOff.toFixed(3));}
+
+{ // v45 beacon comeback asymmetry + pulse + hoist
+ ok(html.includes('v45 beacon comeback asymmetry'),'v45 beacon asymmetry');
+ ok(html.includes('v45 beacon pulse'),'v45 beacon pulse');
+ ok(html.includes('v45 beacon hoist'),'v45 beacon hoist');
+ ok(!html.includes('(al.crack?40:72)*beaconMul()'),'v45 no per-lantern beaconMul');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ p.light=.2;f.light=.25;LD.G.beaconOn=0;LD.beaconMul();
+ ok(LD.beaconRegen(p,f)===1.8,'v45 dimmer regen 1.8');
+ ok(LD.beaconRegen(f,p)===1.2,'v45 brighter regen 1.2');
+ p.light=.2;f.light=.2;ok(LD.beaconRegen(p,f)===1.5,'v45 equal regen 1.5');
+ f.light=.5;LD.beaconMul();ok(LD.beaconRegen(p,f)===1,'v45 beacon off regen 1');
+ p.light=.2;f.light=.2;LD.G.beaconOn=0;LD.beaconMul();
+ let mn=9,mx=0;for(let i=0;i<40;i++){LD.G.time=i/10;const v=LD.beaconPulse();mn=Math.min(mn,v);mx=Math.max(mx,v);}
+ ok(mx>1.35&&mn<1.35,'v45 pulse oscillates around 1.35 '+mn.toFixed(3)+'-'+mx.toFixed(3));
+ LD.G.beaconOn=0;p.light=.9;f.light=.9;LD.beaconMul();ok(LD.beaconPulse()===1,'v45 pulse off =1');
+ console.log('v45 checks done');}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
