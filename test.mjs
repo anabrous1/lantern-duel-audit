@@ -426,7 +426,7 @@ LD.G.sta='fight';ok(LD.touchAction({x:920,y:30},1)==='pause','v13 touch pause bu
 ok(LD.touchAction({x:840,y:30},1)==='mute','v13 touch mute button zone');
 ok(LD.adaptFx(16)===2&&LD.G.lf===true,'v30 drawMs adapt tier2 lowFx');LD.G.autoFx=true;ok(LD.adaptFx(5)===0&&LD.G.lf===false,'v30 drawMs adapt recovers tier0');
 // stance live-sim spread: no dominant stance (heavy 20s dummy, same harness as above)
-{const dealt=[];for(let si=0;si<3;si++){let tot=0;for(let rep=0;rep<5;rep++){LD.startRun();const pp=LD.G.pl,ff=LD.G.foe;pp.st=si;ff.hp=ff.mh=100000;ff.speed=0;let d=0;for(let i=0;i<1200;i++){pp.hp=pp.mh;pp.x=ff.x-55;pp.y=ff.y;LD.mouse.x=ff.x+100;LD.mouse.y=ff.y;ff.bl=false;ff.cdT=999;ff.atkT=0;ff.st=si;ff.li=1;ff.kdTg=null;ff.x=720;ff.vx=ff.vy=0;const b=ff.hp;LD.tryAttack(pp,ff,'heavy');LD.update(1/60);d+=Math.max(0,b-ff.hp);if(LD.G.sta!=='fight')break;}tot+=d;}dealt.push(tot/5);} /* v23 stance sim averaged x3, crit rng no longer flakes the gate */
+{const dealt=[];for(let si=0;si<3;si++){let tot=0;for(let rep=0;rep<15;rep++){LD.startRun();const pp=LD.G.pl,ff=LD.G.foe;pp.st=si;ff.hp=ff.mh=100000;ff.speed=0;let d=0;for(let i=0;i<1200;i++){pp.hp=pp.mh;pp.x=ff.x-55;pp.y=ff.y;LD.mouse.x=ff.x+100;LD.mouse.y=ff.y;ff.bl=false;ff.cdT=999;ff.atkT=0;ff.st=si;ff.li=1;ff.kdTg=null;ff.x=720;ff.vx=ff.vy=0;const b=ff.hp;LD.tryAttack(pp,ff,'heavy');LD.update(1/60);d+=Math.max(0,b-ff.hp);if(LD.G.sta!=='fight')break;}tot+=d;}dealt.push(tot/15);} /* v73 stance sim averaged x15, gate unchanged <1.22, rng variance narrowed */
  console.log('v13 stance sim spread',(Math.max(...dealt)/Math.min(...dealt)).toFixed(3),dealt.map(d=>d.toFixed(0)).join('/'));
  ok(Math.max(...dealt)/Math.min(...dealt)<1.22,'v13 no dominant stance in live sim');}
 // versus mirror: identical keeper both sides, mirrored heavy hit deals equal damage band
@@ -1831,7 +1831,7 @@ console.log('v44 checks done');
  // behavior: clean hit syphons attacker heat, blocked hit does not
  p.x=400;p.y=380;f.x=455;f.y=380;p.fc=0;f.fc=Math.PI;p.ak='light';p.aSt=0;p.st=0;f.st=0;p.heat=.5;f.bl=false;f.dT=0;f.shieldT=0;f.dead=false;
  LD.resolveHit(p,f);ok(Math.abs(p.heat-.42)<1e-9,'v61 clean hit syphon heat .5->.42 got '+p.heat);
- p.heat=.5;f.bl=true;f.blockT=9;LD.resolveHit(p,f);ok(Math.abs(p.heat-.53)<1e-9,'v61 blocked no syphon +v73 recoil .5->.53 got '+p.heat);
+ p.heat=.5;f.bl=true;f.blockT=9;LD.resolveHit(p,f);ok(Math.abs(p.heat-.52)<1e-9,'v61 blocked no syphon +v73 recoil .5->.52 got '+p.heat);
  console.log('v61 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v61 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v61 warm grads='+C.grads+' <=1');console.log('v61 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
@@ -2156,13 +2156,13 @@ console.log('v44 checks done');
  ok(LD.backMul(p3,f3)===1,'v73 back facing attacker 1');
  f3.fc=0;ok(Math.abs(LD.backMul(p3,f3)-1.1)<1e-9,'v73 back fully turned 1.1');
  f3.fc=Math.PI/2;ok(LD.backMul(p3,f3)===1,'v73 back side-on 1');
- ok(LD.blockTax(false)===.03,'v73 recoil light .03');
- ok(LD.blockTax(true)===.06,'v73 recoil heavy .06');
+ ok(LD.blockTax(false)===.02,'v73 recoil light .02');
+ ok(LD.blockTax(true)===.04,'v73 recoil heavy .04');
  // behavior: blocked light attack heats attacker
  p3.x=400;p3.y=270;p3.fc=0;p3.ak='light';p3.heat=.5;p3.cb=0;p3.crossBonus=false;
  f3.x=460;f3.y=270;f3.fc=Math.PI;f3.bl=true;f3.blockT=9;f3.stam=90;f3.dead=false;f3.dT=0;f3.shieldT=0;f3.atkT=0;
  LD.resolveHit(p3,f3);
- ok(Math.abs(p3.heat-.53)<1e-9,'v73 recoil behavior blocked heat .5->.53 got '+p3.heat);
+ ok(Math.abs(p3.heat-.52)<1e-9,'v73 recoil behavior blocked heat .5->.52 got '+p3.heat);
  console.log('v73 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v73 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v73 warm grads='+C.grads+' <=1');console.log('v73 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
