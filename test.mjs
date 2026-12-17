@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -1251,7 +1251,7 @@ console.log('v33 checks done');
 { // v34 visual P0 closures
  ok(html.includes('n=heavy?M.max(4,M.round(18*fringeMul())):11')&&html.includes('visual priority telegraph>particles'),'v34 particle occlusion cut');
  ok(html.includes('(f.keeperIdx+(f.isPlayer?0:3))%8'),'v34 foe robe never twin of player');
- ok(html.includes('ctx.globalAlpha=.45+.55*G.foe.light'),'v34 foe alpha follows LIGHT');
+ ok(html.includes('J.globalAlpha=.45+.55*G.foe.light'),'v34 foe alpha follows LIGHT');
  ok(!html.includes('if(i===G.theatreIdx)return;const x=90'),'v34 theatre shows 8/8 keepers');
  ok(html.includes('[3,5,7,9].includes(att.combo)'),'v34 combo floater milestones only');
  ok(html.includes('bar(585,74,60,10,f.light'),'v34 portrait foe LIGHT bar');}
@@ -1549,5 +1549,31 @@ console.log('v44 checks done');
  console.log('v48b checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v50 fight warm ops='+C.ops+' <=750');console.log('v50 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+{ // v51 camp decay + crush release + echo well + unit gradient cache
+ ok(html.includes('v51 camp decay'),'v51 camp decay');
+ ok(html.includes('v51 crush release'),'v51 crush release');
+ ok(html.includes('v51 echo well'),'v51 echo well');
+ ok(html.includes('v51 unit gradient cache'),'v51 unit gradient cache');
+ ok(html.includes('campMul(f):1)*echoRegen(f)'),'v51 regen wired camp+echo');
+ ok(html.includes('dmg*=crushHit(att)'),'v51 crushHit wired resolveHit');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ p.stillT=0;ok(LD.campMul(p)===1,'v51 camp fresh 1');
+ p.stillT=1;ok(LD.campMul(p)===1,'v51 camp grace 1s');
+ p.stillT=2;ok(LD.campMul(p)===.5,'v51 camp floor .5 at 2s');
+ p.stillT=9;ok(LD.campMul(p)===.5,'v51 camp floor held');
+ const q=LD.G.player,e=LD.G.foe;q.stance=2;q.x=480;q.y=340;e.x=900;e.y=340;q.vx=0;q.vy=0;q.stillT=0;
+ for(let i=0;i<90;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);
+ ok(q.stillT>1.4&&LD.campMul(q)<1,'v51 stillness tracked idle '+q.stillT.toFixed(2));
+ LD.stepFighter(q,e,{x:1,y:0},1/60);ok(q.stillT===0,'v51 move resets stillness');
+ p.stance=2;p.crush=0;ok(LD.crushHit(p)===1,'v51 crushHit cold 1');
+ p.crush=1;ok(Math.abs(LD.crushHit(p)-1.25)<1e-9,'v51 crushHit full 1.25');
+ p.crush=9;ok(Math.abs(LD.crushHit(p)-1.25)<1e-9,'v51 crushHit capped');
+ p.stance=1;ok(LD.crushHit(p)===1,'v51 crushHit stone only');
+ LD.G.echo=null;p.x=480;p.y=340;ok(LD.echoRegen(p)===1,'v51 echo none 1');
+ LD.G.echo={x:480,y:340,t:2};ok(LD.echoRegen(p)===1.6,'v51 echo aura 1.6 inside');
+ p.x=700;ok(LD.echoRegen(p)===1,'v51 echo outside 1');
+ console.log('v51 checks done');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v51 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v51 warm grads='+C.grads+' <=1 unit cache');console.log('v51 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
