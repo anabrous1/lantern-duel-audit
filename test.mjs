@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STS,FOES,UPGS,startRun,stRnd,pkUp,ofUp,tAtk,tryDash,cycS,update,resolveHit,fighter,burst,lBu,fnEn,PADAM_T,MAX_PARTICLES,mouse,stPr,rtRd,fCt,moAc,caption,setState,DIFFS,KPS,stVs,stDf,stKp,stK2,rrUp,bnSm,menuZone,hdBo,clrHeld,keys,diff,stTn,brAdv,tnOpp,rsTn,ofVb,pkVb,tcAc,ofDu,stSp,musicMode,BOON_ROLES,drAtm,keeperCardX,kpCp,apKpr,blOf,usUl,DANCE_COUNT,poseFor,cycSt,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drBack,drFtr,drDk,drawHUD,drPo,store,svP,loadPrefs,stanceAdv,cbRk,STANCE_BEATS,tMp,synTB,prevIn,bufIn,usSg,quSg,quNv,SIG_NAMES,stpF,bnSlt,flLn,coSt,mouseWorld,w2s,camTarget,rstSt,haptic,ATTACK,aiC,bloomMul,shadowMul,shardAlpha,beaconMul,bcRg,bcPu,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,ecFl,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,vigAlpha,pullMul,hurtFlash,flashAlpha,whiffRec,strideRate,bcUr,swapHeat,glBd,flickerHeat,swapMom,edgeHalo,tintAlpha,whiffHeat,heatSyphon,htSh,echoEdge,shAn,tellAlpha,laneCommit,shardDamp,echoRim,blFa,cornerPush,landMul,staticMul,bumpStatic,trailHit,cornerTax,trailFall,stCl,stallWarn,stTu,tnCr,trailDecay,staticHeat,stagHeat,echoTax,cueDamp,swapTax,heatFloor,stIn,pointBlank,pivotMul,comboMul,punishMul,pursuitMul,tipMul,backMul,blockTax,flankMul,rdBl,cbSw,highMul,counterMul,hsMul,cycSt,rimAlpha,shardDrift,shardStrip,cpAf,dkAl,arRd,STAGE_NAMES,stripText,STY,OATHS,TRIALS,stO,pkOt,trD,flt,flPr,drawOath,SYNERGIES,syLs,ckSy,borL,brCh,stPg,stRu,updateRush,drawRush,rstBor,faceState,bdMd,drIc,PORTRAIT_MENU,pmZn,drPM,tqSt,adFx,drawMenu,drBr,drTh,drCv,drEn,clFx,coolMul,echoPulse,ventPush,echoAlpha,swapDim,ventReady,bindMul,cueDamp,pulseDim,strainAlpha,markMul,heatSoak,momDim,clarityMul,tnTell,trSiphon,ecSiphon,veilMul,tnHeat,trCap};';
+const HOOK=';window.__LD={G,STS,FOES,UPGS,startRun,stRnd,pkUp,ofUp,tAtk,tryDash,cycS,update,resolveHit,fighter,burst,lBu,fnEn,PADAM_T,MAX_PARTICLES,mouse,stPr,rtRd,fCt,moAc,caption,setState,DIFFS,KPS,stVs,stDf,stKp,stK2,rrUp,bnSm,menuZone,hdBo,clrHeld,keys,diff,stTn,brAdv,tnOpp,rsTn,ofVb,pkVb,tcAc,ofDu,stSp,musicMode,BOON_ROLES,drAtm,keeperCardX,kpCp,apKpr,blOf,usUl,DANCE_COUNT,poseFor,cycSt,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drBack,drFtr,drDk,drawHUD,drPo,store,svP,loadPrefs,stanceAdv,cbRk,STANCE_BEATS,tMp,synTB,prevIn,bufIn,usSg,quSg,quNv,SIG_NAMES,stpF,bnSlt,flLn,coSt,mouseWorld,w2s,camTarget,rstSt,haptic,ATTACK,aiC,bloomMul,shadowMul,shardAlpha,beaconMul,bcRg,bcPu,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,ecFl,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,vigAlpha,pullMul,hurtFlash,flashAlpha,whiffRec,strideRate,bcUr,swapHeat,glBd,flickerHeat,swapMom,edgeHalo,tintAlpha,whiffHeat,heatSyphon,htSh,echoEdge,shAn,tellAlpha,laneCommit,shardDamp,echoRim,blFa,cornerPush,landMul,staticMul,bumpStatic,trailHit,cornerTax,trailFall,stCl,stallWarn,stTu,tnCr,trailDecay,staticHeat,stagHeat,echoTax,cueDamp,swapTax,heatFloor,stIn,pointBlank,pivotMul,comboMul,punishMul,pursuitMul,tipMul,backMul,blockTax,flankMul,rdBl,cbSw,highMul,counterMul,hsMul,cycSt,rimAlpha,shardDrift,shardStrip,cpAf,dkAl,arRd,STAGE_NAMES,stripText,STY,OATHS,TRIALS,stO,pkOt,trD,flt,flPr,drawOath,SYNERGIES,syLs,ckSy,borL,brCh,stPg,stRu,updateRush,drawRush,rstBor,faceState,bdMd,drIc,PORTRAIT_MENU,pmZn,drPM,tqSt,adFx,drawMenu,drBr,drTh,drCv,drEn,clFx,coolMul,echoPulse,ventPush,echoAlpha,swapDim,ventReady,bindMul,cueDamp,pulseDim,strainAlpha,markMul,heatSoak,momDim,clarityMul,tnTell,trSiphon,ecSiphon,veilMul,tnHeat,trCap,luxMul,galeLag,dullMul};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -854,7 +854,7 @@ ok(LD.pkOt(0)===true&&LD.G.sta==='fight'&&LD.G.oath==='embers','v28 pick oath ->
 { // embers dim +3%: clean light hit dims .19 vs .16 base (mashMul 1 first hit)
   const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.fc=0;p.cdT=0;p.stam=100;f.li=1;f.hp=f.mh;p.mCh=0;p.lastLightT=-99;
   LD.tAtk(p,f,'light'); for(let i=0;i<20;i++)LD.update(1/60);
-  ok(Math.abs((1-f.li)-.19)<.02,'v28 embers dim .19 measured '+(1-f.li).toFixed(3));}
+  ok(Math.abs((1-f.li)-.2185)<.02,'v28 embers dim .19 x lux1.15=.2185 (v83) measured '+(1-f.li).toFixed(3));}
 LD.stO(); LD.pkOt(1);
 ok(LD.G.oath==='wick'&&LD.G.pl.mh===92,'v28 wick price -8 maxHp, hp='+LD.G.pl.mh);
 LD.stO(); LD.pkOt(2);
@@ -1957,7 +1957,7 @@ console.log('v44 checks done');
  p.pinCd=0;p.x=60;p.y=270;p.hp=100;p.li=1;p.bl=false;p.dead=false;p.stunT=0;p.atkT=0;p.heat=.5;
  f.x=140;f.y=270;f.fc=Math.PI;f.st=0;f.cb=0;f.staticN=4;
  LD.resolveHit(f,p);
- ok(p.x===92&&Math.abs(p.heat-.6936)<1e-9,'v66 corner behavior push+heat mercy-tax.0768(li.92 after dim)+flicker.12 x='+p.x+' heat='+p.heat); /*v67 corner mercy recalibrates v66 expectation*/
+ ok(p.x===92&&Math.abs(p.heat-.69264)<1e-9,'v66 corner behavior push+heat mercy-tax (v83 lux dim deeper, li lower) +flicker.12 x='+p.x+' heat='+p.heat); /*v67 corner mercy recalibrates v66 expectation*/
  ok(f.staticN===0,'v66 clean hit clears attacker static');
  // trail falloff pure: center 1, half .5, rim 0, none 0
  LD.G.trail={x:480,y:270,t:1,ow:f};p.x=480;p.y=270;
@@ -2226,7 +2226,7 @@ console.log('v44 checks done');
  ok(!html.includes("vs:'VERSUS")&&!html.includes("tn:'TOURNAMENT'")&&!html.includes("pr:'PRACTICE'")&&!html.includes("pg:'PLAYGROUND'"),'v76 short-key mismatch gone');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v76 label fallback never undefined');
  ok(html.includes("icons[kind]||'lantern'"),'v76 icon fallback');
- ok((html.match(/LUMEN v82/g)||[]).length>=1,'v77 footer stamp (v82 chain)');
+ ok((html.match(/LUMEN v83/g)||[]).length>=1,'v77 footer stamp (v82 chain)');
  ok(!html.includes('LUMEN v1.0'),'v76 no stale v1.0 footer');
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();ok(true,'v76 portrait menu draws hover row');
  LD.mouse.x=-99;LD.mouse.y=-99;LD.drPM();ok(true,'v76 portrait menu draws no hover');
@@ -2287,7 +2287,7 @@ console.log('v44 checks done');
  ok(LD.bindMul({atkT:0},{atkT:0},10)===1,'v78 bind both idle 1');
  // menu regression portrait+landscape, footer v78, no stale
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v82/g)||[]).length>=2,'v78 footer stamp x2 (v82 chain)');
+ ok((html.match(/LUMEN v83/g)||[]).length>=2,'v78 footer stamp x2 (v82 chain)');
  ok(!html.includes('LUMEN v80'),'v78 no stale footer (v82 chain)');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v78 menu fallback intact');
  console.log('v78 checks done');}
@@ -2320,7 +2320,7 @@ console.log('v44 checks done');
  ok(pB.pulseAt===LD.G.tm,'v79 parry pulse behavior stamp');
  ok(html.includes("'PARRY PULSE"),'v79 pulse flt source');
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v82/g)||[]).length>=2,'v79 footer stamp x2 (v82 chain)');
+ ok((html.match(/LUMEN v83/g)||[]).length>=2,'v79 footer stamp x2 (v82 chain)');
  ok(!html.includes('LUMEN v80'),'v79 no stale footer (v82 chain)');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v79 menu fallback intact');
  console.log('v79 checks done');}
@@ -2354,7 +2354,7 @@ console.log('v44 checks done');
  for(let i=0;i<60;i++){pE.x=100;pE.y=270;fE.x=860;fE.y=270;LD.update(1/60);}
  ok(soakHeat>pE.heat,'v80 soak behavior close heat '+soakHeat.toFixed(3)+' > far '+pE.heat.toFixed(3));
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v82/g)||[]).length>=2,'v80 footer stamp x2 (v82 chain)');
+ ok((html.match(/LUMEN v83/g)||[]).length>=2,'v80 footer stamp x2 (v82 chain)');
  ok(!html.includes('LUMEN v80'),'v80 no stale footer (v82 chain)');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v80 menu fallback intact');
  console.log('v80 checks done');}
@@ -2393,7 +2393,7 @@ console.log('v44 checks done');
  for(let i=0;i<60;i++){f3.x=480;f3.y=270;LD.update(1/60);}
  ok(inHeat>f3.heat,'v81 trail siphon behavior in '+inHeat.toFixed(3)+' > out '+f3.heat.toFixed(3));
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v82/g)||[]).length>=2,'v81 footer stamp x2');
+ ok((html.match(/LUMEN v83/g)||[]).length>=2,'v81 footer stamp x2');
  ok(!html.includes('LUMEN v80'),'v81 no stale v80 footer');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v81 menu fallback intact');
  console.log('v81 checks done');}
@@ -2428,12 +2428,40 @@ console.log('v44 checks done');
  for(let i=0;i<60;i++){p3.stAge=0;LD.update(1/60);}
  ok(campHeat>p3.heat,'v82 tunnel heat behavior camp '+campHeat.toFixed(3)+' > fresh '+p3.heat.toFixed(3));
  LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
- ok((html.match(/LUMEN v82/g)||[]).length>=2,'v82 footer stamp x2');
- ok(!html.includes('LUMEN v81'),'v82 no stale v81 footer');
+ ok((html.match(/LUMEN v83/g)||[]).length>=2,'v82 footer stamp x2');
+ ok(!html.includes('LUMEN v82'),'v82 no stale footer (v83 chain)');
  ok(html.includes('labels[kind]||kind.toUpperCase()'),'v82 menu fallback intact');
  console.log('v82 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v82 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v82 warm grads='+C.grads+' <=1');console.log('v82 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+
+{// v83 lux bleed + gale heat lag + escape dullness
+ ok(html.includes('v83 lux bleed wired')&&html.includes('v83 gale heat lag wired')&&html.includes('v83 escape dullness wired'),'v83 wired markers');
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
+ p.li=.8;ok(LD.luxMul(p)===1,'v83 lux at .8 =1');
+ p.li=.9;ok(Math.abs(LD.luxMul(p)-1.075)<1e-9,'v83 lux half 1.075');
+ p.li=1;ok(Math.abs(LD.luxMul(p)-1.15)<1e-9,'v83 lux full 1.15');
+ p.li=.5;ok(LD.luxMul(p)===1,'v83 lux dim 1');
+ p.st=1;p.heat=.7;ok(LD.galeLag(p)===.2,'v83 gale lag hot .2');
+ p.heat=.6;ok(LD.galeLag(p)===0,'v83 gale lag edge 0');
+ p.st=0;p.heat=.9;ok(LD.galeLag(p)===0,'v83 ember no lag');
+ p.st=2;ok(LD.galeLag(p)===0,'v83 stone no lag');
+ p.pinCd=0;p.li=.5;ok(LD.dullMul(p)===1,'v83 dull none 1');
+ p.pinCd=1;ok(LD.dullMul(p)===.5,'v83 dull escape .5');
+ p.li=.1;ok(LD.dullMul(p)===.25,'v83 dull dim escape .25');
+ p.pinCd=0;ok(LD.dullMul(p)===1,'v83 dull expired 1');
+ // behavior: swap into gale hot carries extra scd vs cold
+ LD.startRun();const p2=LD.G.pl;p2.st=0;p2.scd=0;p2.heat=.9;p2.dead=false;p2.bl=false;p2.stunT=0;p2.atkT=0;LD.cycSt(p2,1);
+ const hotScd=p2.scd;
+ LD.startRun();const p3=LD.G.pl;p3.st=0;p3.scd=0;p3.heat=0;p3.dead=false;p3.bl=false;p3.stunT=0;p3.atkT=0;LD.cycSt(p3,1);
+ ok(Math.abs((hotScd-p3.scd)-.2)<1e-9,'v83 gale lag behavior hot '+hotScd.toFixed(3)+' cold '+p3.scd.toFixed(3));
+ LD.G.sta='menu';LD.mouse.x=215;LD.mouse.y=297;LD.drPM();LD.drawMenu();
+ ok((html.match(/LUMEN v83/g)||[]).length>=2,'v83 footer stamp x2');
+ ok(!html.includes('LUMEN v82'),'v83 no stale v82 footer');
+ ok(html.includes('labels[kind]||kind.toUpperCase()'),'v83 menu fallback intact');
+ console.log('v83 checks done');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v83 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v83 warm grads='+C.grads+' <=1');console.log('v83 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
