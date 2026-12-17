@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,stRnd,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_T,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,stVs,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clrHeld,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drAtm,keeperCardX,keeperCardPos,apKpr,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drBack,drFtr,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stpF,bnSlt,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,rstSt,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,echoFlipHit,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,vigAlpha,pullMul,hurtFlash,flashAlpha,whiffRec,strideRate,beaconUrgency,swapHeat,glowBudget,flickerHeat,swapMom,edgeHalo,tintAlpha,whiffHeat,heatSyphon,heatShimmer,echoEdge,shiftAnchor,tellAlpha,laneCommit,shardDamp,echoRim,blockFatigue,cornerPush,landMul,staticMul,bumpStatic,trailHit,cornerTax,trailFall,staticClear,stallWarn,stanceTunnel,tunnelCarry,trailDecay,staticHeat,stagHeat,echoTax,cueDamp,swapTax,heatFloor,stanceInertia,pointBlank,pivotMul,comboMul,punishMul,pursuitMul,cycleStanceFor,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borL,borrowChoice,startPlayground,startRush,updateRush,drawRush,rstBor,faceState,backdropMode,drIc,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,stRnd,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_T,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,stVs,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clrHeld,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drAtm,keeperCardX,keeperCardPos,apKpr,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drBack,drFtr,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stpF,bnSlt,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,rstSt,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,echoFlipHit,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,vigAlpha,pullMul,hurtFlash,flashAlpha,whiffRec,strideRate,beaconUrgency,swapHeat,glowBudget,flickerHeat,swapMom,edgeHalo,tintAlpha,whiffHeat,heatSyphon,heatShimmer,echoEdge,shiftAnchor,tellAlpha,laneCommit,shardDamp,echoRim,blockFatigue,cornerPush,landMul,staticMul,bumpStatic,trailHit,cornerTax,trailFall,staticClear,stallWarn,stanceTunnel,tunnelCarry,trailDecay,staticHeat,stagHeat,echoTax,cueDamp,swapTax,heatFloor,stanceInertia,pointBlank,pivotMul,comboMul,punishMul,pursuitMul,tipMul,backMul,blockTax,cycleStanceFor,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borL,borrowChoice,startPlayground,startRush,updateRush,drawRush,rstBor,faceState,backdropMode,drIc,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -1831,7 +1831,7 @@ console.log('v44 checks done');
  // behavior: clean hit syphons attacker heat, blocked hit does not
  p.x=400;p.y=380;f.x=455;f.y=380;p.fc=0;f.fc=Math.PI;p.ak='light';p.aSt=0;p.st=0;f.st=0;p.heat=.5;f.bl=false;f.dT=0;f.shieldT=0;f.dead=false;
  LD.resolveHit(p,f);ok(Math.abs(p.heat-.42)<1e-9,'v61 clean hit syphon heat .5->.42 got '+p.heat);
- p.heat=.5;f.bl=true;LD.resolveHit(p,f);ok(Math.abs(p.heat-.5)<1e-9,'v61 blocked hit no syphon got '+p.heat);
+ p.heat=.5;f.bl=true;f.blockT=9;LD.resolveHit(p,f);ok(Math.abs(p.heat-.53)<1e-9,'v61 blocked no syphon +v73 recoil .5->.53 got '+p.heat);
  console.log('v61 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v61 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v61 warm grads='+C.grads+' <=1');console.log('v61 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
@@ -2142,8 +2142,30 @@ console.log('v44 checks done');
  f2.vx=-200;ok(LD.pursuitMul(p2,f2)===1,'v72 pursuit approaching 1');
  f2.vx=0;f2.vy=300;ok(LD.pursuitMul(p2,f2)===1,'v72 pursuit sideways 1');
  console.log('v72 checks done');}
+{// v73 tipper + back turned + block recoil tax
+ ok(html.includes('v73 tipper wired'),'v73 tipper wired');
+ ok(html.includes('v73 back turned wired'),'v73 back wired');
+ ok(html.includes('v73 block recoil wired'),'v73 recoil wired');
+ ok(LD.tipMul(50,100)===1,'v73 tipper close 1');
+ ok(LD.tipMul(70,100)===1,'v73 tipper knee 1');
+ ok(Math.abs(LD.tipMul(85,100)-1.05)<1e-9,'v73 tipper half 1.05');
+ ok(Math.abs(LD.tipMul(100,100)-1.1)<1e-9,'v73 tipper tip 1.1');
+ ok(Math.abs(LD.tipMul(140,100)-1.1)<1e-9,'v73 tipper beyond capped 1.1');
+ LD.startRun();const p3=LD.G.pl,f3=LD.G.foe;LD.G.tm=600;
+ p3.x=400;p3.y=270;f3.x=500;f3.y=270;f3.fc=Math.PI;
+ ok(LD.backMul(p3,f3)===1,'v73 back facing attacker 1');
+ f3.fc=0;ok(Math.abs(LD.backMul(p3,f3)-1.1)<1e-9,'v73 back fully turned 1.1');
+ f3.fc=Math.PI/2;ok(LD.backMul(p3,f3)===1,'v73 back side-on 1');
+ ok(LD.blockTax(false)===.03,'v73 recoil light .03');
+ ok(LD.blockTax(true)===.06,'v73 recoil heavy .06');
+ // behavior: blocked light attack heats attacker
+ p3.x=400;p3.y=270;p3.fc=0;p3.ak='light';p3.heat=.5;p3.cb=0;p3.crossBonus=false;
+ f3.x=460;f3.y=270;f3.fc=Math.PI;f3.bl=true;f3.blockT=9;f3.stam=90;f3.dead=false;f3.dT=0;f3.shieldT=0;f3.atkT=0;
+ LD.resolveHit(p3,f3);
+ ok(Math.abs(p3.heat-.53)<1e-9,'v73 recoil behavior blocked heat .5->.53 got '+p3.heat);
+ console.log('v73 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
- ok(C.ops<=750,'v72 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v72 warm grads='+C.grads+' <=1');console.log('v72 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+ ok(C.ops<=750,'v73 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v73 warm grads='+C.grads+' <=1');console.log('v73 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
