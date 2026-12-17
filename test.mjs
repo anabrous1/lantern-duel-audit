@@ -1317,5 +1317,27 @@ console.log('v41 checks done');
  LD.G.fxTier=0;LD.G.particles.length=0;for(let i=0;i<200;i++)LD.G.particles.push({});
  ok(LD.adaptFx(12)===1&&LD.G.particles.length===140,'v41 tier1 trims particles to 140');
  LD.adaptFx(5);LD.G.particles.length=0;}
+{ // v42 footprints + fringe + shard cap + fx hysteresis
+ ok(html.includes('light footprints darkness navigation'),'v42 light footprints');
+ ok(html.includes('heavy chromatic fringe impact'),'v42 heavy fringe');
+ ok(html.includes('shard drain cap no stack'),'v42 shard drain cap');
+ ok(html.includes('fx tier hysteresis anti-flap'),'v42 fx hysteresis');
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.light=.2;p.footT=0;LD.G.particles.length=0;
+ LD.stepFighter(p,f,{x:1,y:0},1/60);
+ ok(LD.G.particles.some(q=>q.foot===1),'v42 dark moving fighter leaves footprint');
+ p.light=.9;p.footT=0;LD.G.particles.length=0;LD.stepFighter(p,f,{x:1,y:0},1/60);
+ ok(!LD.G.particles.some(q=>q.foot===1),'v42 bright fighter leaves no footprint');
+ // shard drain cap: double zone drains like single
+ const drain=(zones)=>{LD.startRun();const q=LD.G.player;q.x=480;q.y=340;q.light=.8;q.dashT=0;LD.G.foe.x=850;LD.G.foe.y=340;
+  LD.G.arena=Array.from({length:zones},()=>({x:480,y:340,lit:false,cd:99,kindle:0,owner:null,shard:6,crack:0}));
+  for(let i=0;i<60;i++)LD.update(1/60);return .8-q.light;};
+ const d1=drain(1),d2=drain(2);
+ ok(d1>.01&&Math.abs(d2-d1)<.006,'v42 shard drain capped d1='+d1.toFixed(3)+' d2='+d2.toFixed(3));
+ LD.G.fxTier=0;ok(LD.adaptFx(12)===1,'v42 fx tier up at 12ms');
+ ok(LD.adaptFx(6.5)===1,'v42 fx tier holds at 6.5ms hysteresis');
+ ok(LD.adaptFx(5)===0,'v42 fx tier down at 5ms');LD.G.particles.length=0;}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v42 fight warm ops='+C.ops+' <=750');console.log('v42 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v42 checks done');
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
