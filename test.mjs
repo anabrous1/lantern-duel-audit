@@ -1303,5 +1303,19 @@ console.log('v40 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v41 fight warm ops='+C.ops+' <=750');console.log('v41 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v41 checks done');
+{ // v41b crack/shard/ember/tier1 behaviour
+ LD.startRun();const p=LD.G.player,f=LD.G.foe,al=LD.G.arena[0];
+ p.x=al.x-50;p.y=al.y;p.face=0;f.x=850;f.y=al.y;p.atkKind='light';p.atkStance=p.stance;LD.resolveHit(p,f);
+ ok(al.lit&&al.crack===1,'v41 light hit cracks arena lantern, still lit');
+ LD.G.time+=1;p.atkKind='light';LD.resolveHit(p,f);
+ ok(!al.lit&&al.shard>0,'v41 second hit shatters, shard zone armed shard='+al.shard);
+ p.x=al.x;p.y=al.y;p.dashT=0;p.light=.8;const l0=p.light;
+ for(let i=0;i<60;i++)LD.update(1/60);
+ ok(p.light<l0-.01,'v41 shard zone drains light '+l0.toFixed(3)+'->'+p.light.toFixed(3));
+ p.dashT=.15;p.ult=0;LD.update(1/60);
+ ok(al.shard===0&&p.ult>=8,'v41 ember dash clears shards +ult ult='+p.ult);
+ LD.G.fxTier=0;LD.G.particles.length=0;for(let i=0;i<200;i++)LD.G.particles.push({});
+ ok(LD.adaptFx(12)===1&&LD.G.particles.length===140,'v41 tier1 trims particles to 140');
+ LD.adaptFx(5);LD.G.particles.length=0;}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
