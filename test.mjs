@@ -1172,7 +1172,7 @@ console.log('v32 checks done');
 console.log('v33 checks done');
 
 { // v34 visual P0 closures
- ok(html.includes('n=heavy?18:11')&&html.includes('ctx.globalAlpha=.5;ctx.fill()'),'v34 particle occlusion cut');
+ ok(html.includes('n=heavy?18:11')&&html.includes('visual priority telegraph>particles'),'v34 particle occlusion cut');
  ok(html.includes('(f.keeperIdx+(f.isPlayer?0:3))%8'),'v34 foe robe never twin of player');
  ok(html.includes('ctx.globalAlpha=.45+.55*G.foe.light'),'v34 foe alpha follows LIGHT');
  ok(!html.includes('if(i===G.theatreIdx)return;const x=90'),'v34 theatre shows 8/8 keepers');
@@ -1233,6 +1233,19 @@ console.log('v34 checks done');
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=700,'v35 fight warm ops='+C.ops+' <=700');console.log('v35 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v35 checks done');
+
+{ // v36 anti-snowball + stance recovery + visual priority
+ LD.startRun();const p=LD.G.player,f=LD.G.foe;p.stance=0;p.stanceCd=0;LD.cycleStance(1);
+ ok(p.stance===1&&Math.abs(p.stanceCd-.22)<.001&&p.stanceTrailT>0,'v36 GALE recovery .22 + trail');
+ p.stanceCd=0;LD.cycleStance(1);ok(p.stance===2&&Math.abs(p.stanceCd-.5)<.001,'v36 STONE recovery .5 distinct');
+ ok(html.includes('LAST EMBER')&&html.includes('dim*=.55'),'v36 comeback dimming halved');
+ ok(html.includes('lantern-cast dynamic shadow')&&html.includes('wounded irregular flicker'),'v36 dynamic shadow + wounded flicker');
+ ok(html.includes('visual priority telegraph>particles'),'v36 telegraph visual priority');
+ LD.startRun();const a=LD.G.player,b=LD.G.foe;a.x=400;b.x=455;a.y=b.y=320;a.face=0;a.light=.95;b.light=.2;b.hp=90;b.block=false;b.dashT=0;b.shieldT=0;a.atkKind='light';a.atkStance=a.stance;LD.resolveHit(a,b);
+ ok(b.light>.10,'v36 comeback defender light protected light='+b.light.toFixed(3));}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=710,'v36 fight warm ops='+C.ops+' <=710');console.log('v36 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+console.log('v36 checks done');
 
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
