@@ -2043,6 +2043,7 @@ console.log('v44 checks done');
  ok(html.includes('v69 stagnation wired'),'v69 stagnation wired');
  ok(html.includes('v69 echo tax wired'),'v69 echo tax wired');
  ok(html.includes('v69 dark cue wired'),'v69 dark cue wired');
+ ok(!html.includes(' lnts ')&&!html.includes(' lnts='),'v69 no rename leak in strings');
  LD.startRun();const p=LD.G.pl,f=LD.G.foe;LD.G.tm=100;
  p.lastAtkT=null;ok(LD.stagHeat(p)===0,'v69 stag fresh 0');
  p.lastAtkT=96;ok(LD.stagHeat(p)===0,'v69 stag grace 0');
