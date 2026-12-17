@@ -27,7 +27,7 @@ const sandbox = { console, performance, setTimeout, clearTimeout, requestAnimati
   window: {} };
 sandbox.window = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,echoFlipHit,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
+const HOOK=';window.__LD={G,STANCES,FOES,UPGRADES,startRun,startRound,pickUpgrade,offerUpgrades,tryAttack,tryDash,cycleStance,update,resolveHit,fighter,burst,lightBurst,finalizeEnd,PADAM_THRESHOLD,MAX_PARTICLES,mouse,startPractice,retryRound,famCount,morphActive,caption,setState,DIFFICULTIES,KEEPERS,startVersus,setDifficulty,setKeeper,setKeeper2,rerollUpgrades,boonSummary,menuZone,hudBoostFor,clearHeldButtons,keys,diff,startTournament,bracketAdvance,tourneyOpponent,resolveTournament,offerVsBoons,pickVsBoon,touchAction,offStageDuel,startSpectate,musicMode,BOON_ROLES,drawAtmosphere,keeperCardX,keeperCardPos,applyKeeper,blessingsOf,useUltimate,DANCE_COUNT,poseFor,cycleStanceFor,bodyFor,KEEPER_BODY,FOE_BODY,REMAP,pollPad,draw,drawBackdrop,drawFighter,drawDarkness,drawHUD,drawPortrait,store,savePrefs,loadPrefs,stanceAdv,comboRankFor,STANCE_BEATS,touchMap,syncTouchButtons,prevIn,bufIn,useSignature,queueSig,queueNova,SIG_NAMES,stepFighter,bannerSlot,floaterLane,coachStage,mouseWorld,worldToScreen,camTarget,resetStats,haptic,ATTACK,aiControl,bloomMul,shadowMul,shardAlpha,beaconMul,beaconRegen,beaconPulse,fringeMul,stanceAccel,stanceDamp,clashRim,beaconMark,clashD,shardUlt,dawnThread,footAlpha,threadLead,crushMul,campMul,crushHit,echoRegen,echoAlpha,shiftMul,heatMul,echoReveal,echoIn,echoRegen,echoFlipHit,ventMul,braceCut,echoDecay,heatBurst,flickerArm,echoRing,vigAlpha,pullMul,rimAlpha,shardDrift,shardStrip,compactAfter,darknessAlpha,arenaForRound,STAGE_NAMES,stripText,STRIP_Y,OATHS,TRIALS,startOath,pickOath,trialDone,floater,floaterPrio,drawOath,SYNERGIES,synergyList,checkSynergies,borrowLight,borrowChoice,startPlayground,startRush,updateRush,drawRush,resetBorrow,faceState,backdropMode,drawIcon,PORTRAIT_MENU,portraitMenuZone,drawPortraitMenu,textQueueState,adaptFx,drawMenu,drawBracket,drawTheatre,drawCover,drawEnd,clearFx};';
 vm.runInContext(js+HOOK, sandbox); /* v18: hook injected by tests only, absent from publish build */
 const LD = sandbox.__LD;
 ok(!!LD, 'test hooks exposed');
@@ -35,11 +35,11 @@ ok(LD.FOES.length === 5, '5-foe ladder');
 ok(LD.STANCES.length === 3, '3 stances');
 LD.startRun();
 ok(LD.G.state === 'fight', 'startRun -> fight');
-ok(LD.G.player.hp === 100 && LD.G.foe.hp === 70, 'round1 hp');
+ok(LD.G.pl.hp === 100 && LD.G.foe.hp === 70, 'round1 hp');
 // simulate 10s of combat with player attacking when close
 let hits = 0; const foeHp0 = LD.G.foe.hp;
 for (let i = 0; i < 600; i++) {
-  const p = LD.G.player, f = LD.G.foe;
+  const p = LD.G.pl, f = LD.G.foe;
   p.x = f.x - 55; p.y = f.y; LD.mouse.x = f.x + 100; LD.mouse.y = f.y; p.cdT = 0; p.stam = 100;
   if (LD.tryAttack(p, f, i % 3 === 0 ? 'heavy' : 'light')) hits++;
   LD.update(1/60);
@@ -50,7 +50,7 @@ ok(LD.G.foe.hp < foeHp0 || LD.G.state !== 'fight', 'damage dealt, foe hp ' + LD.
 ok(LD.G.foe.light < 1, 'MECHANIC: foe lantern dimmed to ' + LD.G.foe.light.toFixed(2));
 // dash + stance
 LD.startRun();
-const p = LD.G.player;
+const p = LD.G.pl;
 ok(LD.tryDash(p, 1, 0) === true, 'dash works');
 LD.cycleStance(1); ok(p.stance === 1, 'stance cycles to GALE');
 p.stanceCd=0;LD.cycleStance(1); ok(p.stance === 2, 'stance cycles to STONE (after symmetric cooldown)');
@@ -59,7 +59,7 @@ LD.startRun();
 let guard = 0;
 while (!['victory','defeat'].includes(LD.G.state) && guard++ < 200000) {
   if (LD.G.state === 'upgrade') { LD.pickUpgrade(0); continue; } // v31 best-of-3: draft after every bout
-  const pl = LD.G.player, fo = LD.G.foe;
+  const pl = LD.G.pl, fo = LD.G.foe;
   pl.hp = pl.maxHp; pl.x = fo.x - 55; pl.y = fo.y; pl.face = 0; pl.cdT = 0; pl.stam = 100;
   LD.tryAttack(pl, fo, 'heavy');
   LD.update(1/60);
@@ -67,7 +67,7 @@ while (!['victory','defeat'].includes(LD.G.state) && guard++ < 200000) {
 ok(LD.G.state === 'victory', 'full ladder completable -> victory (state=' + LD.G.state + ', wins=' + LD.G.wins + ', score=' + LD.G.score + ')');
 ok(LD.G.score > 0, 'score accumulates: ' + LD.G.score);
 // timer expiry path
-LD.startRun(); LD.G.timer = 0.01; LD.G.player.hp = 90; LD.G.foe.hp = 10; LD.update(0.02);
+LD.startRun(); LD.G.timer = 0.01; LD.G.pl.hp = 90; LD.G.foe.hp = 10; LD.update(0.02);
 ok(['upgrade','victory'].includes(LD.G.state), 'timer expiry resolves round -> ' + LD.G.state);
 // --- GLM fun pass: hitstop, light burst, padam threshold, particle cap ---
 ok(html.includes('LANTERN FALTERS') && html.includes('drawPadamVignette'), 'padam vignette + falter event present');
@@ -79,7 +79,7 @@ LD.lightBurst(480, 380, '255,170,70', true);
 ok(LD.G.particles.length <= LD.MAX_PARTICLES, 'light burst respects cap: ' + LD.G.particles.length);
 // heavy clean hit: longer hitstop + crossing padam threshold fires event
 LD.startRun();
-{ const p = LD.G.player, f = LD.G.foe;
+{ const p = LD.G.pl, f = LD.G.foe;
   p.x = f.x - 55; p.y = f.y; LD.mouse.x = f.x + 100; LD.mouse.y = f.y; p.face = 0; f.light = 0.55; f.block = false;
   f.cdT = 10; // dummy: foe cannot counter-hit during the measurement
   LD.tryAttack(p, f, 'heavy');
@@ -106,7 +106,7 @@ for (const kind of ['light', 'heavy']) {
 // live-fire simulation: 20s of heavy attacks per stance vs a passive dummy
 for (let si = 0; si < 3; si++) {
   LD.startRun();
-  const p = LD.G.player, f = LD.G.foe;
+  const p = LD.G.pl, f = LD.G.foe;
   p.stance = si; f.hp = f.maxHp = 100000; f.block = false; f.speed = 0;
   let dealt = 0;
   for (let i = 0; i < 1200; i++) {
@@ -124,18 +124,18 @@ for (let si = 0; si < 3; si++) {
 
 // --- v2: parry, second wind, gale blink, tutorial, dimmer steal, NG+ ---
 ok(html.includes('FLASH PARRY')&&html.includes('SECOND WIND')&&html.includes('New Game+'),'v2 features present');
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.face=Math.PI;const hp0=p.hp;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.face=Math.PI;const hp0=p.hp;
   LD.tryAttack(f,p,'heavy');for(let i=0;i<6;i++)LD.update(1/60);p.block=true;p.blockT=0;LD.mouse.mdown=true;for(let i=0;i<20;i++)LD.update(1/60);
   ok(p.hp===hp0,'flash parry negates damage hp='+p.hp);ok(f.stunT>0,'parry stun applied');LD.mouse.mdown=false;}
-LD.startRun();{const p=LD.G.player;p.light=.13;p.secondWind=false;p.lastHurt=LD.G.time;LD.update(1/60);
+LD.startRun();{const p=LD.G.pl;p.light=.13;p.secondWind=false;p.lastHurt=LD.G.time;LD.update(1/60);
   ok(p.secondWind&&p.light>=.3,'second wind relights to '+p.light.toFixed(2));}
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.stance=1;p.x=f.x-55;p.y=f.y;f.face=Math.PI;const hp0=p.hp;LD.mouse.x=p.x+200;LD.mouse.y=p.y;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.stance=1;p.x=f.x-55;p.y=f.y;f.face=Math.PI;const hp0=p.hp;LD.mouse.x=p.x+200;LD.mouse.y=p.y;
   LD.tryAttack(f,p,'heavy');for(let i=0;i<6;i++)LD.update(1/60);LD.tryDash(p,1,0);for(let i=0;i<30;i++)LD.update(1/60);
   ok(p.hp===hp0,'gale blink i-frames hp='+p.hp);}
 LD.startRun();ok(LD.G.tutLight===false,'tutorial starts unlanded');
-{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;f.block=false;LD.tryAttack(p,f,'light');for(let i=0;i<40;i++)LD.update(1/60);
+{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;f.block=false;LD.tryAttack(p,f,'light');for(let i=0;i<40;i++)LD.update(1/60);
   ok(LD.G.tutLight===true,'tutorial light landed');}
-LD.startRun();LD.G.round=3;LD.startRound();{const p=LD.G.player,f=LD.G.foe;f.light=.5;p.x=f.x-55;p.y=f.y;f.face=Math.PI;p.block=false;const fl=f.light;
+LD.startRun();LD.G.round=3;LD.startRound();{const p=LD.G.pl,f=LD.G.foe;f.light=.5;p.x=f.x-55;p.y=f.y;f.face=Math.PI;p.block=false;const fl=f.light;
   LD.tryAttack(f,p,'light');for(let i=0;i<40;i++)LD.update(1/60);
   ok(f.light>fl,'dimmer steals light '+fl.toFixed(2)+'->'+f.light.toFixed(2));}
 LD.G.ngPlus=1;LD.startRun(true);ok(LD.G.foe.maxHp>70&&LD.G.foe.name.includes('+1'),'NG+ foe scaled '+LD.G.foe.name+' hp '+LD.G.foe.maxHp);
@@ -143,17 +143,17 @@ LD.G.ngPlus=1;LD.startRun(true);ok(LD.G.foe.maxHp>70&&LD.G.foe.name.includes('+1
 // --- v4: arena lanterns, morph afterimage, practice, habits, retry easing ---
 ok(html.includes('ARENA LANTERN SHATTERED')&&html.includes('STANCE MORPH')&&html.includes('PRACTICE'),'v4 features present');
 LD.startRun();ok(LD.G.arena.length===3&&LD.G.arena.every(a=>a.lit),'v27 arena 3 territory lanterns lit');
-{const p=LD.G.player;p.light=.5;p.x=LD.G.arena[0].x;p.y=LD.G.arena[0].y;const l0=p.light;for(let i=0;i<60;i++)LD.update(1/60);
+{const p=LD.G.pl;p.light=.5;p.x=LD.G.arena[0].x;p.y=LD.G.arena[0].y;const l0=p.light;for(let i=0;i<60;i++)LD.update(1/60);
  ok(p.light>l0,'arena refill zone relights '+l0.toFixed(2)+'->'+p.light.toFixed(2));}
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=LD.G.arena[0].x-50;p.y=LD.G.arena[0].y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.x=800;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=LD.G.arena[0].x-50;p.y=LD.G.arena[0].y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.x=800;
  LD.tryAttack(p,f,'heavy');for(let i=0;i<40;i++)LD.update(1/60);
  ok(LD.G.arena[0].lit===false,'arena lantern shattered -> dark zone');}
-LD.startRun();LD.G.blessings={feet:1,lung:1};{const p=LD.G.player;p.stance=1;ok(LD.morphActive(),'morph active with 2 gale blessings');
+LD.startRun();LD.G.blessings={feet:1,lung:1};{const p=LD.G.pl;p.stance=1;ok(LD.morphActive(),'morph active with 2 gale blessings');
  LD.tryDash(p,1,0);ok(LD.G.afterimages.length===1,'morph dash leaves afterimage');
  const f=LD.G.foe;f.x=LD.G.afterimages[0].x+30;f.y=LD.G.afterimages[0].y;const hp0=f.hp;
  for(let i=0;i<60;i++)LD.update(1/60);ok(f.hp<hp0,'afterimage bursts on foe hp '+hp0+'->'+f.hp);}
 LD.startPractice();ok(LD.G.practice&&LD.G.state==='fight','practice mode starts');
-{const f=LD.G.foe;f.hp=1;LD.G.player.x=f.x-55;LD.G.player.y=f.y;LD.G.player.face=0;LD.mouse.x=f.x+100;LD.mouse.y=f.y;f.block=false;LD.tryAttack(LD.G.player,f,'heavy');
+{const f=LD.G.foe;f.hp=1;LD.G.pl.x=f.x-55;LD.G.pl.y=f.y;LD.G.pl.face=0;LD.mouse.x=f.x+100;LD.mouse.y=f.y;f.block=false;LD.tryAttack(LD.G.pl,f,'heavy');
  for(let i=0;i<60;i++)LD.update(1/60);ok(LD.G.state==='fight'&&f.hp===f.maxHp,'practice dummy relights, no defeat');}
 LD.G.practice=false;LD.startRun();LD.G.losses={0:2};LD.startRound();
 ok(LD.G.foe.skill<0.38,'adaptive easing after 2 losses skill='+LD.G.foe.skill.toFixed(2));
@@ -164,43 +164,43 @@ ok(LD.FOES.every(f=>f.habit&&f.sigName&&f.hue),'intro card data: habit+signature
 ok(LD.UPGRADES.every(u=>u.trade&&u.desc),'blessing tradeoff verified on every card');
 ok(html.includes("text('cost: '+u.trade"),'blessing tradeoff rendered on card');
 // blackout crossing: foe light .25 -> heavy clean hit -> <.10 triggers once
-LD.startRun();const bo0=LD.G.blackouts;{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.light=.25;f.borrowUsed=true;f.hp=20; /* v29 isolate blackout from pinjam cahaya */f.maxHp=70;LD.G.surgeUsed=true;LD.G.eclipseUsed=true; /* v23 isolate blackout from surge rescue */
+LD.startRun();const bo0=LD.G.blackouts;{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.light=.25;f.borrowUsed=true;f.hp=20; /* v29 isolate blackout from pinjam cahaya */f.maxHp=70;LD.G.surgeUsed=true;LD.G.eclipseUsed=true; /* v23 isolate blackout from surge rescue */
   LD.tryAttack(p,f,'heavy');let maxHs=0;for(let i=0;i<50;i++){LD.update(1/60);maxHs=Math.max(maxHs,LD.G.hitstop);}
   ok(f.light<.10,'blackout: foe light driven under 10%: '+f.light.toFixed(2));
   ok(LD.G.blackouts===bo0+1&&LD.G.blackoutUsed,'blackout triggered exactly once');
   ok(maxHs>=.29,'blackout hitstop 0.3s: '+maxHs.toFixed(3));
   ok(LD.G.floaters.some(fl=>fl.text.includes('BLACKOUT'))||LD.G.blackoutT>0,'blackout floater/overlay state fired');}
 // early crossing (foe HP high) warns only, no routine blackout
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.light=.25;f.hp=f.maxHp;const bo1=LD.G.blackouts;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.light=.25;f.hp=f.maxHp;const bo1=LD.G.blackouts;
   LD.tryAttack(p,f,'heavy');for(let i=0;i<50;i++)LD.update(1/60);
   ok(f.light<.10&&LD.G.blackouts===bo1,'early <10% crossing = warning only, blackout stays rare');}
 // finisher KO: foe light <.10 + lethal hit -> pendingEnd beat -> finalize to upgrade
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.light=.08;f.hp=5;const sc0=LD.G.score;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.light=.08;f.hp=5;const sc0=LD.G.score;
   LD.tryAttack(p,f,'heavy');for(let i=0;i<40&&!LD.G.pendingEnd;i++)LD.update(1/60);
   ok(!!LD.G.pendingEnd,'finisher KO held in blackout beat (pendingEnd)');
   ok(LD.G.score>=sc0+250,'finisher bonus +250 score');
   for(let i=0;i<200&&LD.G.state==='fight';i++)LD.update(1/60);
   ok(LD.G.state==='upgrade','finisher beat resolves to upgrade, state='+LD.G.state);}
 // non-blackout KO unchanged: foe light high -> immediate upgrade, no pending
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.light=.9;f.hp=5;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.light=.9;f.hp=5;
   LD.tryAttack(p,f,'heavy');for(let i=0;i<60;i++)LD.update(1/60);
   ok(!LD.G.pendingEnd&&LD.G.state==='upgrade','normal KO immediate, no blackout delay');}
 // guard chip stamina -> guard break 1s vulnerable (anti-turtle, foe side)
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;f.face=Math.PI;LD.mouse.x=p.x+200;LD.mouse.y=p.y;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;f.face=Math.PI;LD.mouse.x=p.x+200;LD.mouse.y=p.y;
   f.block=true;f.blockT=5;f.stam=10;const gb0=LD.G.guardBreaks;
   LD.tryAttack(p,f,'heavy');for(let i=0;i<40;i++)LD.update(1/60);
   ok(LD.G.guardBreaks>gb0&&f.stunT>0.3,'guard chip empties stamina -> GUARD BREAK stun='+f.stunT.toFixed(2));}
 // holding guard bleeds stamina -> break (player side)
-LD.startRun();{const p=LD.G.player;p.block=true;p.stam=3;p.stunT=0;const gb0=LD.G.guardBreaks;
+LD.startRun();{const p=LD.G.pl;p.block=true;p.stam=3;p.stunT=0;const gb0=LD.G.guardBreaks;
   LD.mouse.mdown=true;for(let i=0;i<240&&LD.G.guardBreaks===gb0;i++){LD.update(1/60);}LD.mouse.mdown=false;
   ok(LD.G.guardBreaks>gb0,'holding guard drains stamina to break');}
 // perfect parry costs no stamina
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;f.face=Math.PI;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;f.face=Math.PI;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;
   p.stam=50;
   LD.tryAttack(f,p,'heavy');for(let i=0;i<6;i++)LD.update(1/60);p.block=true;p.blockT=0;LD.mouse.mdown=true;for(let i=0;i<18;i++)LD.update(1/60);LD.mouse.mdown=false;p.block=false;for(let i=0;i<22;i++)LD.update(1/60);
   ok(p.stam>=50,'perfect parry free (stam '+p.stam.toFixed(0)+'>=50)');LD.mouse.mdown=false;}
 // perf: 60s sim update budget + particle cap under blackout spam
-LD.startRun();{const t0=performance.now();for(let i=0;i<3600;i++){const p=LD.G.player,f=LD.G.foe;
+LD.startRun();{const t0=performance.now();for(let i=0;i<3600;i++){const p=LD.G.pl,f=LD.G.foe;
   p.hp=p.maxHp;f.hp=f.maxHp;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;LD.mouse.x=p.x+200;LD.mouse.y=p.y;
   LD.tryAttack(p,f,i%2?'heavy':'light');LD.update(1/60);if(LD.G.state!=='fight')LD.startRun();}
   const ms=performance.now()-t0;console.log('perf 3600 updates ms',ms.toFixed(0),'particles',LD.G.particles.length);
@@ -215,12 +215,12 @@ ok(html.includes('STAMINA')&&html.includes('LIGHT '),'v6 HUD labels');
 ok(html.includes('thumb deck')&&html.includes('touchstart'),'v6 mobile touch (v23 deck supersedes rotate)');
 ok(html.includes('fixed 60Hz sim')&&html.includes('devicePixelRatio'),'v6 frame pacing + DPR');
 ok(html.includes('CHOOSE YOUR KEEPER')&&html.includes('Tip:'),'v7 menu keeper select + grade tip');
-LD.startRun();{const p=LD.G.player;p.hp=12;p.light=.08;p.stam=3;p.secondWind=true;LD.retryRound();
+LD.startRun();{const p=LD.G.pl;p.hp=12;p.light=.08;p.stam=3;p.secondWind=true;LD.retryRound();
  ok(p.hp===p.maxHp&&p.light===1&&p.stam===100&&!p.secondWind,'v6 retry full reset hp/light/stam');}
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=f.x-105;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;const hp0=f.hp;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-105;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;const hp0=f.hp;
  LD.tryAttack(p,f,'light');for(let i=0;i<40;i++)LD.update(1/60);
  ok(f.hp<hp0,'v6 generous range hits at 105px hp '+hp0+'->'+f.hp);}
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=200;p.y=320;p.face=Math.PI;LD.mouse.x=100;LD.mouse.y=320;const w0=LD.G.whiffs;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=200;p.y=320;p.face=Math.PI;LD.mouse.x=100;LD.mouse.y=320;const w0=LD.G.whiffs;
  LD.tryAttack(p,f,'light');for(let i=0;i<40;i++)LD.update(1/60);
  ok(LD.G.whiffs>w0&&LD.G.floaters.some(fl=>fl.text.includes('WHIFF')),'v6 whiff counted + explained');}
 ok(LD.FOES[0].aggro>=.55,'v6 Pip active aggro='+LD.FOES[0].aggro);
@@ -234,7 +234,7 @@ ok(LD.menuZone({x:196,y:326}).kind==='keeperPrev'&&LD.menuZone({x:764,y:326}).ki
 LD.setDifficulty(1);LD.setKeeper(0);LD.mouse.down=true;LD.startRun();
 ok(LD.mouse.down===false,'v7 defect1: held menu click consumed on start');
 for(let i=0;i<30;i++)LD.update(1/60);
-ok(LD.G.player.atkT===0&&LD.G.whiffs>=0,'v7 defect1: no phantom attack after menu click');
+ok(LD.G.pl.atkT===0&&LD.G.whiffs>=0,'v7 defect1: no phantom attack after menu click');
 // defect 2: defeat click == Enter retry
 ok(html.includes("else if(G.state==='defeat')retryRound()"),'v7 defect2: defeat click retries like Enter');
 // defect 3: HUD boost when canvas shrinks
@@ -244,9 +244,9 @@ LD.setDifficulty(2);LD.startRun();ok(LD.G.foe.maxHp===85&&LD.G.foe.skill>0.38,'v
 LD.setDifficulty(0);LD.startRun();ok(LD.G.foe.maxHp===57,'v7 EMBER foe hp down: '+LD.G.foe.maxHp);
 LD.setDifficulty(1);
 // keeper passives
-LD.setKeeper(2);LD.startRun();ok(LD.G.player.maxHp===108&&LD.G.player.stance===2,'v7 Stone Warden +15hp STONE stance');
-LD.setKeeper(1);LD.startRun();ok(LD.G.player.stance===1&&LD.G.player.speedMul>1,'v7 Gale Courier speed passive');
-LD.setKeeper(0);LD.startRun();ok(LD.G.player.lightMul>1.1,'v7 Ember Keeper wider lantern');
+LD.setKeeper(2);LD.startRun();ok(LD.G.pl.maxHp===108&&LD.G.pl.stance===2,'v7 Stone Warden +15hp STONE stance');
+LD.setKeeper(1);LD.startRun();ok(LD.G.pl.stance===1&&LD.G.pl.speedMul>1,'v7 Gale Courier speed passive');
+LD.setKeeper(0);LD.startRun();ok(LD.G.pl.lightMul>1.1,'v7 Ember Keeper wider lantern');
 // boon stacking explicit + reroll + apex
 LD.G.blessings={solar:2,blink:1};ok(LD.boonSummary().includes('Solar Wick x2'),'v7 stack summary: '+LD.boonSummary());
 LD.startRun();LD.offerUpgrades();LD.G.rerolls=1;
@@ -254,20 +254,20 @@ ok(LD.rerollUpgrades()===true&&LD.G.upgradeChoices.length===3&&LD.G.rerolls===0,
 ok(LD.rerollUpgrades()===false,'v7 reroll exhausted stays exhausted');
 LD.startRun();LD.G.blessings={heart:1,regen:1};LD.offerUpgrades();
 LD.G.upgradeChoices=[LD.UPGRADES.find(u=>u.id==='iron'),LD.UPGRADES[0],LD.UPGRADES[1]];
-{const d0=LD.G.player.dmgMul;LD.pickUpgrade(0);
- ok(LD.G.player.dmgMul>d0&&LD.G.state==='fight'&&LD.G.round===1,'v7 APEX stone x3 boosts damage, next duel starts');}
+{const d0=LD.G.pl.dmgMul;LD.pickUpgrade(0);
+ ok(LD.G.pl.dmgMul>d0&&LD.G.state==='fight'&&LD.G.round===1,'v7 APEX stone x3 boosts damage, next duel starts');}
 // versus local best-of-3, P2 controls
 LD.setKeeper2(1);LD.startVersus();ok(LD.G.versus&&LD.G.foe.name.includes('Gale Courier')&&LD.G.foe.hp===LD.G.foe.maxHp,'v8 versus starts, P2 keeper full hp '+LD.G.foe.name);
-{const p=LD.G.player,f=LD.G.foe;f.x=p.x+55;f.y=p.y;p.block=false;const hp0=p.hp,l0=p.light;
+{const p=LD.G.pl,f=LD.G.foe;f.x=p.x+55;f.y=p.y;p.block=false;const hp0=p.hp,l0=p.light;
  LD.keys.Comma=true;for(let i=0;i<40;i++)LD.update(1/60);LD.keys.Comma=false;
  ok(p.hp<hp0&&p.light<l0,'v7 P2 comma light-cut hits+dim P1 hp '+hp0+'->'+p.hp.toFixed(0)+' light '+l0.toFixed(2)+'->'+p.light.toFixed(2));}
-LD.startVersus();{const p=LD.G.player,f=LD.G.foe;p.hp=1;p.light=.9;f.x=p.x+55;f.y=p.y;f.face=Math.PI;p.block=false;
+LD.startVersus();{const p=LD.G.pl,f=LD.G.foe;p.hp=1;p.light=.9;f.x=p.x+55;f.y=p.y;f.face=Math.PI;p.block=false;
  LD.tryAttack(f,p,'heavy');for(let i=0;i<80&&LD.G.state==='fight';i++)LD.update(1/60);
  ok(LD.G.vsWins[1]===1&&LD.G.state==='vsdraft'&&LD.G.vsDraft.turn===0,'v8 versus P2 takes round -> boon draft P1 first '+LD.G.vsWins);
  LD.pickVsBoon(0);ok(LD.G.vsDraft.turn===1,'v8 draft passes to P2');
  LD.pickVsBoon(0);ok(LD.G.state==='fight'&&LD.G.vsRound===2,'v8 draft done, round 2 starts');
  ok(Object.keys(LD.G.vsBlessings[0]).length===1&&Object.keys(LD.G.vsBlessings[1]).length===1,'v8 both sides hold a drafted boon');}
-LD.G.vsWins=[1,1];{const p=LD.G.player,f=LD.G.foe;f.hp=1;f.light=.9;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;
+LD.G.vsWins=[1,1];{const p=LD.G.pl,f=LD.G.foe;f.hp=1;f.light=.9;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;
  LD.tryAttack(p,f,'heavy');for(let i=0;i<80&&LD.G.state==='fight';i++)LD.update(1/60);
  ok(LD.G.state==='victory'&&LD.G.vsWins[0]===2,'v7 versus best-of-3 decided '+LD.G.vsWins);}
 LD.G.versus=false;LD.setDifficulty(1);LD.setKeeper(0);LD.startRun();
@@ -275,16 +275,16 @@ LD.G.versus=false;LD.setDifficulty(1);LD.setKeeper(0);LD.startRun();
 // --- v8: 6 keepers, tournament, theatre, versus morph both sides, touch ---
 ok(new Set(LD.KEEPERS.map(k=>k.name)).size===8&&LD.DANCE_COUNT===24&&new Set(LD.KEEPERS.flatMap(k=>k.dances)).size===24,'v9 8 distinct keepers + 24 victory dances');
 for(let i=0;i<6;i++){LD.setKeeper(i);LD.startRun();
-  ok(LD.G.player.keeperIdx===i&&LD.G.player.hue===LD.KEEPERS[i].hue,'v8 keeper playable: '+LD.KEEPERS[i].name);}
-LD.setKeeper(3);LD.startRun();ok(LD.G.player.regenMul>1.3&&LD.G.player.maxHp===95,'v8 Wisp Trickster regen trade');
-LD.setKeeper(4);LD.startRun();ok(LD.G.player.dmgMul>1.04&&LD.G.player.dmgMul<1.06,'v8 Solar Duelist damage passive v37 normalized');
-LD.setKeeper(5);LD.startRun();ok(LD.G.player.stamMul>1.1,'v8 Void Monk stamina passive');
+  ok(LD.G.pl.keeperIdx===i&&LD.G.pl.hue===LD.KEEPERS[i].hue,'v8 keeper playable: '+LD.KEEPERS[i].name);}
+LD.setKeeper(3);LD.startRun();ok(LD.G.pl.regenMul>1.3&&LD.G.pl.maxHp===95,'v8 Wisp Trickster regen trade');
+LD.setKeeper(4);LD.startRun();ok(LD.G.pl.dmgMul>1.04&&LD.G.pl.dmgMul<1.06,'v8 Solar Duelist damage passive v37 normalized');
+LD.setKeeper(5);LD.startRun();ok(LD.G.pl.stamMul>1.1,'v8 Void Monk stamina passive');
 LD.setKeeper(0);
 // versus P2 morph: give P2 two gale boons, dash leaves afterimage that bursts P1
 LD.setKeeper2(1);LD.startVersus();
 LD.G.vsBlessings[1]={feet:1,blink:1};LD.G.foe.stance=1;
-ok(LD.morphActive(LD.G.foe)===true&&LD.morphActive(LD.G.player)===false,'v8 morph active for P2 only');
-{const p=LD.G.player,f=LD.G.foe;f.x=p.x+40;f.y=p.y;const hp0=p.hp;
+ok(LD.morphActive(LD.G.foe)===true&&LD.morphActive(LD.G.pl)===false,'v8 morph active for P2 only');
+{const p=LD.G.pl,f=LD.G.foe;f.x=p.x+40;f.y=p.y;const hp0=p.hp;
  ok(LD.tryDash(f,1,0)===true&&LD.G.afterimages.length===1&&LD.G.afterimages[0].owner===f,'v8 P2 morph dash spawns owned afterimage');
  for(let i=0;i<60;i++)LD.update(1/60);
  ok(p.hp<hp0,'v8 P2 afterimage bursts P1 hp '+hp0+'->'+p.hp.toFixed(0));}
@@ -293,7 +293,7 @@ LD.setKeeper(0);LD.setDifficulty(1);LD.startTournament();
 ok(LD.G.state==='bracket'&&LD.G.tourney.alive.length===8&&LD.G.tourney.alive[0].isPlayer,'v8 tournament 8 entrants, player seeded');
 ok(!!LD.tourneyOpponent(),'v8 QF opponent named: '+LD.tourneyOpponent().name);
 LD.bracketAdvance();ok(LD.G.state==='fight'&&LD.G.tournament,'v8 QF duel starts');
-LD.G.foe.hp=1;LD.G.foe.light=.9;{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.cdT=10;f.speed=0;p.stam=100; /* v23 bracket flake deterministic opener */
+LD.G.foe.hp=1;LD.G.foe.light=.9;{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.cdT=10;f.speed=0;p.stam=100; /* v23 bracket flake deterministic opener */
  for(let i=0;i<300&&LD.G.state==='fight';i++){p.x=f.x-55;p.y=f.y;p.face=0;LD.mouse.x=p.x+200;LD.mouse.y=p.y;f.block=false;f.cdT=10;if(p.cdT<=0&&p.atkT<=0)LD.tryAttack(p,f,'heavy');LD.update(1/60);}}
 ok(LD.G.state==='bracket'&&LD.G.tourney.alive.length===4&&LD.G.tourney.round===1,'v8 QF won -> semifinal bracket of 4, history '+LD.G.tourney.history[0].results.length+' results');
 LD.bracketAdvance();LD.resolveTournament(true);
@@ -318,18 +318,18 @@ ok(html.includes('KEEPER TOURNAMENT')&&html.includes('Boon draft'),'v8 bracket +
 LD.G.tournament=false;LD.G.versus=false;LD.setDifficulty(1);LD.setKeeper(0);LD.startRun();
 
 // --- v9 critic closure: nova, parry/dash passives, bracket scorelines, balance band ---
-LD.setKeeper(6);LD.startRun();ok(LD.G.player.parryMul>1.3,'v9 Ash Oracle parry window passive');
-LD.setKeeper(7);LD.startRun();const stam0=LD.G.player.stam;LD.tryDash(LD.G.player,1,0);
-ok(stam0-LD.G.player.stam<16,'v9 Tide Lanterner dash stamina discount '+(stam0-LD.G.player.stam).toFixed(1));
-LD.setKeeper(0);LD.startRun();LD.G.player.x=400;LD.G.foe.x=520;LD.G.player.y=LD.G.foe.y=380;
-LD.G.player.ult=100;const foeLight0=LD.G.foe.light,foeHp9=LD.G.foe.hp;
-ok(LD.useUltimate(LD.G.player,LD.G.foe)===true&&LD.G.player.ult===0&&LD.G.foe.light<foeLight0-.2&&LD.G.foe.hp===foeHp9-16,'v9 LANTERN NOVA dims 35% + 16 dmg in range (v23 finisher)');
-ok(LD.useUltimate(LD.G.player,LD.G.foe)===false,'v9 nova gated at 100% meter');
+LD.setKeeper(6);LD.startRun();ok(LD.G.pl.parryMul>1.3,'v9 Ash Oracle parry window passive');
+LD.setKeeper(7);LD.startRun();const stam0=LD.G.pl.stam;LD.tryDash(LD.G.pl,1,0);
+ok(stam0-LD.G.pl.stam<16,'v9 Tide Lanterner dash stamina discount '+(stam0-LD.G.pl.stam).toFixed(1));
+LD.setKeeper(0);LD.startRun();LD.G.pl.x=400;LD.G.foe.x=520;LD.G.pl.y=LD.G.foe.y=380;
+LD.G.pl.ult=100;const foeLight0=LD.G.foe.light,foeHp9=LD.G.foe.hp;
+ok(LD.useUltimate(LD.G.pl,LD.G.foe)===true&&LD.G.pl.ult===0&&LD.G.foe.light<foeLight0-.2&&LD.G.foe.hp===foeHp9-16,'v9 LANTERN NOVA dims 35% + 16 dmg in range (v23 finisher)');
+ok(LD.useUltimate(LD.G.pl,LD.G.foe)===false,'v9 nova gated at 100% meter');
 LD.startTournament();LD.bracketAdvance();LD.finalizeEnd(true);
 ok(LD.G.tourney.history[0].results.every(r=>r.score&&r.note&&r.w),'v9 bracket scorelines + highlights recorded');
 ok(html.includes('twenty-four victory dances')&&html.includes('LANTERN NOVA')&&html.includes('REDUCED FLASH'),'v9 theatre24/nova/accessibility present');
 // keeper passive power band: no keeper is a strict upgrade
-for(let i=0;i<8;i++){LD.setKeeper(i);LD.startRun();const q=LD.G.player;
+for(let i=0;i<8;i++){LD.setKeeper(i);LD.startRun();const q=LD.G.pl;
   const idx=(q.maxHp/100)*(q.dmgMul)*(q.speedMul)*(q.lightMul)*(q.regenMul**.3)*(q.stamMul**.3)*(q.parryMul**.2)/(q.dashCdMul**.5)/(q.dashCostMul**.3);
   ok(idx>.9&&idx<1.25,'v9 keeper power band '+LD.KEEPERS[i].name+' idx '+idx.toFixed(3));}
 LD.setKeeper(0);LD.startRun();
@@ -343,8 +343,8 @@ ok((html.match(/o\.onended=/g)||[]).length>=2&&html.includes('o.disconnect()')&&
 ok(!html.includes('setTimeout(()=>activeVoices--'),'v10 voice count freed onended, not by timer guess');
 // music variation by state/round
 LD.G.state='menu';const mmMenu=LD.musicMode();
-LD.startRun();LD.G.state='fight';LD.G.round=0;LD.G.player.light=1;const mmFight=LD.musicMode();
-LD.G.round=4;const mmLate=LD.musicMode();LD.G.player.light=.2;const mmDark=LD.musicMode();
+LD.startRun();LD.G.state='fight';LD.G.round=0;LD.G.pl.light=1;const mmFight=LD.musicMode();
+LD.G.round=4;const mmLate=LD.musicMode();LD.G.pl.light=.2;const mmDark=LD.musicMode();
 ok(mmMenu.root!==mmFight.root&&mmLate.root>mmFight.root&&mmLate.tempo<mmFight.tempo,'v10 music root/tempo vary state+round '+mmMenu.scale+'/'+mmFight.scale+'/'+mmLate.scale);
 ok(mmDark.scale.includes('faltering'),'v10 music darkens when lantern falters');
 // captions toggle
@@ -374,7 +374,7 @@ for(const role of ['dim','preserve','exploit'])
 ok(html.includes('BOON_ROLES[u.role]')&&html.includes('Light economy:'),'v10 boon roles visible in draft UI');
 // adaptive AI callout + mechanical parry adaptation
 LD.setDifficulty(1);LD.setKeeper(0);LD.startRun();LD.G.round=1;LD.startRound();
-LD.G.habits.parry=2;LD.G.player.x=LD.G.foe.x-200;LD.G.player.y=LD.G.foe.y;
+LD.G.habits.parry=2;LD.G.pl.x=LD.G.foe.x-200;LD.G.pl.y=LD.G.foe.y;
 for(let i=0;i<10;i++)LD.update(1/60);
 ok(LD.G.adaptedSet.parry&&LD.G.adaptedText.includes('parry'),'v10 FOE ADAPTED callout state: '+LD.G.adaptedText);
 ok(html.includes('FOE ADAPTED: ')&&html.includes('adaptedSet.parry?.3'),'v10 adapted chip drawn + heavy rate cut mechanically');
@@ -384,8 +384,8 @@ LD.G.tournament=false;LD.G.versus=false;LD.setDifficulty(1);LD.setKeeper(0);LD.s
 
 // v11 spectate AI-vs-AI real
 LD.startTournament();ok(LD.startSpectate()===true&&LD.G.spectate&&LD.G.state==='fight','v11 spectate starts off-stage AI duel');
-const sx=LD.G.player.x;for(let i=0;i<600;i++)LD.update(1/60);
-ok(LD.G.player.x!==sx||LD.G.foe.hp<LD.G.foe.maxHp||LD.G.player.hp<LD.G.player.maxHp,'v11 spectate fighters actually fight');
+const sx=LD.G.pl.x;for(let i=0;i<600;i++)LD.update(1/60);
+ok(LD.G.pl.x!==sx||LD.G.foe.hp<LD.G.foe.maxHp||LD.G.pl.hp<LD.G.pl.maxHp,'v11 spectate fighters actually fight');
 ok(html.includes('SPECTATING:')&&html.includes('mountain layers')&&html.includes('Lantern Duel — Light Is Sight'),'v11 visual layers + menu dedupe');
 LD.G.spectate=false;LD.G.tournament=false;
 
@@ -404,17 +404,17 @@ ok(html.includes('authored dance per keeper')&&html.includes('taiko heartbeat')&
 
 // v12 P0 regressions from depth critic
 LD.setKeeper(2);LD.setKeeper2(2);LD.startVersus();
-ok(LD.G.player.maxHp===108&&LD.G.foe.maxHp===108,'v12 versus Stone HP symmetric 108/108');
+ok(LD.G.pl.maxHp===108&&LD.G.foe.maxHp===108,'v12 versus Stone HP symmetric 108/108');
 LD.setKeeper(3);LD.setKeeper2(3);LD.startVersus();
-ok(LD.G.player.maxHp===95&&LD.G.foe.maxHp===95,'v12 versus Wisp HP symmetric 95/95');
-LD.G.player.ult=93;LD.startRound();
-ok(LD.G.player.ult===0&&LD.G.foe.ult===0,'v12 versus ult reset both sides');
+ok(LD.G.pl.maxHp===95&&LD.G.foe.maxHp===95,'v12 versus Wisp HP symmetric 95/95');
+LD.G.pl.ult=93;LD.startRound();
+ok(LD.G.pl.ult===0&&LD.G.foe.ult===0,'v12 versus ult reset both sides');
 LD.G.versus=false;LD.setKeeper(0);LD.startRun();LD.G.blessings={edge:2,bright:2};
 ok(LD.morphActive(LD.G.foe)===false,'v12 AI foe does not inherit player morph');
 LD.G.blessings={};
-LD.startTournament();const savedName=LD.G.player.name;LD.startSpectate();
+LD.startTournament();const savedName=LD.G.pl.name;LD.startSpectate();
 for(let i=0;i<60*70&&LD.G.spectate;i++)LD.update(1/60);
-ok(!LD.G.spectate&&LD.G.player.name===savedName,'v12 spectate restores tournament player: '+LD.G.player.name);
+ok(!LD.G.spectate&&LD.G.pl.name===savedName,'v12 spectate restores tournament player: '+LD.G.pl.name);
 LD.G.tournament=false;
 ok(html.includes("G.state==='pause'")&&html.includes('whiff nova grants no free'),'v12 touch pause/defeat + nova counterplay present');
 
@@ -427,12 +427,12 @@ LD.G.state='fight';ok(LD.touchAction({x:920,y:30},1)==='pause','v13 touch pause 
 ok(LD.touchAction({x:840,y:30},1)==='mute','v13 touch mute button zone');
 ok(LD.adaptFx(16)===2&&LD.G.lowFx===true,'v30 drawMs adapt tier2 lowFx');LD.G.autoFx=true;ok(LD.adaptFx(5)===0&&LD.G.lowFx===false,'v30 drawMs adapt recovers tier0');
 // stance live-sim spread: no dominant stance (heavy 20s dummy, same harness as above)
-{const dealt=[];for(let si=0;si<3;si++){let tot=0;for(let rep=0;rep<5;rep++){LD.startRun();const pp=LD.G.player,ff=LD.G.foe;pp.stance=si;ff.hp=ff.maxHp=100000;ff.speed=0;let d=0;for(let i=0;i<1200;i++){pp.hp=pp.maxHp;pp.x=ff.x-55;pp.y=ff.y;LD.mouse.x=ff.x+100;LD.mouse.y=ff.y;ff.block=false;ff.cdT=999;ff.atkT=0;ff.stance=si;ff.light=1;ff.kindleTarget=null;ff.x=720;ff.vx=ff.vy=0;const b=ff.hp;LD.tryAttack(pp,ff,'heavy');LD.update(1/60);d+=Math.max(0,b-ff.hp);if(LD.G.state!=='fight')break;}tot+=d;}dealt.push(tot/5);} /* v23 stance sim averaged x3, crit rng no longer flakes the gate */
+{const dealt=[];for(let si=0;si<3;si++){let tot=0;for(let rep=0;rep<5;rep++){LD.startRun();const pp=LD.G.pl,ff=LD.G.foe;pp.stance=si;ff.hp=ff.maxHp=100000;ff.speed=0;let d=0;for(let i=0;i<1200;i++){pp.hp=pp.maxHp;pp.x=ff.x-55;pp.y=ff.y;LD.mouse.x=ff.x+100;LD.mouse.y=ff.y;ff.block=false;ff.cdT=999;ff.atkT=0;ff.stance=si;ff.light=1;ff.kindleTarget=null;ff.x=720;ff.vx=ff.vy=0;const b=ff.hp;LD.tryAttack(pp,ff,'heavy');LD.update(1/60);d+=Math.max(0,b-ff.hp);if(LD.G.state!=='fight')break;}tot+=d;}dealt.push(tot/5);} /* v23 stance sim averaged x3, crit rng no longer flakes the gate */
  console.log('v13 stance sim spread',(Math.max(...dealt)/Math.min(...dealt)).toFixed(3),dealt.map(d=>d.toFixed(0)).join('/'));
  ok(Math.max(...dealt)/Math.min(...dealt)<1.22,'v13 no dominant stance in live sim');}
 // versus mirror: identical keeper both sides, mirrored heavy hit deals equal damage band
 LD.setKeeper(0);LD.setKeeper2(0);LD.startVersus();LD.G.msgT=0;
-{const a=LD.G.player,b=LD.G.foe;a.x=400;b.x=455;a.y=b.y=380;a.face=0;b.face=Math.PI;a.stam=b.stam=100;
+{const a=LD.G.pl,b=LD.G.foe;a.x=400;b.x=455;a.y=b.y=380;a.face=0;b.face=Math.PI;a.stam=b.stam=100;
  const hpB=b.hp;LD.tryAttack(a,b,'heavy');for(let i=0;i<30;i++)LD.update(1/60);const dmgAB=hpB-b.hp;
  b.hp=b.maxHp;a.hp=a.maxHp;a.light=b.light=1;a.stam=b.stam=100;a.cdT=b.cdT=0;a.atkT=b.atkT=0;a.hurtT=b.hurtT=0;a.stunT=b.stunT=0;a.x=400;b.x=455;
  const hpA=a.hp;LD.tryAttack(b,a,'heavy');for(let i=0;i<30;i++)LD.update(1/60);const dmgBA=hpA-a.hp;
@@ -443,7 +443,7 @@ ok(html.includes('only state-changing clicks are consumed'),'v13 P0 mouse click 
 
 ok(html.includes('anti guard-flicker')&&html.includes('no score farming')&&html.includes('loser drafts first')&&html.includes('winner dances in place'),'v13 exploit fixes present');
 // guard-flicker: re-guard within .4s gets no parry window
-LD.startRun();{const pp=LD.G.player,ff=LD.G.foe;pp.block=true;LD.update(1/60);pp.block=false;LD.update(1/60);pp.block=true;LD.update(1/60);
+LD.startRun();{const pp=LD.G.pl,ff=LD.G.foe;pp.block=true;LD.update(1/60);pp.block=false;LD.update(1/60);pp.block=true;LD.update(1/60);
  ok(pp.blockT>=.25,'v13 guard-flicker blockT inherited '+pp.blockT.toFixed(2));pp.block=false;}
 // score rollback on retry
 LD.startRun();LD.G.score=1000;LD.retryRound();ok(LD.G.score===0,'v13 retry rolls score back to round start: '+LD.G.score);
@@ -453,10 +453,10 @@ LD.startRun();LD.G.score=1000;LD.retryRound();ok(LD.G.score===0,'v13 retry rolls
 ok(!html.includes('__hashDone')&&!html.includes('__LD')&&!html.includes('__audioTap'),'v18 debug hooks absent from publish build');
 ok(html.includes('prefers-reduced-motion'),'v14 reduced-motion honoured');
 ok(html.includes('KINDLED'),'v14 kindle mechanic present');
-{LD.startRun();const al=LD.G.arena[0];al.lit=false;al.cd=99;LD.G.player.x=al.x+10;LD.G.player.y=al.y;LD.keys.KeyF=true;LD.G.player.light=.5;
+{LD.startRun();const al=LD.G.arena[0];al.lit=false;al.cd=99;LD.G.pl.x=al.x+10;LD.G.pl.y=al.y;LD.keys.KeyF=true;LD.G.pl.light=.5;
  for(let i=0;i<60;i++)LD.update(1/60);LD.keys.KeyF=false;
- ok(al.lit===true && LD.G.player.light>.55,'v14 kindle: guard-hold relights +12% light');}
-{LD.startRun();const al=LD.G.arena[0];al.lit=false;al.cd=99;LD.G.player.x=al.x+200;LD.G.player.block=true;
+ ok(al.lit===true && LD.G.pl.light>.55,'v14 kindle: guard-hold relights +12% light');}
+{LD.startRun();const al=LD.G.arena[0];al.lit=false;al.cd=99;LD.G.pl.x=al.x+200;LD.G.pl.block=true;
  for(let i=0;i<60;i++)LD.update(1/60);
  ok(al.lit===false,'v14 kindle: out of range does not relight');}
 ok(html.includes('●▲■'),'v14 stance glyphs shape+name');
@@ -477,7 +477,7 @@ console.log('v15 checks done');
 ok(html.includes('hitstun: hurt locks action'),'v15 hitstun present');
 ok(html.includes('dash never cancels windup'),'v15 dash commitment');
 ok(html.includes('nova needs neutral'),'v15 nova counterplay');
-{LD.startRun();const pp=LD.G.player,ff=LD.G.foe;pp.x=400;ff.x=470;pp.y=ff.y=380;pp.face=0;ff.face=Math.PI;
+{LD.startRun();const pp=LD.G.pl,ff=LD.G.foe;pp.x=400;ff.x=470;pp.y=ff.y=380;pp.face=0;ff.face=Math.PI;
  ok(LD.tryAttack(pp,ff,'heavy')===true,'v15 heavy starts');
  ok(LD.tryDash(pp,-1,0)===false,'v15 dash cannot cancel windup');}
 console.log('v15 critic checks done');
@@ -487,23 +487,23 @@ ok(html.includes('ECLIPSE BELL'),'v16 eclipse bell event present');
 ok(!html.includes('foreground crowd silhouettes'),'v27 foreground crowd removed: pips never buried');
 ok(html.includes('in-place, no per-frame alloc'),'v16 perf compaction present');
 ok(LD.comboRankFor(9)==='S'&&LD.comboRankFor(5)==='B'&&LD.comboRankFor(1)==='','v16 combo ranks D/C/B/A/S');
-{LD.startRun();const pp=LD.G.player,ff=LD.G.foe;pp.stance=0;ff.stance=1;pp.atkStance=0;
+{LD.startRun();const pp=LD.G.pl,ff=LD.G.foe;pp.stance=0;ff.stance=1;pp.atkStance=0;
  ok(LD.stanceAdv(pp,ff)===true,'v16 EMBER beats GALE');
  pp.stance=1;pp.atkStance=1;ff.stance=0;ok(LD.stanceAdv(pp,ff)===false,'v16 GALE does not beat EMBER');}
 {LD.startRun();LD.G.timer=39.99;LD.update(1/60);
  ok(LD.G.eclipseUsed===true&&LD.G.eclipseT>7,'v16 eclipse triggers at 40s remaining');}
 {LD.startRun();LD.G.eclipseT=8;LD.G.eclipseUsed=true;const al=LD.G.arena[0];al.lit=false;al.cd=99;
- LD.G.player.x=al.x+10;LD.G.player.y=al.y;LD.keys.KeyF=true;LD.G.player.light=.5;
+ LD.G.pl.x=al.x+10;LD.G.pl.y=al.y;LD.keys.KeyF=true;LD.G.pl.light=.5;
  for(let i=0;i<60;i++)LD.update(1/60);LD.keys.KeyF=false;
- ok(al.lit===true&&LD.G.player.light>.7,'v16 eclipse kindle pays double +24%: '+LD.G.player.light.toFixed(2));}
+ ok(al.lit===true&&LD.G.pl.light>.7,'v16 eclipse kindle pays double +24%: '+LD.G.pl.light.toFixed(2));}
 
 ok(html.includes('parry farm diminishing'),'v16 parry farm capped');
 ok(html.includes('pause truly freezes'),'v16 pause freeze');
 ok(html.includes('spectate authoritative'),'v16 spectate=bracket');
 ok(html.includes('DOUBLE KO'),'v16 double-KO draw');
 ok(html.includes('per-load seed'),'v16 seed per load');
-{LD.startRun();LD.G.player.secondWind=true;LD.G.player.ult=77;LD.G.player.stunT=2;LD.startRound();
- ok(LD.G.player.secondWind===false&&LD.G.player.ult===0&&LD.G.player.stunT===0,'v16 per-round reset no leak');}
+{LD.startRun();LD.G.pl.secondWind=true;LD.G.pl.ult=77;LD.G.pl.stunT=2;LD.startRound();
+ ok(LD.G.pl.secondWind===false&&LD.G.pl.ult===0&&LD.G.pl.stunT===0,'v16 per-round reset no leak');}
 console.log('v16 checks done');
 
 // v17: multitouch per-identifier, edge-trigger+buffer, perfect dodge, signature verbs
@@ -513,23 +513,23 @@ console.log('v16 checks done');
  LD.touchMap.delete(2);LD.syncTouchButtons();
  ok(!LD.mouse.down&&LD.mouse.mdown&&LD.G.touchMove.x>.8,'v17 ending light finger keeps guard+move');
  LD.touchMap.clear();LD.syncTouchButtons();}
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;f.x=470;p.y=f.y=380;p.face=0;p.stam=100;
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.x=400;f.x=470;p.y=f.y=380;p.face=0;p.stam=100;
  LD.mouse.down=true;let swings=0,wasAtk=false;
  for(let i=0;i<120;i++){LD.update(1/60);if(p.atkT>0&&!wasAtk)swings++;wasAtk=p.atkT>0;}
  LD.mouse.down=false;
  ok(swings>=3,'v21 hold light repeats on cooldown (rasa v16), swings='+swings+' in 2s hold');}
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;f.x=470;p.y=f.y=380;p.face=0;p.stam=100;p.cdT=.05;
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.x=400;f.x=470;p.y=f.y=380;p.face=0;p.stam=100;p.cdT=.05;
  LD.mouse.down=true;LD.update(1/60);LD.mouse.down=false;
  for(let i=0;i<10;i++)LD.update(1/60);
  ok(p.atkT>0||f.hp<f.maxHp,'v17 buffered press during cooldown fires');}
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;f.x=455;p.y=f.y=380;f.face=Math.PI;p.stance=2;const hp0=p.hp,ult0=p.ult||0;
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.x=400;f.x=455;p.y=f.y=380;f.face=Math.PI;p.stance=2;const hp0=p.hp,ult0=p.ult||0;
  LD.tryDash(p,1,0);f.atkKind='light';f.atkStance=f.stance;LD.resolveHit(f,p);
  ok(p.hp===hp0&&(p.ult||0)>=ult0+12,'v17 perfect dodge any stance: no dmg, +ult');}
-{let verbs=0;for(let i=0;i<8;i++){LD.setKeeper(i);LD.startRun();const p=LD.G.player,f=LD.G.foe;
+{let verbs=0;for(let i=0;i<8;i++){LD.setKeeper(i);LD.startRun();const p=LD.G.pl,f=LD.G.foe;
   p.x=400;f.x=520;p.y=f.y=380;p.light=.9;p.sigCd=0;const l0=p.light;
   if(LD.useSignature(p,f)&&p.sigCd===6)verbs++;}
  ok(verbs===8&&new Set(LD.SIG_NAMES).size===8,'v17 signature verb per keeper 8/8: '+LD.SIG_NAMES.join('/'));}
-{LD.setKeeper(3);LD.startRun();const p=LD.G.player,f=LD.G.foe;f.x=600;f.y=380;f.face=0;p.x=420;p.y=380;p.light=.9;p.sigCd=0;
+{LD.setKeeper(3);LD.startRun();const p=LD.G.pl,f=LD.G.foe;f.x=600;f.y=380;f.face=0;p.x=420;p.y=380;p.light=.9;p.sigCd=0;
  LD.useSignature(p,f);ok(p.x<f.x&&p.x>500,'v17 wisp BLINK lands behind foe x='+p.x.toFixed(0));}
 console.log('v17 checks done');
 
@@ -539,20 +539,20 @@ ok(new Set(LD.KEEPER_BODY.map(b=>b.hair+'/'+b.sh+'/'+b.flare)).size===8,'v18 kee
 ok(html.includes('drawPortrait')&&html.includes('menu portrait bust'),'v18 menu portraits');
 ok(html.includes('orientation:portrait')&&html.includes('100vw!important'),'v18 portrait fills width');
 ok(html.includes('PARRY WHIFF'),'v18 parry whiff risk');
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.block=true;p.prevBlock=false;p.stam=100;p.cdT=0;
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.block=true;p.prevBlock=false;p.stam=100;p.cdT=0;
  for(let i=0;i<40;i++)LD.stepFighter(p,f,{x:0,y:0},1/60);
  ok(p.stam>88,'v21 parry whiff no stamina tax below BLACKOUT stam='+p.stam.toFixed(0));}
 ok(LD.STANCES[0].dmg<1&&LD.STANCES[1].dmg>.74,'v18 EMBER nerfed GALE buffed');
 ok(html.includes('kindle cap 2/round'),'v18 kindle cap');
-{LD.startRun();const p=LD.G.player;p.kindleCount=2;p.light=.5;p.block=true;
+{LD.startRun();const p=LD.G.pl;p.kindleCount=2;p.light=.5;p.block=true;
  const al=LD.G.arena[0];al.lit=false;al.kindle=0;al.cd=99;p.x=al.x;p.y=al.y;LD.G.foe.x=900;LD.G.foe.y=480;LD.mouse.mdown=true;
  for(let i=0;i<120;i++)LD.update(1/60);LD.mouse.mdown=false;
  ok(al.lit===false,'v18 kindle third relight capped');}
 ok(html.includes('drone: bass+fifth+bell'),'v18 audio drone enriched');
 
 ok(html.includes('parry diminishing core')&&html.includes('signature needs neutral'),'v18 farm loops capped');
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=0;p.light=.21;p.sigCd=0;p.secondWind=false;LD.useSignature(p,f);LD.update(1/60);ok(!p.secondWind,'v18 signature self-spend no Second Wind');}
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=3;p.light=.9;p.sigCd=0;p.x=100;f.x=800;const x0=p.x;LD.useSignature(p,f);ok(p.x===x0,'v18 blink capped 260px');}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.keeperIdx=0;p.light=.21;p.sigCd=0;p.secondWind=false;LD.useSignature(p,f);LD.update(1/60);ok(!p.secondWind,'v18 signature self-spend no Second Wind');}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.keeperIdx=3;p.light=.9;p.sigCd=0;p.x=100;f.x=800;const x0=p.x;LD.useSignature(p,f);ok(p.x===x0,'v18 blink capped 260px');}
 
 // --- v19 critic closure ---
 ok(html.includes('stance pips with labels, inside strip pill'),'v27 stance pips in strip');
@@ -565,13 +565,13 @@ console.log('v19 checks done');
 
 
 ok(html.includes('FESTIVAL SURGE: late-round comeback'),'v19 festival surge mechanic');
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.light=.5;f.light=.5;LD.G.timer=19;LD.G.surgeUsed=false;LD.update(1/60);ok(p.light>=.64&&LD.G.surgeT>0,'v19 surge grants light both sides p='+p.light.toFixed(2));}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.light=.5;f.light=.5;LD.G.timer=19;LD.G.surgeUsed=false;LD.update(1/60);ok(p.light>=.64&&LD.G.surgeT>0,'v19 surge grants light both sides p='+p.light.toFixed(2));}
 {LD.G.fxTier=1;LD.G.lowFx=false;LD.drawBackdrop();ok(true,'v30 backdrop tier1 animated layer dropped, renders');LD.G.fxTier=0;}
 console.log('v19 surge checks done');
 
 
 ok(html.includes('ult cannot double-finalize'),'v19 ult pendingEnd guard');
-{LD.startVersus();const p=LD.G.player,f=LD.G.foe;p.ult=100;LD.G.pendingEnd={t:1,won:true};ok(LD.useUltimate(p,f)===false,'v19 ult blocked during pendingEnd');LD.G.pendingEnd=null;}
+{LD.startVersus();const p=LD.G.pl,f=LD.G.foe;p.ult=100;LD.G.pendingEnd={t:1,won:true};ok(LD.useUltimate(p,f)===false,'v19 ult blocked during pendingEnd');LD.G.pendingEnd=null;}
 ok(html.includes('mercy never leaks across runs'),'v19 losses reset');
 ok(html.includes('tutorial foe wakes on first clean hit'),'v19 tutorial gate');
 console.log('v19 depth checks done');
@@ -580,47 +580,47 @@ console.log('v19 depth checks done');
 // --- v20 critic closure ---
 ok(html.includes('sympathy chain'),'v20 sympathy kindle chain');
 ok(html.includes('stance-shaped ground ring'),'v27 ground ring replaces reflection (op budget)');
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=6;p.x=400;f.x=500;p.light=.9;p.sigCd=0;p.foreChain=0;p.ult=0;LD.useSignature(p,f);const u1=p.ult;p.sigCd=0;p.light=.9;LD.useSignature(p,f);const u2=p.ult-u1;p.sigCd=0;p.light=.9;LD.useSignature(p,f);ok(u1===18&&u2===9&&p.ult===27,'v20 foresight diminishing 18/9/0 ult='+p.ult);}
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.light=.5;p.block=true;p.kindleCount=0;const al=LD.G.arena[0],nb=LD.G.arena[1];al.lit=false;al.kindle=0;al.cd=99;nb.lit=false;nb.kindle=0;nb.cd=99;p.x=al.x;p.y=al.y;f.x=900;f.y=480;LD.mouse.mdown=true;for(let i=0;i<60;i++){p.block=true;LD.update(1/60);}LD.mouse.mdown=false;ok(al.lit&&nb.kindle>=.3,'v20 sympathy half-kindles neighbour nb='+nb.kindle.toFixed(2));}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.keeperIdx=6;p.x=400;f.x=500;p.light=.9;p.sigCd=0;p.foreChain=0;p.ult=0;LD.useSignature(p,f);const u1=p.ult;p.sigCd=0;p.light=.9;LD.useSignature(p,f);const u2=p.ult-u1;p.sigCd=0;p.light=.9;LD.useSignature(p,f);ok(u1===18&&u2===9&&p.ult===27,'v20 foresight diminishing 18/9/0 ult='+p.ult);}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.light=.5;p.block=true;p.kindleCount=0;const al=LD.G.arena[0],nb=LD.G.arena[1];al.lit=false;al.kindle=0;al.cd=99;nb.lit=false;nb.kindle=0;nb.cd=99;p.x=al.x;p.y=al.y;f.x=900;f.y=480;LD.mouse.mdown=true;for(let i=0;i<60;i++){p.block=true;LD.update(1/60);}LD.mouse.mdown=false;ok(al.lit&&nb.kindle>=.3,'v20 sympathy half-kindles neighbour nb='+nb.kindle.toFixed(2));}
 ok(html.includes('signature needs engagement'),'v20 signature engagement');ok(html.includes('hearth net<=0.04'),'v20 hearth net (v23 tighter)');console.log('v20 checks done');
 
 // --- v21 basis v16 rasa restore ---
 ok(html.includes('Lantern 18% wider')&&html.includes('-5 HP')&&html.includes('G: BLINK'),'v21 keeper desc tradeoff penuh v16 + signature');
 ok(html.includes('signature spent 12% light'),'v27 signature binds 12%');
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.9;p.sigCd=0;LD.useSignature(p,f);ok(Math.abs(p.light-.78)<.02,'v27 signature costs 12% light='+p.light.toFixed(2));}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.keeperIdx=1;p.light=.9;p.sigCd=0;LD.useSignature(p,f);ok(Math.abs(p.light-.78)<.02,'v27 signature costs 12% light='+p.light.toFixed(2));}
 ok(html.includes('FESTIVAL SURGE')&&html.includes('sympathy chain'),'v21 festival+sympathy retained');
 console.log('v21 checks done');
 // --- v22 dawn gambit + AI signature ---
 ok(html.includes('DAWN GAMBIT'),'v22 dawn gambit mechanic');
 ok(html.includes('AI keeper signature'),'v22 AI signature');
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.25;p.hp=p.maxHp*.4;p.sigCd=0;p.gambitUsed=false;LD.useSignature(p,f);ok(p.light===.25&&p.gambitUsed,'v22 gambit free signature light='+p.light);}
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.25;p.sigCd=0;p.gambitUsed=true;LD.useSignature(p,f);ok(Math.abs(p.light-.13)<.02,'v27 gambit once, then 12% light='+p.light.toFixed(2));}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.keeperIdx=1;p.light=.25;p.hp=p.maxHp*.4;p.sigCd=0;p.gambitUsed=false;LD.useSignature(p,f);ok(p.light===.25&&p.gambitUsed,'v22 gambit free signature light='+p.light);}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.keeperIdx=1;p.light=.25;p.sigCd=0;p.gambitUsed=true;LD.useSignature(p,f);ok(Math.abs(p.light-.13)<.02,'v27 gambit once, then 12% light='+p.light.toFixed(2));}
 console.log('v22 checks done');
 // --- v23 menu9/portrait/jointed/gambit prompt ---
 ok(LD.menuZone({x:196,y:326}).kind==='keeperPrev'&&LD.menuZone({x:560,y:456}).kind==='tournament'&&LD.menuZone({x:200,y:456}).kind==='start','v30 menu zones behavior');
 ok(html.includes('portrait vertical layout')&&html.includes('thumb deck')&&!html.includes('Rotate your phone'),'v23 portrait deck no rotate banner');
 ok(html.includes('elbow joint bends by pose')&&html.includes('jointed pose anticipation'),'v23 jointed pose');
 ok(html.includes('dawn gambit prompt visible in bottom strip'),'v27 gambit prompt in strip');
-{LD.startRun();const p=LD.G.player;p.light=.25;p.gambitUsed=false;LD.draw();ok(true,'v23 draw with gambit prompt no crash');}
+{LD.startRun();const p=LD.G.pl;p.light=.25;p.gambitUsed=false;LD.draw();ok(true,'v23 draw with gambit prompt no crash');}
 {const kinds=new Set();for(let x=0;x<960;x+=8)for(let y=0;y<540;y+=8){const z=LD.menuZone({x,y});if(z)kinds.add(z.kind);}ok(kinds.size===11,'v29 exactly 11 menu zone kinds='+[...kinds].join(','));}
 ok(html.includes('AI signature wired')&&html.includes('signature telegraph game clock'),'v23 AI signature wired game clock');
 {LD.startTournament();LD.bracketAdvance();ok(LD.G.foe.keeperIdx>=0,'v23 tournament foe keeperIdx='+LD.G.foe.keeperIdx);}
 ok(html.includes('hearth net<=0.04')&&html.includes('gambit cap 45%'),'v23 hearth/gambit caps');
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=0;p.light=.29;p.sigCd=0;p.gambitUsed=false;p.x=400;f.x=500;LD.useSignature(p,f);ok(p.light<=.45,'v23 gambit hearth capped light='+p.light.toFixed(2));}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.keeperIdx=0;p.light=.29;p.sigCd=0;p.gambitUsed=false;p.x=400;f.x=500;LD.useSignature(p,f);ok(p.light<=.45,'v23 gambit hearth capped light='+p.light.toFixed(2));}
 ok(html.includes('parry feint adaptation')&&html.includes('anti-mash light diminishing'),'v23 feint+anti-mash');
 ok(html.includes('eclipse rare event')&&html.includes('surge rare event')&&html.includes('nova finisher 16dmg'),'v23 events rare + nova');
 console.log('v23 checks done');
 // --- v24 HUD/banner/onboarding/accessory ---
 ok(html.includes('panels <=26% width')&&html.includes('rr(16,12,250,96'),'v27 HUD panel 250x96');
 ok(LD.bannerSlot(0)===80,'v31 banner safe-zone lane below timer pill, above heads (80)');
-LD.startRun();{const p=LD.G.player;p.y=999;LD.stepFighter(p,LD.G.foe,{x:0,y:1},1/60);ok(p.y<=362&&p.y+81<=LD.STRIP_Y,'v27 fighter feet above strip y='+p.y);}
+LD.startRun();{const p=LD.G.pl;p.y=999;LD.stepFighter(p,LD.G.foe,{x:0,y:1},1/60);ok(p.y<=362&&p.y+81<=LD.STRIP_Y,'v27 fighter feet above strip y='+p.y);}
 {LD.startRun();LD.G.tutLight=false;ok(LD.coachStage()===1,'v24 coach stage1');LD.G.tutLight=true;LD.G.tutHeavy=true;LD.G.tutDash=false;ok(LD.coachStage()===3,'v24 coach stage dash');LD.G.tutDash=true;LD.G.tutStance=true;LD.G.tutGuard=true;ok(LD.coachStage()===6,'v24 coach stage final');}
 ok(html.includes('keeper accessory silhouette')&&['hood','scarf','helm','mask','crown','beads','veil','shell'].every(a=>html.includes("acc==='"+a+"'")),'v24 8 accessory silhouettes');
-{LD.startRun();for(let i=0;i<8;i++){LD.G.player.keeperIdx=i;LD.drawFighter(LD.G.player);}ok(true,'v24 all keeper accessories draw');}
+{LD.startRun();for(let i=0;i<8;i++){LD.G.pl.keeperIdx=i;LD.drawFighter(LD.G.pl);}ok(true,'v24 all keeper accessories draw');}
 {LD.startRun();LD.G.eclipseT=5;LD.G.surgeT=5;LD.G.adaptedText='test';LD.G.versus=false;LD.drawHUD();ok(true,'v24 stacked banners draw');}
 console.log('v24 checks done');
 // --- v25 camera aim/HUD/onboarding/stats/NG/mash ---
-{LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;p.y=380;f.x=512;f.y=380;LD.G.camInit=false;LD.draw();const sp=LD.worldToScreen(f.x,f.y);LD.mouse.x=sp.x;LD.mouse.y=sp.y;const mw=LD.mouseWorld();const err=Math.abs(Math.atan2(mw.y-p.y,mw.x-p.x)-Math.atan2(f.y-p.y,f.x-p.x))*180/Math.PI;ok(err<2,'v25 camera aim error deg='+err.toFixed(2));}
+{LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.x=400;p.y=380;f.x=512;f.y=380;LD.G.camInit=false;LD.draw();const sp=LD.worldToScreen(f.x,f.y);LD.mouse.x=sp.x;LD.mouse.y=sp.y;const mw=LD.mouseWorld();const err=Math.abs(Math.atan2(mw.y-p.y,mw.x-p.x)-Math.atan2(f.y-p.y,f.x-p.x))*180/Math.PI;ok(err<2,'v25 camera aim error deg='+err.toFixed(2));}
 ok(html.includes('single bottom UI strip'),'v27 bottom strip + one onboarding');
 {LD.startRun();LD.G.hits=99;LD.G.whiffs=88;LD.startRun();ok(LD.G.hits===0&&LD.G.whiffs===0,'v25 stats reset');LD.G.tutDash=true;LD.startRun();ok(LD.G.tutDash===false,'v25 tut flags reset');}
 {LD.startRun();Object.assign(LD.G,{tutLight:true,tutHeavy:true,tutDash:true,tutStance:true,tutGuard:true,tutSig:true});ok(LD.coachStage()===9,'v25 coach stage6 finishes');}
@@ -634,7 +634,7 @@ ok(LD.ATTACK.light.cost===15&&LD.ATTACK.heavy.cost===36&&LD.ATTACK.heavy.dim===.
 ok(html.includes('spectate cannot reroll')&&html.includes('signature counterplay')&&html.includes('nova counterplay'),'v26 spectate/signature/nova counterplay');
 ok(html.includes('single bottom UI strip')&&html.includes('one event pill'),'v27 HUD overlap closures');
 ok(html.includes('stance-shaped light edge')&&html.includes('deck grouped colors'),'v27 stance shape/deck');
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.keeperIdx=4;p.sigCd=0;p.light=1;f.light=1;f.block=true;p.x=f.x-100;p.y=f.y;LD.useSignature(p,f);ok(Math.abs(f.light-.952)<.001,'v26 blocked FLARE x0.3 light='+f.light);}
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.keeperIdx=4;p.sigCd=0;p.light=1;f.light=1;f.block=true;p.x=f.x-100;p.y=f.y;LD.useSignature(p,f);ok(Math.abs(f.light-.952)<.001,'v26 blocked FLARE x0.3 light='+f.light);}
 LD.startTournament();ok(LD.startSpectate()===true,'v26 spectate once');LD.G.state='bracket';ok(LD.startSpectate()===false,'v26 spectate reroll locked');
 
 // ================= v27 critic closures: behavior, not strings =================
@@ -646,7 +646,7 @@ ok(LD.STRIP_Y===444,'v27 strip y=H-96');
 LD.startRun();LD.G.bloom=9;{const st=LD.stripText();ok(typeof st.t==='string'&&st.t.length>0,'v27 strip carries caption/coach/habit');}
 // identity warm vs cold + ladder keeperIdx/signature
 LD.setKeeper(0);LD.setDifficulty(1);LD.startRun();
-ok(LD.G.player.cold===false&&LD.G.foe.cold===true,'v27 warm player vs cold foe identity');
+ok(LD.G.pl.cold===false&&LD.G.foe.cold===true,'v27 warm player vs cold foe identity');
 ok(LD.G.foe.keeperIdx===0&&LD.G.foe.passive===0,'v27 ladder foe keeperIdx+passive in main mode');
 {let all=true;for(let r=0;r<5;r++){LD.G.round=r;LD.startRound();if(LD.G.foe.keeperIdx!==r)all=false;}
  ok(all,'v27 ladder keeperIdx 0..4 across foes');}
@@ -654,32 +654,32 @@ ok(LD.G.foe.keeperIdx===0&&LD.G.foe.passive===0,'v27 ladder foe keeperIdx+passiv
 LD.startRun();ok(LD.bloomMul()===0,'v27 round opens blackout bloomMul=0');
 LD.G.bloom=.8;ok(LD.bloomMul()>0&&LD.bloomMul()<1,'v27 bloom mid-flight');
 LD.G.bloom=1.2;ok(LD.bloomMul()===1,'v27 bloom complete');
-LD.G.player.light=.7;const da70=LD.darknessAlpha();LD.G.player.light=.3;const da30=LD.darknessAlpha();
+LD.G.pl.light=.7;const da70=LD.darknessAlpha();LD.G.pl.light=.3;const da30=LD.darknessAlpha();
 ok(Math.abs(da70-.55)<.03&&Math.abs(da30-.85)<.03,'v27 darkness edge alpha .55@70% .85@30%: '+da70.toFixed(2)+'/'+da30.toFixed(2));
 // AI kindle intent (behavior sim)
 LD.setDifficulty(1);LD.startRun();LD.G.blessings={};LD.G.round=4;LD.startRound();LD.G.bloom=9;
-{const p=LD.G.player,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;
+{const p=LD.G.pl,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;
  const al=LD.G.arena[1];al.lit=false;al.cd=99;al.kindle=0;
  f.x=al.x-120;f.y=al.y;f.light=.3;p.x=200;p.y=480;
  for(let i=0;i<60*12&&!(f.kindleCount>0);i++){f.light=Math.min(f.light,.4);p.x=200;p.y=480;LD.update(1/60);}
  ok(f.kindleCount>=1&&al.lit&&al.owner==='cold','v27 AI kindles broken lantern, claims cold territory count='+f.kindleCount);}
 // AI cross-stance via cycleStanceFor (behavior)
 LD.startRun();LD.G.blessings={};LD.G.round=4;LD.startRound();LD.G.bloom=9;
-{const p=LD.G.player,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;f.combo=3;f.stanceCd=0;f.block=false;
+{const p=LD.G.pl,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;f.combo=3;f.stanceCd=0;f.block=false;
  for(let i=0;i<60*8&&!f.crossSeen;i++){f.combo=Math.max(f.combo,3);f.light=1;p.light=1;LD.update(1/60);}
  ok(f.crossSeen===true,'v27 AI harvests cross-stance bonus');}
 // AI counter-pick triangle (behavior): player STONE beats EMBER, Mother should favour GALE
 LD.startRun();LD.G.blessings={};LD.G.round=4;LD.startRound();LD.G.bloom=9;
-{const p=LD.G.player,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;p.stance=2;
+{const p=LD.G.pl,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;p.stance=2;
  let adv=0,n=0;for(let i=0;i<60*25;i++){p.stance=2;p.hp=p.maxHp;f.hp=f.maxHp;f.light=1;p.light=1;LD.update(1/60);
    if(i>120){n++;if(f.stance===1)adv++;}}
  ok(n>0&&adv/n>=.35,'v27 AI counter-pick advantage share '+(adv/n).toFixed(2)+' >=.35');}
 // anti-stall decay + regen cap camp
-LD.startRun();LD.G.bloom=9;{const p=LD.G.player,f=LD.G.foe;p.light=f.light=.9;
+LD.startRun();LD.G.bloom=9;{const p=LD.G.pl,f=LD.G.foe;p.light=f.light=.9;
  LD.G.lastCleanHitT=LD.G.time-21;const l0=p.light;
  for(let i=0;i<60*5;i++){LD.G.lastCleanHitT=LD.G.time-21;p.x=200;f.x=760;LD.update(1/60);}
  ok(LD.G.stallDecay&&p.light<l0-.05,'v27 anti-stall decay after 20s no clean hit '+l0.toFixed(2)+'->'+p.light.toFixed(2));}
-LD.startRun();LD.G.bloom=9;{const p=LD.G.player,f=LD.G.foe;const al=LD.G.arena[0];
+LD.startRun();LD.G.bloom=9;{const p=LD.G.pl,f=LD.G.foe;const al=LD.G.arena[0];
  p.x=al.x;p.y=al.y;p.light=.3;f.x=760;f.y=352;const l0=p.light;
  for(let i=0;i<60*10;i++){p.x=al.x;p.y=al.y;LD.G.lastCleanHitT=LD.G.time;LD.update(1/60);}
  ok(p.light-l0<=.5,'v27 camp regen+refill capped 10s gain '+(p.light-l0).toFixed(2)+' <=.50');}
@@ -688,13 +688,13 @@ LD.startVersus();LD.G.bloom=9;{let steps=0;
  while(LD.G.state==='fight'&&steps++<60*200){LD.G.bloom=9;LD.update(1/60);}
  ok(LD.G.state!=='fight'||LD.G.suddenDeath,'v27 versus idle cannot loop forever state='+LD.G.state+' sudden='+LD.G.suddenDeath+' steps='+steps);}
 // ult economy: light mash novas <=4 in 60s
-LD.startRun();LD.G.bloom=9;{const p=LD.G.player,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;
+LD.startRun();LD.G.bloom=9;{const p=LD.G.pl,f=LD.G.foe;f.hp=f.maxHp=100000;p.hp=p.maxHp=100000;
  let novas=0;for(let i=0;i<60*60;i++){p.hp=p.maxHp;p.x=f.x-55;p.y=f.y;LD.mouse.x=f.x+100;LD.mouse.y=f.y;
    f.cdT=999;f.atkT=0;if(p.ult>=100&&LD.useUltimate(p,f))novas++;
    p.stam=100;LD.tryAttack(p,f,'light');LD.update(1/60);if(LD.G.state!=='fight')break;}
  ok(novas<=4,'v27 ult economy light-mash novas/60s='+novas+' <=4');}
 // signature economy: spam neutral ends light <=.75
-LD.setKeeper(4);LD.startRun();LD.G.bloom=9;{const p=LD.G.player,f=LD.G.foe;
+LD.setKeeper(4);LD.startRun();LD.G.bloom=9;{const p=LD.G.pl,f=LD.G.foe;
  p.x=400;p.y=380;f.x=560;f.y=380;p.light=1;
  for(let i=0;i<60*60;i++){p.x=400;p.y=380;f.x=560;f.y=380;p.hp=p.maxHp;f.hp=f.maxHp;f.cdT=999;f.atkT=0;
    if(p.sigCd<=0)LD.useSignature(p,f);LD.G.lastCleanHitT=LD.G.time;LD.update(1/60);}
@@ -702,13 +702,13 @@ LD.setKeeper(4);LD.startRun();LD.G.bloom=9;{const p=LD.G.player,f=LD.G.foe;
 LD.setKeeper(0);
 // morph diminishing: dash-only dps <=5/s
 LD.startRun();LD.G.bloom=9;LD.G.blessings={feet:1,blink:1};
-{const p=LD.G.player,f=LD.G.foe;p.stance=1;f.hp=f.maxHp=100000;p.hp=p.maxHp;
+{const p=LD.G.pl,f=LD.G.foe;p.stance=1;f.hp=f.maxHp=100000;p.hp=p.maxHp;
  const hp0=f.hp;for(let i=0;i<60*20;i++){p.hp=p.maxHp;p.stam=100;p.x=f.x-40;p.y=f.y;
    LD.tryDash(p,1,0);LD.G.lastCleanHitT=LD.G.time;LD.update(1/60);}
  const dps=(hp0-f.hp)/20;ok(dps<=5,'v27 morph dash-only dps='+dps.toFixed(2)+' <=5');}
 // trial gambit onboarding in practice
 LD.setKeeper(1);LD.startPractice();
-{const p=LD.G.player;ok(p.light<.3&&p.hp<p.maxHp*.5&&!p.gambitUsed,'v27 trial gambit armed in practice');
+{const p=LD.G.pl;ok(p.light<.3&&p.hp<p.maxHp*.5&&!p.gambitUsed,'v27 trial gambit armed in practice');
  const l0=p.light;ok(LD.useSignature(p,LD.G.foe)===true&&p.light===l0&&p.gambitUsed,'v27 trial gambit free signature');}
 LD.setKeeper(0);LD.G.practice=false;
 // keeper passives are rules
@@ -742,7 +742,7 @@ function loadCounting(){
  ok(html.includes('v48 shard expiry strip'),'v48 shard expiry strip');
  ok(html.includes('v48 afterimage in-place compaction'),'v48 afterimage compaction');
  ok(html.includes('v48 beacon tie mark'),'v48 beacon tie mark');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.x=200;p.y=340;f.x=760;f.y=340;LD.G.arena=[{x:210,y:340,shard:6}];
  ok(Math.abs(LD.shardAlpha(LD.G.arena[0])-.55)<1e-9,'v48 near shard full alpha');
  LD.G.arena=[{x:480,y:60,shard:6}];const far=LD.shardAlpha(LD.G.arena[0]);
@@ -762,7 +762,7 @@ function loadCounting(){
  ok(html.includes('v49 beacon lead thread'),'v49 lead thread');
  ok(html.includes('v49 stance input buffer'),'v49 stance buffer');
  ok((html.match(/M\.pow\(\.12,dt\)/g)||[]).length===1,'v49 one drag pow total');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  ok(LD.footAlpha({t:0,life:.55})===.5,'v49 foot fresh .5');
  ok(Math.abs(LD.footAlpha({t:.275,life:.55})-.125)<1e-9,'v49 foot mid quadratic .125');
  ok(LD.footAlpha({t:.55,life:.55})===0,'v49 foot dead 0');
@@ -788,26 +788,26 @@ function loadCounting(){
  ok(html.includes('v50 rim strobe smooth'),'v50 rim strobe smooth');
  ok(html.includes('v50 shard drift'),'v50 shard drift');
  ok(html.includes('SA=[1,1.3,.72]')&&!html.includes('[1,1.3,.72][s]'),'v50 stance arrays hoisted no alloc');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.stance=2;p.crush=0;ok(LD.crushMul(p)===1,'v50 crush cold 1');
  p.crush=1;ok(Math.abs(LD.crushMul(p)-1.35)<1e-9,'v50 crush full 1.35');
  p.crush=9;ok(Math.abs(LD.crushMul(p)-1.35)<1e-9,'v50 crush capped');
  p.stance=1;ok(LD.crushMul(p)===1,'v50 crush stone only');
  // behavior: holding move in STONE builds crush, idle decays
- LD.startRun();const q=LD.G.player,e=LD.G.foe;q.stance=2;q.crush=0;q.x=480;q.y=340;e.x=900;e.y=340;
+ LD.startRun();const q=LD.G.pl,e=LD.G.foe;q.stance=2;q.crush=0;q.x=480;q.y=340;e.x=900;e.y=340;
  for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:1,y:0},1/60);
  ok(q.crush>.9,'v50 crush builds holding move '+q.crush.toFixed(2));
  for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);
  ok(q.crush<.1,'v50 crush decays idle '+q.crush.toFixed(2));
  // rim strobe: smoothed, no instant jump to 1.7, converges
- LD.startRun();const p2=LD.G.player,f2=LD.G.foe;p2.x=200;p2.y=340;f2.x=300;f2.y=340;LD.G._rimS=1;
+ LD.startRun();const p2=LD.G.pl,f2=LD.G.foe;p2.x=200;p2.y=340;f2.x=300;f2.y=340;LD.G._rimS=1;
  const r1=LD.rimAlpha(1);ok(r1>1&&r1<1.2,'v50 rim smoothed no strobe jump '+r1.toFixed(3));
  let r=r1;for(let i=0;i<30;i++)r=LD.rimAlpha(1);
  ok(r>1.6,'v50 rim converges to clash '+r.toFixed(3));
  f2.x=900;for(let i=0;i<30;i++)r=LD.rimAlpha(1);
  ok(r<1.05,'v50 rim relaxes far '+r.toFixed(3));
  // shard drift toward dimmer, capped, guards
- LD.startRun();const p3=LD.G.player,f3=LD.G.foe;p3.light=.2;f3.light=.6;p3.x=800;f3.x=200;
+ LD.startRun();const p3=LD.G.pl,f3=LD.G.foe;p3.light=.2;f3.light=.6;p3.x=800;f3.x=200;
  const al={x:480,y:340,shard:6};const dx=LD.shardDrift(al,1);
  ok(dx>0&&dx<=7&&al.x===480+dx,'v50 drift toward dimmer capped '+dx);
  p3.light=.6;f3.light=.2;ok(LD.shardDrift(al,1)<0,'v50 drift flips to new dimmer');
@@ -816,7 +816,7 @@ function loadCounting(){
  console.log('v50 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;
  C.LD.draw(); /* warm backdrop cache */
- C.reset();C.LD.drawFighter(C.LD.G.player);
+ C.reset();C.LD.drawFighter(C.LD.G.pl);
  ok(C.ops<200,'v27 drawFighter ops='+C.ops+' <200');const fighterOps=C.ops;
  C.reset();C.LD.draw();
  ok(C.ops<=700,'v29 fight warm ops='+C.ops+' <=700');
@@ -853,13 +853,13 @@ LD.G.state='menu';LD.draw();ok(true,'v30 menu renders with keeper card pose');LD
 LD.startOath(); ok(LD.G.state==='oath'&&LD.OATHS.length===3,'v28 oath screen 3 choices');
 ok(LD.pickOath(0)===true&&LD.G.state==='fight'&&LD.G.oath==='embers','v28 pick oath -> fight');
 { // embers dim +3%: clean light hit dims .19 vs .16 base (mashMul 1 first hit)
-  const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;f.light=1;f.hp=f.maxHp;p.mashChain=0;p.lastLightT=-99;
+  const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;f.light=1;f.hp=f.maxHp;p.mashChain=0;p.lastLightT=-99;
   LD.tryAttack(p,f,'light'); for(let i=0;i<20;i++)LD.update(1/60);
   ok(Math.abs((1-f.light)-.19)<.02,'v28 embers dim .19 measured '+(1-f.light).toFixed(3));}
 LD.startOath(); LD.pickOath(1);
-ok(LD.G.oath==='wick'&&LD.G.player.maxHp===92,'v28 wick price -8 maxHp, hp='+LD.G.player.maxHp);
+ok(LD.G.oath==='wick'&&LD.G.pl.maxHp===92,'v28 wick price -8 maxHp, hp='+LD.G.pl.maxHp);
 LD.startOath(); LD.pickOath(2);
-{const p=LD.G.player,f=LD.G.foe;p.light=.3;const hp0=f.hp;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;
+{const p=LD.G.pl,f=LD.G.foe;p.light=.3;const hp0=f.hp;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;
  LD.tryAttack(p,f,'heavy');for(let i=0;i<25;i++)LD.update(1/60);
  ok(f.hp<hp0,'v28 eclipse oath damage lands');}
 LD.G.oath=null;
@@ -879,15 +879,15 @@ ok(LD.G.foe.phase2===true&&LD.G.foe.speed>sp0&&LD.G.foe.aggro>ag0,'v28 mother se
 const sp1=LD.G.foe.speed; LD.update(1/60);
 ok(LD.G.foe.speed===sp1,'v28 phase2 fires once');
 // hit flash + lumen trail visual-only
-LD.startRun();{const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;
+LD.startRun();{const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;p.cdT=0;p.stam=100;
  LD.tryAttack(p,f,'heavy');for(let i=0;i<20;i++)LD.update(1/60);
  ok(LD.G.flashT>0||f.hp<f.maxHp,'v28 hit flash armed on clean hit');}
-LD.startRun();{const p=LD.G.player;p.light=.9;p.stam=100;p.dashCd=0;LD.G.afterimages.length=0;
+LD.startRun();{const p=LD.G.pl;p.light=.9;p.stam=100;p.dashCd=0;LD.G.afterimages.length=0;
  LD.tryDash(p,1,0);ok(LD.G.afterimages.length===1&&LD.G.afterimages[0].visualOnly===true,'v28 lumen trail visual-only at bright light');}
 // oath screen draw + menu draw no crash (counting sandbox reuse below covers ops)
 LD.startOath(); LD.draw(); ok(true,'v28 drawOath renders');
 LD.G.bot=true;LD.startOath();LD.pickOath(0);LD.G.bloom=9;
-{const hp0=LD.G.foe.hp;for(let i=0;i<60*20;i++){LD.G.player.hp=LD.G.player.maxHp;LD.update(1/60);if(LD.G.state!=='fight')break;}
+{const hp0=LD.G.foe.hp;for(let i=0;i<60*20;i++){LD.G.pl.hp=LD.G.pl.maxHp;LD.update(1/60);if(LD.G.state!=='fight')break;}
  ok(LD.G.wins>0||LD.G.foe.hp<LD.G.foe.maxHp||LD.G.state!=='fight','v28 bot plays: wins '+LD.G.wins+' foe hp '+Math.ceil(LD.G.foe.hp)+'/'+LD.G.foe.maxHp+' state '+LD.G.state); /* v29 bot may advance rounds */}
 LD.G.bot=false;LD.G.oath=null;
 console.log('v28 checks done');
@@ -898,12 +898,12 @@ ok(LD.UPGRADES.length===12,'v29 boon pool 12, got '+LD.UPGRADES.length);
 ok(LD.SYNERGIES.length===6,'v29 six named synergies');
 {const bless={bright:1,regen:1,feet:1,blink:1,heart:1,iron:1,edge:1,flare:1,lung:1,moth:1,solar:1,bastion:1};
  ok(LD.synergyList(bless).length===6,'v29 all 6 synergies activate from pairs: '+LD.synergyList(bless).map(x=>x.name).join(','));
- LD.startRun();const hp0=LD.G.player.maxHp;LD.checkSynergies(LD.G.player,bless);
- ok(LD.G.player.maxHp===hp0+12,'v29 hearthwall +12hp applied once');
- const hp1=LD.G.player.maxHp;LD.checkSynergies(LD.G.player,bless);
- ok(LD.G.player.maxHp===hp1,'v29 synergy idempotent');}
+ LD.startRun();const hp0=LD.G.pl.maxHp;LD.checkSynergies(LD.G.pl,bless);
+ ok(LD.G.pl.maxHp===hp0+12,'v29 hearthwall +12hp applied once');
+ const hp1=LD.G.pl.maxHp;LD.checkSynergies(LD.G.pl,bless);
+ ok(LD.G.pl.maxHp===hp1,'v29 synergy idempotent');}
 { // borrow steal branch
- LD.startRun();const p=LD.G.player;p.light=.2;p.borrowUsed=false;
+ LD.startRun();const p=LD.G.pl;p.light=.2;p.borrowUsed=false;
  ok(LD.borrowChoice(p,LD.G.foe)==='steal','v29 bot chooses steal when far + arena lit');
  const lit0=LD.G.arena.filter(a=>a.lit).length;
  ok(LD.borrowLight(p,'steal',LD.G.foe)===true&&p.light>.5,'v29 steal +35% light -> '+p.light.toFixed(2));
@@ -912,14 +912,14 @@ ok(LD.SYNERGIES.length===6,'v29 six named synergies');
  ok(LD.G.arena.some(a=>a.stolen&&!a.lit),'v29 stolen stays dark after 10s');
  ok(LD.borrowLight(p,'steal',LD.G.foe)===false,'v29 borrow once per round');}
 { // borrow douse branch + x2 hit
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.light=.2;p.borrowUsed=false;p.x=f.x-60;p.y=f.y;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.light=.2;p.borrowUsed=false;p.x=f.x-60;p.y=f.y;
  ok(LD.borrowChoice(p,f)==='douse','v29 bot chooses douse when close');
  ok(LD.borrowLight(p,'douse',f)===true&&p.invisT===2&&p.nextHitMul===2,'v29 douse invis 2s + next hit x2');
  p.face=0;p.cdT=0;p.stam=100;f.block=false;const hp0=f.hp;
  LD.tryAttack(p,f,'light');for(let i=0;i<20;i++)LD.update(1/60);
  ok(hp0-f.hp>12,'v29 doused strike x2 dmg measured '+(hp0-f.hp).toFixed(1));
  ok(p.nextHitMul===1,'v29 x2 consumed');
- LD.startRun();LD.G.player.light=.5;ok(LD.borrowLight(LD.G.player,'douse',LD.G.foe)===false,'v29 borrow locked above 25% light');}
+ LD.startRun();LD.G.pl.light=.5;ok(LD.borrowLight(LD.G.pl,'douse',LD.G.foe)===false,'v29 borrow locked above 25% light');}
 { // playground 4 fighters + lantern break/relight
  LD.startPlayground();
  ok(LD.G.playF.length===4&&LD.G.state==='fight','v29 playground 4 fighters');
@@ -928,7 +928,7 @@ ok(LD.SYNERGIES.length===6,'v29 six named synergies');
  LD.G.playground=false;}
 { // kindle rush clear + timeout
  LD.startRush();ok(LD.G.state==='rush'&&LD.G.rush.lamps.length===5,'v29 kindle rush 5 lanterns 20s');
- for(const al of LD.G.rush.lamps){LD.G.player.x=al.x;LD.G.player.y=al.y;LD.keys.KeyF=true;for(let i=0;i<40;i++)LD.update(1/60);}
+ for(const al of LD.G.rush.lamps){LD.G.pl.x=al.x;LD.G.pl.y=al.y;LD.keys.KeyF=true;for(let i=0;i<40;i++)LD.update(1/60);}
  LD.keys.KeyF=false;
  ok(LD.G.rush.lit===5&&LD.G.state==='menu','v29 rush clear by guard-kindle, score '+LD.G.score);
  LD.startRush();LD.G.rush.t=.01;LD.update(1/60);
@@ -938,14 +938,14 @@ ok(LD.SYNERGIES.length===6,'v29 six named synergies');
  LD.G.foe.hp=LD.G.foe.maxHp*.4;LD.update(1/60);
  ok(LD.G.foe.phase2&&LD.G.arena.every(a=>!a.lit&&a.stolen),'v29 mother phase2 douses all arena lanterns');}
 { // AI reads build + symmetric borrow
- LD.startRun();LD.G.blessings={edge:2,flare:1};const f=LD.G.foe,p=LD.G.player;
+ LD.startRun();LD.G.blessings={edge:2,flare:1};const f=LD.G.foe,p=LD.G.pl;
  f.light=.2;f.borrowUsed=false;f.x=300;p.x=700;LD.G.timer=60;LD.G.tutLight=true;LD.aiControl(f,p,1/60);
  ok(f.borrowUsed===true,'v29 AI pinjam cahaya symmetric');
  for(let i=0;i<120;i++)LD.aiControl(f,p,1/60);
  ok(!!LD.G.adaptedSet.build,'v29 AI reads player build fam');
  LD.G.blessings={};}
 { // onboarding: beginner bot (move+light only, no sig/nova) wins round1 <45s
- LD.startRun();const p=LD.G.player,f=LD.G.foe;let t=0;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;let t=0;
  while(LD.G.state==='fight'&&t<45){const d=Math.hypot(f.x-p.x,f.y-p.y);
    LD.mouse.x=f.x;LD.mouse.y=f.y;
    const mx=d>62?Math.sign(f.x-p.x):0,my=Math.abs(f.y-p.y)>8?Math.sign(f.y-p.y)*.6:0;
@@ -961,16 +961,16 @@ console.log('v29 checks done');
 
 
 // ---- v29 critic merge: bot skill0, versus/NG+/cap/oath, Monte Carlo boon, text-head ----
-{LD.setDifficulty(1);LD.setKeeper(0);LD.G.oath=null;LD.G.blessings={};LD.G.bot=true;LD.startRun();LD.G.player.skill=0; /* default beginner conditions */LD.G.player.aggro=0;let t=0;
+{LD.setDifficulty(1);LD.setKeeper(0);LD.G.oath=null;LD.G.blessings={};LD.G.bot=true;LD.startRun();LD.G.pl.skill=0; /* default beginner conditions */LD.G.pl.aggro=0;let t=0;
  while(LD.G.state==='fight'&&t<60&&LD.G.wins<1){LD.update(1/60);t+=1/60;if(LD.G.state==='upgrade')break;} /* stop at first win, bot may advance ladder */
- ok(LD.G.wins>=1||LD.G.boutW>=1,'v31 bot skill0 wins bout1 (best-of-3) in '+t.toFixed(1)+'s state='+LD.G.state+' php='+Math.ceil(LD.G.player.hp)+' fhp='+Math.ceil(LD.G.foe.hp)+' dist='+Math.round(Math.hypot(LD.G.player.x-LD.G.foe.x,LD.G.player.y-LD.G.foe.y))+' fblock='+LD.G.foe.block+' pblock='+LD.G.player.block+' kindle='+(!!LD.G.foe.kindleTarget));
+ ok(LD.G.wins>=1||LD.G.boutW>=1,'v31 bot skill0 wins bout1 (best-of-3) in '+t.toFixed(1)+'s state='+LD.G.state+' php='+Math.ceil(LD.G.pl.hp)+' fhp='+Math.ceil(LD.G.foe.hp)+' dist='+Math.round(Math.hypot(LD.G.pl.x-LD.G.foe.x,LD.G.pl.y-LD.G.foe.y))+' fblock='+LD.G.foe.block+' pblock='+LD.G.pl.block+' kindle='+(!!LD.G.foe.kindleTarget));
  LD.G.bot=false;}
 { // versus synergy same, no double apply
  LD.startVersus();LD.offerVsBoons();LD.G.vsDraft.choices=[LD.UPGRADES.find(u=>u.id==='bright'),LD.UPGRADES[0],LD.UPGRADES[1]];
- const lm0=LD.G.player.lightMul;LD.pickVsBoon(0);
- ok(LD.G.player.lightMul===lm0,'v29 versus pick records only, no double apply');
+ const lm0=LD.G.pl.lightMul;LD.pickVsBoon(0);
+ ok(LD.G.pl.lightMul===lm0,'v29 versus pick records only, no double apply');
  LD.G.vsBlessings[0]={bright:1,regen:1};LD.startRound();
- ok(LD.G.player.synDone&&LD.G.player.synDone.hearthfire,'v29 versus hearthfire synergy applied on rebuild');
+ ok(LD.G.pl.synDone&&LD.G.pl.synDone.hearthfire,'v29 versus hearthfire synergy applied on rebuild');
  LD.G.versus=false;}
 { // NG+ keeps difficulty HP
  LD.setDifficulty(2);LD.startRun();const base=LD.G.foe.maxHp;
@@ -978,7 +978,7 @@ console.log('v29 checks done');
  ok(LD.G.foe.maxHp>base&&Math.abs(LD.G.foe.maxHp-Math.round(70*1.22*1.22))<=1,'v29 NG+ foe hp '+LD.G.foe.maxHp+' = base x diff x NG+');
  LD.G.ngPlus=0;LD.setDifficulty(1);}
 { // regen cap
- LD.startRun();const p=LD.G.player;p.regenMul=9;p.light=.5;p.x=480;p.y=330;LD.G.foe.x=900;
+ LD.startRun();const p=LD.G.pl;p.regenMul=9;p.light=.5;p.x=480;p.y=330;LD.G.foe.x=900;
  const l0=p.light;for(let i=0;i<60;i++)LD.update(1/60);
  ok(p.light-l0<=.095,'v29 regen capped total +'+(p.light-l0).toFixed(3)+'/s');}
 ok(html.includes("oath==='wick'?.5:.8")&&html.includes('dmg*=1.12'),'v29 oath wick/eclipse tuned down');
@@ -1013,9 +1013,9 @@ ok(html.includes("oath==='wick'?.5:.8")&&html.includes('dmg*=1.12'),'v29 oath wi
    ok(w/N>=.45&&w/N<=.55,'v30 MC boon stack x'+stack+' '+u.id+' winrate '+(w/N*100).toFixed(1)+'% in 45-55');}
   console.log('v30 MC boon stack x'+stack+':',rates.join(' · '));}}
 { // text-head rect 0 intersection
- LD.startRun();LD.G.floaters.length=0;LD.G.player.x=400;LD.G.player.y=330;LD.G.foe.x=560;LD.G.foe.y=330;
+ LD.startRun();LD.G.floaters.length=0;LD.G.pl.x=400;LD.G.pl.y=330;LD.G.foe.x=560;LD.G.foe.y=330;
  for(let i=0;i<14;i++)LD.floater(400+(i%3)*80,240,'HEAD TEST '+i,'#fff',15);
- let inter=0;for(const fl of LD.G.floaters)for(const h of [LD.G.player,LD.G.foe])
+ let inter=0;for(const fl of LD.G.floaters)for(const h of [LD.G.pl,LD.G.foe])
    if(Math.abs(h.x-fl.x)<(60+fl.w)/2&&fl.y>h.y-128&&fl.y<h.y-52)inter++;
  ok(inter===0,'v29 floater-head intersections='+inter);}
 {LD.startRun();LD.G.foe.light=.1;LD.draw();ok(LD.faceState(LD.G.foe)==='falter','v30 low-light foe falter face + threatening draw');LD.G.state='cover';LD.draw();ok(true,'v30 cover balanced renders');}
@@ -1045,16 +1045,16 @@ LD.drawIcon('lantern',100,100,1,'#ffe9a8');ok(true,'v30 drawIcon renders');
  ok(LD.G.playF[2].borrowUsed===false&&LD.G.playF[2].x===sp[2].x,'v30 playground respawn at spawn + borrow reset');
  LD.draw();ok(true,'v30 playground rings draw');LD.G.playground=false;}
 { // borrow reset per round every mode
- LD.startRun();LD.G.player.borrowUsed=true;LD.G.foe.borrowUsed=true;LD.startRound();
- ok(!LD.G.player.borrowUsed&&!LD.G.foe.borrowUsed,'v30 borrow reset ladder round');
- LD.startVersus();LD.G.player.borrowUsed=true;LD.G.foe.borrowUsed=true;LD.startRound();
- ok(!LD.G.player.borrowUsed&&!LD.G.foe.borrowUsed,'v30 borrow reset versus round');LD.G.versus=false;
- LD.startTournament();LD.G.player.borrowUsed=true;LD.bracketAdvance();
- ok(!LD.G.player.borrowUsed&&!LD.G.foe.borrowUsed,'v30 borrow reset tournament round');LD.G.tournament=false;
- LD.startPractice();LD.G.player.borrowUsed=true;LD.retryRound();
- ok(!LD.G.player.borrowUsed,'v30 borrow reset practice retry');LD.G.practice=false;}
+ LD.startRun();LD.G.pl.borrowUsed=true;LD.G.foe.borrowUsed=true;LD.startRound();
+ ok(!LD.G.pl.borrowUsed&&!LD.G.foe.borrowUsed,'v30 borrow reset ladder round');
+ LD.startVersus();LD.G.pl.borrowUsed=true;LD.G.foe.borrowUsed=true;LD.startRound();
+ ok(!LD.G.pl.borrowUsed&&!LD.G.foe.borrowUsed,'v30 borrow reset versus round');LD.G.versus=false;
+ LD.startTournament();LD.G.pl.borrowUsed=true;LD.bracketAdvance();
+ ok(!LD.G.pl.borrowUsed&&!LD.G.foe.borrowUsed,'v30 borrow reset tournament round');LD.G.tournament=false;
+ LD.startPractice();LD.G.pl.borrowUsed=true;LD.retryRound();
+ ok(!LD.G.pl.borrowUsed,'v30 borrow reset practice retry');LD.G.practice=false;}
 { // AI truly blind vs invisible
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.x=400;p.y=330;f.x=560;f.y=330;f.face=Math.PI;LD.G.tutLight=true;LD.G.timer=60;
  LD.aiControl(f,p,1/60);ok(f.lastSeenX===400,'v30 AI last-seen recorded');
  p.invisT=2;p.x=900;p.y=300;f.atkT=0;
@@ -1076,11 +1076,11 @@ LD.drawIcon('lantern',100,100,1,'#ffe9a8');ok(true,'v30 drawIcon renders');
  const heart=LD.UPGRADES.find(u=>u.id==='heart');heart.apply(f,0);heart.apply(f,1);
  ok(Math.abs(f.maxHp-hp0-(11+11*.65))<.01,'v30 stack diminishing copy2 65%: +'+(f.maxHp-hp0).toFixed(2));
  LD.startRun();LD.G.blessings={edge:1};LD.G.upgradeChoices=[LD.UPGRADES.find(u=>u.id==='edge')];
- const dm0=LD.G.player.dmgMul;LD.pickUpgrade(0);
- ok(Math.abs(LD.G.player.dmgMul-dm0*Math.pow(1.065,.65))<.001,'v30 no generic +5% on stack, dmgMul='+LD.G.player.dmgMul.toFixed(3));
+ const dm0=LD.G.pl.dmgMul;LD.pickUpgrade(0);
+ ok(Math.abs(LD.G.pl.dmgMul-dm0*Math.pow(1.065,.65))<.001,'v30 no generic +5% on stack, dmgMul='+LD.G.pl.dmgMul.toFixed(3));
  LD.G.blessings={};}
 { // AI reads build mechanically fam>=2
- LD.startRun();LD.G.blessings={edge:2};const f=LD.G.foe,p=LD.G.player;
+ LD.startRun();LD.G.blessings={edge:2};const f=LD.G.foe,p=LD.G.pl;
  f.stance=0;f.homeStance=0;p.stance=1;f.x=300;p.x=700;f.light=1;f.borrowUsed=true;LD.G.timer=60;LD.G.tutLight=true;
  for(let i=0;i<240&&f.stance!==2;i++){f.aiT=0;f.stanceCd=0;LD.aiControl(f,p,1/60);}
  ok(f.stance===2&&!!LD.G.adaptedSet.build,'v30 AI counter-stance vs ember build fam>=2 -> STONE');
@@ -1089,7 +1089,7 @@ LD.drawIcon('lantern',100,100,1,'#ffe9a8');ok(true,'v30 drawIcon renders');
  LD.startRun();LD.G.state='fight';
  ok(LD.touchAction({x:620,y:312},1)==='steal'&&LD.touchAction({x:532,y:400},1)==='douse','v30 touch borrow zones');
  LD.startVersus();LD.G.foe.light=.2;LD.G.foe.borrowUsed=false;
- ok(LD.borrowLight(LD.G.foe,'steal',LD.G.player)===true,'v30 P2 borrow steal works');LD.G.versus=false;
+ ok(LD.borrowLight(LD.G.foe,'steal',LD.G.pl)===true,'v30 P2 borrow steal works');LD.G.versus=false;
  ok(html.includes('P2 borrow parity'),'v30 P2 borrow keys wired');
  let padBtns=[];sandbox.navigator={getGamepads:()=>[ {connected:true,axes:[0,0,0,0],
    buttons:Array.from({length:16},(_,i)=>({pressed:padBtns.includes(i)}))} ]};
@@ -1097,8 +1097,8 @@ LD.drawIcon('lantern',100,100,1,'#ffe9a8');ok(true,'v30 drawIcon renders');
  ok(LD.G.oathSel===1,'v30 pollPad oath right selects');
  padBtns=[0];LD.pollPad();padBtns=[];LD.pollPad();
  ok(LD.G.state==='fight'&&LD.G.oath==='wick','v30 pollPad oath confirm picks selected');
- LD.G.player.light=.2;LD.G.player.borrowUsed=false;padBtns=[10];LD.pollPad();padBtns=[];LD.pollPad();
- ok(LD.G.player.borrowUsed===true,'v30 gamepad borrow steal parity');
+ LD.G.pl.light=.2;LD.G.pl.borrowUsed=false;padBtns=[10];LD.pollPad();padBtns=[];LD.pollPad();
+ ok(LD.G.pl.borrowUsed===true,'v30 gamepad borrow steal parity');
  sandbox.navigator={getGamepads:()=>[]};LD.G.oath=null;}
 { // op budgets all states
  const C=loadCounting();
@@ -1116,7 +1116,7 @@ LD.drawIcon('lantern',100,100,1,'#ffe9a8');ok(true,'v30 drawIcon renders');
  ok(C.ops<=2200,'v30 op budget playground saturated='+C.ops+' <=2200');
  console.log('v30 op budgets done');}
 {LD.G.state='cover';LD.draw();
- ok(Math.abs(LD.G.player.scaleMul*LD.bodyFor(LD.G.player).h-LD.G.foe.scaleMul*LD.bodyFor(LD.G.foe).h)<.01&&(LD.G.player.x+LD.G.foe.x)/2===480&&LD.G.player.y===LD.G.foe.y,'v31 cover effective-height symmetric, same baseline');}
+ ok(Math.abs(LD.G.pl.scaleMul*LD.bodyFor(LD.G.pl).h-LD.G.foe.scaleMul*LD.bodyFor(LD.G.foe).h)<.01&&(LD.G.pl.x+LD.G.foe.x)/2===480&&LD.G.pl.y===LD.G.foe.y,'v31 cover effective-height symmetric, same baseline');}
 console.log('v30 checks done');
 
 
@@ -1134,10 +1134,10 @@ console.log('v30 checks done');
 {LD.G.captions=true;LD.G.caption='';LD.G.captionT=0;LD.caption('[borrowed light]');const c1=LD.G.captionT;
  LD.caption('[borrowed light]');ok(LD.G.captionT===c1,'v31 caption dedupe same text');
  ok(!/saat redup|pinjam cahaya/.test(html),'v31 captions one language (mechanic name PINJAM CAHAYA kept)');}
-{LD.startRun();const p=LD.G.player;p.light=.2;p.borrowUsed=false;
+{LD.startRun();const p=LD.G.pl;p.light=.2;p.borrowUsed=false;
  ok(LD.borrowLight(p,'steal',LD.G.foe)&&LD.G.borrowFx&&LD.G.borrowFx.mode==='steal','v31 borrow steal bezier fx armed');
  for(let i=0;i<40;i++)LD.update(1/60);ok(!LD.G.borrowFx,'v31 borrow fx ends after 0.5s');}
-{LD.G.state='cover';LD.draw();const a=LD.G.player,b=LD.G.foe;
+{LD.G.state='cover';LD.draw();const a=LD.G.pl,b=LD.G.foe;
  const feetA=a.y+42*1.64*a.scaleMul*LD.bodyFor(a).h,feetB=b.y+42*1.64*b.scaleMul*LD.bodyFor(b).h;
  ok(Math.abs(feetA-feetB)<1&&feetA<482,'v31 cover feet baseline equal '+feetA.toFixed(0)+' above tagline panel');
  ok(a.atkKind==='heavy'&&b.atkKind==='heavy','v31 cover spark-cross clash poses');}
@@ -1154,7 +1154,7 @@ ok(!/shadowBlur=(24|26|32)\b/.test(html),'v31 shadowBlur gated by lowFx everywhe
 ok(html.includes("includes('debug')&&location.search.includes('bot')")&&!html.includes('__LD'),'v31 debug bot/demo gated, no publish hook');
 ok(html.includes('byCol'),'v31 particles batched by color');
 { // live dim/s probe, passive foe, real update incl mashMul+hitstop
- const probe=(si,kind)=>{LD.startRun();LD.G.practice=true;const p=LD.G.player,f=LD.G.foe;
+ const probe=(si,kind)=>{LD.startRun();LD.G.practice=true;const p=LD.G.pl,f=LD.G.foe;
   p.stance=si;f.hp=f.maxHp=1e9;p.hp=p.maxHp=1e9;f.light=1;f.borrowUsed=true;f.secondWind=true;
   let dim=0,pl=1;for(let i=0;i<12*60;i++){p.x=f.x-55;p.y=f.y;p.face=0;f.x=560;f.y=330;f.vx=f.vy=0;f.block=false;f.stunT=0;f.hurtT=0;
    LD.mouse.x=700;LD.mouse.y=330;LD.tryAttack(p,f,kind);LD.update(1/60);
@@ -1164,7 +1164,7 @@ ok(html.includes('byCol'),'v31 particles batched by color');
   const sp=Math.max(...r)/Math.min(...r);
   ok(sp<=1.25,'v31 live dim/s spread '+kind+'='+sp.toFixed(3)+' <=1.25 ('+r.map(x=>x.toFixed(3)).join('/')+')');}}
 { // heavy not dominated + mash gate vs Pip (scripted policies, real AI)
- const bout=pol=>{LD.startRun();const p=LD.G.player,f=LD.G.foe;LD.G.timer=75;
+ const bout=pol=>{LD.startRun();const p=LD.G.pl,f=LD.G.foe;LD.G.timer=75;
   for(let i=0;i<75*60;i++){const d=Math.hypot(p.x-f.x,p.y-f.y);p.face=Math.atan2(f.y-p.y,f.x-p.x);LD.mouse.x=f.x;LD.mouse.y=f.y;
    const mv=d>70?{x:Math.cos(p.face),y:Math.sin(p.face)*.7}:{x:0,y:0};
    if(pol==='heavy'&&d<110)LD.tryAttack(p,f,'heavy');
@@ -1177,7 +1177,7 @@ ok(html.includes('byCol'),'v31 particles batched by color');
  ok(mw/N<=.62,'v31 light-mash vs Pip '+mw+'/'+N+' <=62% gate (probe avg ~42%)');}
 { // AI perfect-parry by skill: Mother ~40%, Pip far lower; window .16 in code
  ok(html.includes('.16*(def.parryMul||1)'),'v31 parry window 0.16');
- const parryRate=round=>{LD.startRun();LD.G.round=round;LD.startRound();const p=LD.G.player,f=LD.G.foe;
+ const parryRate=round=>{LD.startRun();LD.G.round=round;LD.startRound();const p=LD.G.pl,f=LD.G.foe;
   let perf=0;const N=300;for(let i=0;i<N;i++){p.x=f.x-55;p.y=f.y;p.face=0;f.face=Math.PI;f.block=true;f.blockT=0;f.stam=100;f.hp=f.maxHp=1e9;f.light=1;p.mashChain=0;p.atkKind='light';p.atkStance=p.stance;
    const hp0=f.hp;LD.resolveHit(p,f);if(f.hp>=hp0)perf++;}
   return perf/N;};
@@ -1188,13 +1188,13 @@ ok(html.includes('byCol'),'v31 particles batched by color');
  LD.startRun();const f=LD.G.foe;f.light=.13;f.borrowUsed=true;f.secondWind=false;f.lastHurt=LD.G.time;LD.update(1/60);
  ok(f.secondWind&&f.light>=.3,'v31 second wind symmetric for foe, relights '+f.light.toFixed(2));}
 { // best-of-3 ladder, draft after every bout, stack matures
- LD.startRun();LD.G.player.hp=LD.G.player.maxHp;LD.G.foe.hp=1;LD.G.foe.light=.5;
+ LD.startRun();LD.G.pl.hp=LD.G.pl.maxHp;LD.G.foe.hp=1;LD.G.foe.light=.5;
  LD.finalizeEnd(true);ok(LD.G.state==='upgrade'&&LD.G.boutW===1&&LD.G.draftStay,'v31 bout1 win -> draft, rematch same foe');
  const r0=LD.G.round;LD.pickUpgrade(0);ok(LD.G.round===r0&&LD.G.state==='fight','v31 draft-stay keeps round');
  LD.G.foe.hp=1;LD.finalizeEnd(true);ok(LD.G.state==='upgrade'&&LD.G.wins===1&&!LD.G.draftStay,'v31 bout2 win -> foe cleared, draft, advance');
  LD.pickUpgrade(0);ok(LD.G.round===r0+1,'v31 advance after best-of-3');}
 { // heavy feint/armor/chip
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;p.stam=100;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;p.stam=100;
  LD.tryAttack(p,f,'heavy');const feinted=LD.tryAttack(p,f,'light');
  ok(feinted&&p.atkKind==='light','v31 heavy windup feint into light');
  ok(html.includes("heavy?.55:"),'v31 heavy chip through guard 55%');}
@@ -1208,7 +1208,7 @@ console.log('v31 checks done');
 
 { // v32 banner fits HUD gap 266..694, floater lane clears halo
  ok(html.includes('rr(W/2-190,bannerSlot(0),380,42,12)'),'v32 banner 380 wide inside HUD gap');
- LD.startRun();LD.G.player.x=400;LD.G.foe.x=512;LD.G.player.y=LD.G.foe.y=380;LD.G.camInit=false;
+ LD.startRun();LD.G.pl.x=400;LD.G.foe.x=512;LD.G.pl.y=LD.G.foe.y=380;LD.G.camInit=false;
  const hs=LD.worldToScreen(512,380);const fy=LD.floaterLane(hs.x,hs.y-66,220);
  ok(fy<=hs.y-120,'v34 floater lane clears head fy='+fy.toFixed(0)+' head='+hs.y.toFixed(0));
  ok(LD.floaterLane(480,100,300)===138,'v34 floater lane below banner');}
@@ -1216,7 +1216,7 @@ ok(html.includes("kind==='eclipse'")&&html.includes('quadraticCurveTo(0,-11,11,-
 ok(html.includes('bc[i%4]')&&html.includes('i<20'),'v32 bracket bunting pennants bright in backplate');
 ok(html.includes('demo.scaleMul=.36/bodyFor(demo).h')&&html.includes('rr(54,180,322,22,8)'),'v32 portrait keeper clear of difficulty backplate');
 { // LANTERN WAKE: dash through lit lantern, cooldown, symmetric foe
- LD.startRun();const p=LD.G.player,f=LD.G.foe,al=LD.G.arena[0];
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe,al=LD.G.arena[0];
  p.x=al.x;p.y=al.y;p.ult=0;p.light=.5;p.dashT=.15;p.wakeT=0;al.lit=true;al.wakeCd=0;
  LD.stepFighter(p,f,{x:0,y:0},1/60);
  ok(p.wakeT>0&&p.ult===6&&p.light>.53,'v32 lantern wake +6 ult +4% light swift');
@@ -1231,7 +1231,7 @@ ok(html.includes('demo.scaleMul=.36/bodyFor(demo).h')&&html.includes('rr(54,180,
 console.log('v32 checks done');
 
 { // v33 douse expiry + self-state gate + steal relight cd
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.light=.2;p.borrowUsed=false;p.stunT=1;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.light=.2;p.borrowUsed=false;p.stunT=1;
  ok(LD.borrowLight(p,'douse',f)===false,'v33 douse rejected while stunned');
  p.stunT=0;ok(LD.borrowLight(p,'douse',f)===true&&p.nextHitMul===2,'v33 douse arms x2');
  for(let i=0;i<130;i++)LD.stepFighter(p,f,{x:0,y:0},1/60);
@@ -1256,18 +1256,18 @@ console.log('v33 checks done');
  ok(html.includes('[3,5,7,9].includes(att.combo)'),'v34 combo floater milestones only');
  ok(html.includes('bar(585,74,60,10,f.light'),'v34 portrait foe LIGHT bar');}
 { // v34 rush streak: fast second lantern pays bonus
- LD.startRush();const r=LD.G.rush,p=LD.G.player;LD.keys[LD.REMAP.guard]=true;
+ LD.startRush();const r=LD.G.rush,p=LD.G.pl;LD.keys[LD.REMAP.guard]=true;
  const lightLamp=i=>{p.x=r.lamps[i].x;p.y=r.lamps[i].y;for(let k=0;k<40&&!r.lamps[i].lit;k++)LD.updateRush(1/60);};
  lightLamp(0);const s1=LD.G.score;lightLamp(1);
  ok(r.lit===2&&LD.G.score-s1>200,'v34 rush streak bonus score +'+(LD.G.score-s1));
  LD.keys[LD.REMAP.guard]=false;LD.G.state='menu';}
 { // v34 douse consumed on guard contact, cap last
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;f.face=Math.PI;f.block=true;f.blockT=1;f.stam=100;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.x=f.x-55;p.y=f.y;p.face=0;f.face=Math.PI;f.block=true;f.blockT=1;f.stam=100;
  p.nextHitMul=2;p.atkKind='heavy';p.atkStance=2;const hp0=f.hp;LD.resolveHit(p,f);
  ok(p.nextHitMul===1,'v34 douse consumed by guard contact');
  ok(hp0-f.hp<=f.maxHp*.25+30,'v34 douse dmg capped loss='+(hp0-f.hp).toFixed(1));}
 { // v34 dash-hit cd stops stunlock, guard press costs stamina
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=f.x-20;p.y=f.y;p.face=0;p.dashT=.15;p.dashKind='stone';f.stunT=0;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.x=f.x-20;p.y=f.y;p.face=0;p.dashT=.15;p.dashKind='stone';f.stunT=0;
  LD.stepFighter(p,f,{x:0,y:0},1/60);ok(f.dashHitCd>0&&f.stunT>0,'v34 shove lands + dashHitCd armed');
  f.stunT=0;p.dashT=.15;LD.stepFighter(p,f,{x:0,y:0},1/60);
  ok(f.stunT===0,'v34 shove cannot refresh during dashHitCd');
@@ -1275,7 +1275,7 @@ console.log('v33 checks done');
  ok(p.stam<=95,'v34 guard press costs 5 stamina stam='+p.stam.toFixed(0));
  ok(html.includes('M.max(.45,f.dashCdMul||1)'),'v34 dash cooldown floor');}
 { // v34 second wind versus no free relight, lowFx sheds atmosphere
- LD.startVersus();const p=LD.G.player;p.light=.13;p.secondWind=false;p.selfSpendT=0;p.lastHurt=LD.G.time-99;
+ LD.startVersus();const p=LD.G.pl;p.light=.13;p.secondWind=false;p.selfSpendT=0;p.lastHurt=LD.G.time-99;
  LD.stepFighter(p,LD.G.foe,{x:0,y:0},1/60);
  ok(!p.secondWind,'v34 versus self-spend no free Second Wind');
  ok(html.includes('function drawAtmosphere(strength){if(G.lowFx)return;')&&html.includes('function drawPadamVignette(){if(G.lowFx)return;'),'v34 lowFx sheds full-screen passes');
@@ -1285,7 +1285,7 @@ console.log('v33 checks done');
 console.log('v34 checks done');
 
 { // v35 human signature/nova telegraph: queued, locked, interruptible, no cost on interrupt
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.keeperIdx=1;p.light=.9;p.sigCd=0;p.x=400;f.x=520;p.y=f.y=320;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.keeperIdx=1;p.light=.9;p.sigCd=0;p.x=400;f.x=520;p.y=f.y=320;
  ok(LD.queueSig(p,f)===true&&p.pSigT===.35&&Math.abs(p.light-.9)<.001,'v35 signature queued 0.35s, cost not yet paid');
  ok(LD.tryAttack(p,f,'light')===false&&LD.tryDash(p,1,0)===false,'v35 charge locks attack+dash');
  for(let i=0;i<30;i++)LD.stepFighter(p,f,{x:0,y:0},1/60);
@@ -1299,7 +1299,7 @@ console.log('v34 checks done');
 { // v35 hug no longer disables foe signature: close = longer telegraph
  ok(html.includes('sigTeleT=d<90?.7:.45')&&html.includes('archTeleT=d<110?.7:.45'),'v35 foe sig hug telegraph 0.7s');
  ok(!html.includes('d>70&&d<360')&&!html.includes('d>90&&d<340'),'v35 hug dead-zone removed');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;f.x=450;p.y=f.y=320;f.keeperIdx=4;f.aiSigT=0;f.sigTeleT=0;f.sigT=99;f.stunT=0;f.block=false;LD.G.timer=60;LD.G.tutLight=true;f.light=.9;f.kindleTarget=null;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.x=400;f.x=450;p.y=f.y=320;f.keeperIdx=4;f.aiSigT=0;f.sigTeleT=0;f.sigT=99;f.stunT=0;f.block=false;LD.G.timer=60;LD.G.tutLight=true;f.light=.9;f.kindleTarget=null;
  LD.aiControl(f,p,1/60);
  ok(f.sigTeleT>.6,'v35 foe keeper sig charges at hug range tele='+f.sigTeleT.toFixed(2));}
 { // v35 seed reproducible + telegraph ring + hurt squash
@@ -1312,20 +1312,20 @@ console.log('v34 checks done');
 console.log('v35 checks done');
 
 { // v36 anti-snowball + stance recovery + visual priority
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.stance=0;p.stanceCd=0;LD.cycleStance(1);
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.stance=0;p.stanceCd=0;LD.cycleStance(1);
  ok(p.stance===1&&Math.abs(p.stanceCd-.22)<.001&&p.stanceTrailT>0,'v36 GALE recovery .22 + trail');
  p.stanceCd=0;LD.cycleStance(1);ok(p.stance===2&&Math.abs(p.stanceCd-.5)<.001,'v36 STONE recovery .5 distinct');
  ok(html.includes('LAST EMBER')&&html.includes('dim*=.55'),'v36 comeback dimming halved');
  ok(html.includes('lantern-cast dynamic shadow')&&html.includes('wounded irregular flicker'),'v36 dynamic shadow + wounded flicker');
  ok(html.includes('visual priority telegraph>particles'),'v36 telegraph visual priority');
- LD.startRun();const a=LD.G.player,b=LD.G.foe;a.x=400;b.x=455;a.y=b.y=320;a.face=0;a.light=.95;b.light=.2;b.hp=90;b.block=false;b.dashT=0;b.shieldT=0;a.atkKind='light';a.atkStance=a.stance;LD.resolveHit(a,b);
+ LD.startRun();const a=LD.G.pl,b=LD.G.foe;a.x=400;b.x=455;a.y=b.y=320;a.face=0;a.light=.95;b.light=.2;b.hp=90;b.block=false;b.dashT=0;b.shieldT=0;a.atkKind='light';a.atkStance=a.stance;LD.resolveHit(a,b);
  ok(b.light>.10,'v36 comeback defender light protected light='+b.light.toFixed(3));}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=710,'v36 fight warm ops='+C.ops+' <=710');console.log('v36 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v36 checks done');
 
 { // v37 DPS normalization + rim/flash readability
- const dm=LD.KEEPERS.map((k,i)=>{LD.setKeeper(i);LD.startRun();return LD.G.player.dmgMul;});
+ const dm=LD.KEEPERS.map((k,i)=>{LD.setKeeper(i);LD.startRun();return LD.G.pl.dmgMul;});
  const spread=Math.max(...dm)/Math.min(...dm);
  ok(spread<=1.08,'v37 keeper dmg spread='+spread.toFixed(3)+' <=1.08 (was 1.147)');
  ok(html.includes('rim-light readability in dark'),'v37 rim light dark');
@@ -1335,11 +1335,11 @@ console.log('v36 checks done');
 console.log('v37 checks done');
 
 { // v38 flicker guard + switch surge + peripheral bloom
- LD.startRun();const a=LD.G.player,b=LD.G.foe;a.x=400;b.x=455;a.y=b.y=320;a.face=0;a.light=.5;b.light=.3;b.hp=200;b.maxHp=200;b.block=false;b.dashT=0;b.shieldT=0;b.flickerGuardT=0;a.switchSurgeT=0;a.atkKind='light';a.atkStance=a.stance;a.mashChain=0;a.lastLightT=-99;LD.resolveHit(a,b);
+ LD.startRun();const a=LD.G.pl,b=LD.G.foe;a.x=400;b.x=455;a.y=b.y=320;a.face=0;a.light=.5;b.light=.3;b.hp=200;b.maxHp=200;b.block=false;b.dashT=0;b.shieldT=0;b.flickerGuardT=0;a.switchSurgeT=0;a.atkKind='light';a.atkStance=a.stance;a.mashChain=0;a.lastLightT=-99;LD.resolveHit(a,b);
  const d1=.3-b.light;ok(b.flickerGuardT>0,'v38 flicker guard armed after clean hit');
  const l1=b.light;b.hp=200;b.block=false;a.mashChain=0;a.lastLightT=-99;a.atkKind='light';LD.resolveHit(a,b);
  const d2=l1-b.light;ok(d2<d1*.65,'v38 flicker guard halves chain dim d1='+d1.toFixed(3)+' d2='+d2.toFixed(3));
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.stance=0;p.stanceCd=0;p.switchSurgeT=0;LD.cycleStance(1);
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.stance=0;p.stanceCd=0;p.switchSurgeT=0;LD.cycleStance(1);
  ok(p.switchSurgeT>0,'v38 switch surge window on stance switch');
  p.x=400;f.x=455;p.y=f.y=320;p.face=0;p.light=.85;f.light=.85;f.hp=200;f.maxHp=200;f.block=false;f.flickerGuardT=0;p.mashChain=0;p.lastLightT=-99;p.atkKind='light';p.atkStance=p.stance;LD.resolveHit(p,f);
  ok(p.switchSurgeT===0&&f.light<.85-d1*.9,'v38 switch surge consumed +20% dim light='+f.light.toFixed(3));
@@ -1348,7 +1348,7 @@ console.log('v37 checks done');
  ok(C.ops<=730,'v38 fight warm ops='+C.ops+' <=730');console.log('v38 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v38 checks done');
 { // v39 surge cooldown + shadow-step + dynamic bloom
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.stance=0;p.stanceCd=0;p.surgeCd=0;p.switchSurgeT=0;LD.cycleStance(1);
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.stance=0;p.stanceCd=0;p.surgeCd=0;p.switchSurgeT=0;LD.cycleStance(1);
  ok(p.switchSurgeT>0,'v39 surge armed when cooldown ready');
  p.x=400;f.x=455;p.y=f.y=320;p.face=0;p.light=.85;f.light=.85;f.hp=200;f.maxHp=200;f.block=false;f.flickerGuardT=0;p.mashChain=0;p.lastLightT=-99;p.atkKind='light';p.atkStance=p.stance;LD.resolveHit(p,f);
  ok(p.surgeCd>0,'v39 surge consume sets 4s cooldown cd='+p.surgeCd);
@@ -1363,7 +1363,7 @@ console.log('v39 checks done');
  ok(html.includes('bloom limiter clash proximity clarity'),'v40 bloom limiter clash');
  ok(html.includes('shadow-step ghost trail fairness cue'),'v40 ghost trail fairness');
  ok(html.includes('stance morph ring weight feedback'),'v40 stance morph ring');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.x=400;f.x=460;p.y=f.y=320;p.combo=0;LD.G.bloom=9;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.x=400;f.x=460;p.y=f.y=320;p.combo=0;LD.G.bloom=9;
  ok(LD.bloomMul()===.45,'v40 clash bloom limited .45 got '+LD.bloomMul());
  f.x=800;ok(LD.bloomMul()===1,'v40 far bloom full got '+LD.bloomMul());}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
@@ -1381,7 +1381,7 @@ console.log('v40 checks done');
  ok(C.ops<=750,'v41 fight warm ops='+C.ops+' <=750');console.log('v41 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('v41 checks done');
 { // v41b crack/shard/ember/tier1 behaviour
- LD.startRun();const p=LD.G.player,f=LD.G.foe,al=LD.G.arena[0];
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe,al=LD.G.arena[0];
  p.x=al.x-50;p.y=al.y;p.face=0;f.x=850;f.y=al.y;p.atkKind='light';p.atkStance=p.stance;LD.resolveHit(p,f);
  ok(al.lit&&al.crack===1,'v41 light hit cracks arena lantern, still lit');
  LD.G.time+=1;p.atkKind='light';LD.resolveHit(p,f);
@@ -1399,13 +1399,13 @@ console.log('v41 checks done');
  ok(html.includes('heavy chromatic fringe impact'),'v42 heavy fringe');
  ok(html.includes('shard drain cap no stack'),'v42 shard drain cap');
  ok(html.includes('fx tier hysteresis anti-flap'),'v42 fx hysteresis');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;p.light=.2;p.footT=0;LD.G.particles.length=0;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;p.light=.2;p.footT=0;LD.G.particles.length=0;
  LD.stepFighter(p,f,{x:1,y:0},1/60);
  ok(LD.G.particles.some(q=>q.foot===1),'v42 dark moving fighter leaves footprint');
  p.light=.9;p.footT=0;LD.G.particles.length=0;LD.stepFighter(p,f,{x:1,y:0},1/60);
  ok(!LD.G.particles.some(q=>q.foot===1),'v42 bright fighter leaves no footprint');
  // shard drain cap: double zone drains like single
- const drain=(zones)=>{LD.startRun();const q=LD.G.player;q.x=480;q.y=340;q.light=.8;q.dashT=0;LD.G.foe.x=850;LD.G.foe.y=340;
+ const drain=(zones)=>{LD.startRun();const q=LD.G.pl;q.x=480;q.y=340;q.light=.8;q.dashT=0;LD.G.foe.x=850;LD.G.foe.y=340;
   LD.G.arena=Array.from({length:zones},()=>({x:480,y:340,lit:false,cd:99,kindle:0,owner:null,shard:6,crack:0}));
   for(let i=0;i<60;i++)LD.update(1/60);return .8-q.light;};
  const d1=drain(1),d2=drain(2);
@@ -1422,7 +1422,7 @@ console.log('v42 checks done');
  ok(html.includes('v43 predictive shadow velocity lag'),'v43 predictive shadow');
  LD.startRun();LD.G.arena=[{shard:6},{shard:6}];ok(LD.shardAlpha()===.55,'v43 shard alpha full <=2 zones');
  LD.G.arena=[{shard:6},{shard:6},{shard:6}];ok(LD.shardAlpha()===.3,'v43 shard alpha capped >2 zones');
- const p=LD.G.player,f=LD.G.foe;p.light=.2;p.footT=0;LD.G.particles.length=0;
+ const p=LD.G.pl,f=LD.G.foe;p.light=.2;p.footT=0;LD.G.particles.length=0;
  LD.stepFighter(p,f,{x:1,y:0},1/60);
  const fp=LD.G.particles.find(q=>q.foot);ok(fp&&Math.abs(fp.r-(2+.2*6))<.01,'v43 footprint radius fringe-sync r='+(fp&&fp.r));
  LD.G.particles.length=0;for(let i=0;i<30;i++)LD.G.particles.push({foot:1,life:1,t:0});
@@ -1443,7 +1443,7 @@ console.log('v43 checks done');
  LD.startRun();LD.G.arena=[{shard:6},{shard:6}];ok(LD.shardAlpha()===.55,'v44 shard alpha 2 zones');
  LD.G.arena=[{shard:6},{shard:6},{shard:6}];ok(LD.shardAlpha()===.3,'v44 shard alpha 3 zones');
  LD.G.arena=null;ok(LD.shardAlpha()===.55,'v44 shard alpha no arena');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.light=.2;f.light=.2;ok(LD.beaconMul()===1.35,'v44 beacon on shared darkness');
  f.light=.5;ok(LD.beaconMul()===1,'v44 beacon off when foe lit');
  p.light=.5;f.light=.2;ok(LD.beaconMul()===1,'v44 beacon off when player lit');
@@ -1461,13 +1461,13 @@ console.log('v44 checks done');
  ok(html.includes('v44 shared-darkness beacon hysteresis'),'v44b beacon hysteresis');
  ok(html.includes('v44 beacon arc-sync'),'v44b beacon arc-sync');
  ok(html.includes('v44 beacon recovery race'),'v44b beacon recovery race');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;LD.G.beaconOn=0;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;LD.G.beaconOn=0;
  p.light=.2;f.light=.2;ok(LD.beaconMul()===1.35,'v44b beacon on <.28 both');
  p.light=.32;f.light=.32;ok(LD.beaconMul()===1.35,'v44b beacon holds .32 hysteresis no flicker');
  p.light=.35;ok(LD.beaconMul()===1,'v44b beacon off >.34');
  p.light=.3;f.light=.3;ok(LD.beaconMul()===1,'v44b beacon stays off at .30');
  p.light=.27;f.light=.27;ok(LD.beaconMul()===1.35,'v44b beacon re-on <.28');
- const gain=(pl,fl)=>{LD.startRun();const q=LD.G.player,e=LD.G.foe;LD.G.beaconOn=0;q.light=pl;e.light=fl;q.x=400;q.y=340;e.x=560;e.y=340;q.lastHurt=-9;const l0=q.light;for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);return q.light-l0;};
+ const gain=(pl,fl)=>{LD.startRun();const q=LD.G.pl,e=LD.G.foe;LD.G.beaconOn=0;q.light=pl;e.light=fl;q.x=400;q.y=340;e.x=560;e.y=340;q.lastHurt=-9;const l0=q.light;for(let i=0;i<60;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);return q.light-l0;};
  const gOn=gain(.2,.2),gOff=gain(.2,.5);
  ok(gOn>gOff*1.2,'v44b beacon recovery race faster gOn='+gOn.toFixed(3)+' gOff='+gOff.toFixed(3));}
 
@@ -1476,7 +1476,7 @@ console.log('v44 checks done');
  ok(html.includes('v45 beacon pulse'),'v45 beacon pulse');
  ok(html.includes('v45 beacon hoist'),'v45 beacon hoist');
  ok(!html.includes('(al.crack?40:72)*beaconMul()'),'v45 no per-lantern beaconMul');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.light=.2;f.light=.25;LD.G.beaconOn=0;LD.beaconMul();
  ok(LD.beaconRegen(p,f)===1.8,'v45 dimmer regen 1.8');
  ok(LD.beaconRegen(f,p)===1.2,'v45 brighter regen 1.2');
@@ -1491,7 +1491,7 @@ console.log('v44 checks done');
  ok(html.includes('v46 beacon gambit'),'v46 beacon gambit');
  ok(html.includes('v46 fringe clash dampen'),'v46 fringe dampen');
  ok(html.includes('v46 stance weight'),'v46 stance weight');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.light=.2;f.light=.25;LD.G.beaconOn=0;LD.beaconMul();
  ok(LD.beaconRegen(p,f,200)===1.8,'v46 gambit near full 1.8');
  ok(Math.abs(LD.beaconRegen(p,f,600)-1.4)<1e-9,'v46 gambit far decay 1.4');
@@ -1502,7 +1502,7 @@ console.log('v44 checks done');
  ok(LD.stanceAccel(1)>LD.stanceAccel(0)&&LD.stanceAccel(0)>LD.stanceAccel(2),'v46 accel gale>ember>stone');
  ok(LD.stanceDamp(2)>LD.stanceDamp(0)&&LD.stanceDamp(0)>LD.stanceDamp(1),'v46 damp stone momentum>gale snap');
  // behavior: stone retains velocity longer than gale after impulse
- const retain=s=>{LD.startRun();const q=LD.G.player,e=LD.G.foe;q.stance=s;q.x=480;q.y=340;e.x=900;e.y=340;q.vx=300;q.vy=0;for(let i=0;i<30;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);return q.vx;};
+ const retain=s=>{LD.startRun();const q=LD.G.pl,e=LD.G.foe;q.stance=s;q.x=480;q.y=340;e.x=900;e.y=340;q.vx=300;q.vy=0;for(let i=0;i<30;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);return q.vx;};
  ok(retain(2)>retain(1)*1.5,'v46 stone momentum retains vx stone='+retain(2).toFixed(1)+' gale='+retain(1).toFixed(1));
  console.log('v46 checks done');}
 { // v47 gambit gradient + clash contrast clamp + beacon mark + memoize
@@ -1510,7 +1510,7 @@ console.log('v44 checks done');
  ok(html.includes('v47 clash contrast clamp'),'v47 contrast clamp');
  ok(html.includes('v47 beacon duelist mark'),'v47 beacon mark');
  ok(html.includes('v47 beacon memoize'),'v47 beacon memoize');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.light=.2;f.light=.25;LD.G.beaconOn=0;LD.G.time=10;LD.beaconMul();
  const g300=LD.beaconRegen(p,f,300),g410=LD.beaconRegen(p,f,410),g520=LD.beaconRegen(p,f,520),g900=LD.beaconRegen(p,f,900);
  ok(g300===1.8&&g410<1.8&&g410>g520&&Math.abs(g520-1.4)<1e-9&&Math.abs(g900-1.4)<1e-9,'v47 gradient smooth '+g300+'/'+g410.toFixed(3)+'/'+g520);
@@ -1530,7 +1530,7 @@ console.log('v44 checks done');
  ok(html.includes('v48 beacon shard synergy'),'v48 shard synergy');
  ok(html.includes('v48 dawn thread'),'v48 dawn thread');
  ok(html.includes('shardUlt(f)'),'v48 shardUlt wired in dash harvest');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  LD.G.time=50;LD.G.arena=[{shard:6},{shard:6},{shard:6}];
  ok(LD.shardAlpha()===.3,'v48b shard count 3 alpha .3');
  LD.G.arena[2].shard=0;ok(LD.shardAlpha()===.3,'v48b same-frame cached count');
@@ -1556,12 +1556,12 @@ console.log('v44 checks done');
  ok(html.includes('v51 unit gradient cache'),'v51 unit gradient cache');
  ok(html.includes('campMul(f):1)*echoRegen(f)'),'v51 regen wired camp+echo');
  ok(html.includes('dmg*=crushHit(att)'),'v51 crushHit wired resolveHit');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.stillT=0;ok(LD.campMul(p)===1,'v51 camp fresh 1');
  p.stillT=1;ok(LD.campMul(p)===1,'v51 camp grace 1s');
  p.stillT=2;ok(LD.campMul(p)===.5,'v51 camp floor .5 at 2s');
  p.stillT=9;ok(LD.campMul(p)===.5,'v51 camp floor held');
- const q=LD.G.player,e=LD.G.foe;q.stance=2;q.x=480;q.y=340;e.x=900;e.y=340;q.vx=0;q.vy=0;q.stillT=0;
+ const q=LD.G.pl,e=LD.G.foe;q.stance=2;q.x=480;q.y=340;e.x=900;e.y=340;q.vx=0;q.vy=0;q.stillT=0;
  for(let i=0;i<90;i++)LD.stepFighter(q,e,{x:0,y:0},1/60);
  ok(q.stillT>1.4&&LD.campMul(q)<1,'v51 stillness tracked idle '+q.stillT.toFixed(2));
  LD.stepFighter(q,e,{x:1,y:0},1/60);ok(q.stillT===0,'v51 move resets stillness');
@@ -1581,7 +1581,7 @@ console.log('v44 checks done');
  ok(html.includes('v52 echo ring alpha'),'v52 echo ring');
  ok(html.includes('owner:f'),'v52 echo owner wired');
  ok(html.includes('shiftMul(f)'),'v52 shiftMul wired accel');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.shiftT=0;ok(LD.shiftMul(p)===1,'v52 shift cold 1');
  p.shiftT=.25;ok(Math.abs(LD.shiftMul(p)-1.3)<1e-9,'v52 shift full 1.3');
  p.shiftT=.125;ok(Math.abs(LD.shiftMul(p)-1.15)<1e-9,'v52 shift half 1.15');
@@ -1604,7 +1604,7 @@ console.log('v44 checks done');
  ok(html.includes('v53 echo reveal'),'v53 echo reveal');
  ok(html.includes('v53 heat vent'),'v53 heat vent');
  ok(html.includes('heatMul(f)'),'v53 heatMul wired shiftMul');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  p.heat=0;ok(LD.heatMul(p)===1,'v53 heat cold 1');
  p.heat=.66;ok(LD.heatMul(p)===1,'v53 heat grace .66');
  p.heat=1;ok(Math.abs(LD.heatMul(p)-.6)<1e-9,'v53 heat full tax .6');
@@ -1626,7 +1626,7 @@ console.log('v44 checks done');
  ok(html.includes('v54 echo flip ring'),'v54 flip ring');
  ok(html.includes('dmg*=braceCut(def);echoFlipHit(def)'),'v54 brace+flip wired resolveHit');
  ok(html.includes('.5*ventMul(f)'),'v54 vent wired dash');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  LD.G.echo={x:480,y:340,t:2,owner:p};p.x=480;p.y=340;f.x=480;f.y=340;
  ok(LD.echoIn(p)===true,'v54 echoIn inside');p.x=700;ok(LD.echoIn(p)===false,'v54 echoIn outside');p.x=480;
  ok(LD.echoRegen(p)===1.6&&LD.echoRegen(f)===1.25,'v54 pre-flip owner1.6 rival1.25');
@@ -1653,7 +1653,7 @@ console.log('v44 checks done');
  ok(html.includes('dt*echoDecay()'),'v55 volatile decay wired');
  ok(html.includes('heatBurst(f);f.heat='),'v55 heat burst wired dash');
  ok(html.includes('flickerArm(def);/*v55 flicker arm wired*/'),'v55 flicker arm wired');
- LD.startRun();const p=LD.G.player,f=LD.G.foe;
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
  LD.G.echo={x:480,y:340,t:2,owner:p};p.x=480;p.y=340;f.x=480;f.y=340;p.light=.9;f.light=.9;
  ok(LD.echoDecay()===3,'v55 volatile both bright decay3');
  ok(LD.echoRing()==='#ffb37a','v55 volatile ring orange');
@@ -1671,5 +1671,30 @@ console.log('v44 checks done');
  console.log('v55 checks done');}
 {const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
  ok(C.ops<=750,'v55 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v55 warm grads='+C.grads+' <=1');console.log('v55 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
+{ // v56 echo contrast clip + stance vignette + beacon light-pull
+ ok(html.includes('v56 echo contrast clip'),'v56 echo contrast clip');
+ ok(html.includes('v56 stance vignette'),'v56 stance vignette');
+ ok(html.includes('v56 beacon light-pull'),'v56 beacon light-pull');
+ ok(html.includes('v56 vignette wired'),'v56 vignette wired switch');
+ LD.startRun();const p=LD.G.pl,f=LD.G.foe;
+ p.x=200;f.x=800;p.combo=0;LD.G.bloom=9;LD.G.echo=null;
+ ok(LD.bloomMul()===1,'v56 bloom full no echo');
+ LD.G.echo={x:480,y:340,t:2,owner:p};
+ ok(Math.abs(LD.bloomMul()-.7)<1e-9,'v56 echo clips bloom 30%');
+ p.x=700;f.x=760;ok(Math.abs(LD.bloomMul()-.45*.7)<1e-9,'v56 clash bloom clipped');
+ LD.G.echo=null;ok(LD.bloomMul()===.45,'v56 clash bloom restored');
+ LD.G.vigT=0;ok(LD.vigAlpha()===0,'v56 vignette off');
+ LD.G.vigT=.5;ok(Math.abs(LD.vigAlpha()-.35)<1e-9,'v56 vignette full .35');
+ LD.G.vigT=.25;ok(Math.abs(LD.vigAlpha()-.175)<1e-9,'v56 vignette half decay');
+ p.stance=0;p.stanceCd=0;p.block=false;p.stunT=0;p.atkT=0;LD.G.state='fight';
+ ok(LD.cycleStanceFor(p,1)===true&&LD.G.vigT===.5&&LD.G.vigStance===1,'v56 switch arms vignette stance');
+ LD.G.beaconOn=false;ok(LD.pullMul()===0,'v56 pull off no beacon');
+ LD.G.beaconOn=true;p.x=200;f.x=800;
+ ok(LD.pullMul()>0,'v56 pull active far beacon');
+ const far=LD.pullMul();p.x=650;ok(LD.pullMul()===0,'v56 pull zero clash range');
+ LD.G.beaconOn=false;
+ console.log('v56 checks done');}
+{const C=loadCounting();C.LD.startRun();C.LD.G.bloom=9;C.LD.G.msgT=0;C.LD.draw();C.reset();C.LD.draw();
+ ok(C.ops<=750,'v56 fight warm ops='+C.ops+' <=750');ok(C.grads<=1,'v56 warm grads='+C.grads+' <=1');console.log('v56 ops='+C.ops+' sets='+C.sets+' grads='+C.grads);}
 console.log('PASS',pass,'FAIL',fail);
 process.exit(fail?1:0);
